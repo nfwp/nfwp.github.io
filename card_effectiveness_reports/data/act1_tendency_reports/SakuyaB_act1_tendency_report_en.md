@@ -3,8 +3,8 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average HP when Resting</strong>: 27.5 (Median: 26.0, N=237)</li>
-<li><strong>Average HP when Upgrading</strong>: 47.6 (Median: 48.0, N=635)</li>
+<li><strong>Average HP when Resting</strong>: 27.4 (Median: 26.0, N=240)</li>
+<li><strong>Average HP when Upgrading</strong>: 47.6 (Median: 48.0, N=647)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -14,34 +14,34 @@
 <h4>Top 20 Priority Upgrade Cards at Gap/Shops</h4>
 <div class="two-column-container">
 <div class="column"><ul>
-<li>Wandering Heaven: 63</li>
-<li>Imaginary Timeline: 58</li>
+<li>Wandering Heaven: 65</li>
+<li>Imaginary Timeline: 60</li>
 <li>Dangerous Illusionist: 45</li>
 <li>Changeling Magic: 35</li>
 <li>Jack the Ludo Bile: 35</li>
+<li>Sight of Distant Blade: 31</li>
 <li>Starry Sword Dance: 31</li>
-<li>Sight of Distant Blade: 30</li>
-<li>Purify the Land: 27</li>
+<li>Purify the Land: 28</li>
 <li>News Fabrication: 26</li>
 <li>Princess Undine: 25</li>
 </ul></div>
 <div class="column"><ul>
 <li>Knife of Damocles: 23</li>
-<li>C. Ricochet: 18</li>
+<li>C. Ricochet: 19</li>
+<li>Room Cleaning: 17</li>
 <li>Time Domination: 16</li>
-<li>Room Cleaning: 16</li>
+<li>Sure Gamble: 13</li>
 <li>Ship's Phantom: 13</li>
 <li>Sakuya's Special Watch: 13</li>
 <li>Time Magic: 12</li>
-<li>Sure Gamble: 12</li>
 <li>Travel Preparation: 12</li>
-<li>Apotheosis: 11</li>
+<li>Peak Perfection: 11</li>
 </ul></div>
 </div>
 <h3>2. Tendencies towards Elite Encounters</h3>
 <ul>
-<li><strong>Average HP when challenging Elites</strong>: 44.7 (Median: 46.0, N=398)</li>
-<li><strong>Average HP when choosing normal combats</strong>: 55.3 (Median: 61.0, N=1720)</li>
+<li><strong>Average HP when challenging Elites</strong>: 44.7 (Median: 46.0, N=404)</li>
+<li><strong>Average HP when choosing normal combats</strong>: 55.3 (Median: 61.0, N=1748)</li>
 </ul>
 <h4>2.1 Act 1 Elite Challenge Influence Card Analysis (Top 40)</h4>
 <p>This score measures the influence of owning a card on the decision to challenge an elite. A higher score indicates that owning the card encourages challenging elites. The influence of cards with fewer samples is adjusted.<br>Cards with a performance score in Act 1 elite battles meeting the criteria (<strong>Attack ≥ 60<strong> or <strong>Total ≥ 110<strong>) are highlighted with a <strong>background color and a 🔥 icon<strong>.</p>
@@ -58,10 +58,10 @@
 <tbody>
 <tr>
 <td>Wall of Bhaavaagra</td>
-<td style='text-align: right;'>+29.90</td>
-<td style='text-align: right;'>50.0%</td>
+<td style='text-align: right;'>+28.53</td>
+<td style='text-align: right;'>46.9%</td>
 <td style='text-align: right;'>18.1%</td>
-<td style='text-align: right;'>44</td>
+<td style='text-align: right;'>49</td>
 <td style='text-align: right;'>30.2</td>
 <td style='text-align: right;'>51.5</td>
 <td style='text-align: right;'>81.7</td>
@@ -78,13 +78,33 @@
 </tr>
 <tr>
 <td>Time Magic</td>
-<td style='text-align: right;'>+25.02</td>
+<td style='text-align: right;'>+25.03</td>
 <td style='text-align: right;'>43.8%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>48</td>
 <td style='text-align: right;'>52.1</td>
 <td style='text-align: right;'>56.0</td>
 <td style='text-align: right;'>108.1</td>
+</tr>
+<tr>
+<td>Jack the Ludo Bile</td>
+<td style='text-align: right;'>+24.23</td>
+<td style='text-align: right;'>39.4%</td>
+<td style='text-align: right;'>15.2%</td>
+<td style='text-align: right;'>317</td>
+<td style='text-align: right;'>51.8</td>
+<td style='text-align: right;'>43.6</td>
+<td style='text-align: right;'>95.4</td>
+</tr>
+<tr class="specialist-row">
+<td><strong>🔥 Dangerous Illusionist</strong></td>
+<td style='text-align: right;'>+24.19</td>
+<td style='text-align: right;'>41.1%</td>
+<td style='text-align: right;'>16.9%</td>
+<td style='text-align: right;'>168</td>
+<td style='text-align: right;'>53.0</td>
+<td style='text-align: right;'>57.9</td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.9</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 You Are Next!</strong></td>
@@ -96,29 +116,9 @@
 <td style='text-align: right;'>44.3</td>
 <td style='text-align: right;'>104.5</td>
 </tr>
-<tr class="specialist-row">
-<td><strong>🔥 Dangerous Illusionist</strong></td>
-<td style='text-align: right;'>+24.06</td>
-<td style='text-align: right;'>41.0%</td>
-<td style='text-align: right;'>16.9%</td>
-<td style='text-align: right;'>166</td>
-<td style='text-align: right;'>53.0</td>
-<td style='text-align: right;'>57.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.9</span></strong></td>
-</tr>
-<tr>
-<td>Jack the Ludo Bile</td>
-<td style='text-align: right;'>+23.93</td>
-<td style='text-align: right;'>39.2%</td>
-<td style='text-align: right;'>15.2%</td>
-<td style='text-align: right;'>314</td>
-<td style='text-align: right;'>51.8</td>
-<td style='text-align: right;'>43.6</td>
-<td style='text-align: right;'>95.4</td>
-</tr>
 <tr>
 <td>Trick Bullets</td>
-<td style='text-align: right;'>+23.30</td>
+<td style='text-align: right;'>+23.31</td>
 <td style='text-align: right;'>41.5%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>53</td>
@@ -128,33 +128,33 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Sure Gamble</strong></td>
-<td style='text-align: right;'>+21.58</td>
-<td style='text-align: right;'>39.1%</td>
+<td style='text-align: right;'>+21.77</td>
+<td style='text-align: right;'>39.2%</td>
 <td style='text-align: right;'>17.5%</td>
-<td style='text-align: right;'>128</td>
+<td style='text-align: right;'>130</td>
 <td style='text-align: right;'>56.7</td>
 <td style='text-align: right;'>55.3</td>
 <td style='text-align: right;'><strong><span style='color: red;'>112.1</span></strong></td>
 </tr>
 <tr>
-<td>Starry Sword Dance</td>
-<td style='text-align: right;'>+21.27</td>
-<td style='text-align: right;'>38.7%</td>
-<td style='text-align: right;'>17.4%</td>
-<td style='text-align: right;'>137</td>
-<td style='text-align: right;'>55.7</td>
-<td style='text-align: right;'>45.7</td>
-<td style='text-align: right;'>101.4</td>
-</tr>
-<tr>
 <td>Private Square</td>
-<td style='text-align: right;'>+20.52</td>
+<td style='text-align: right;'>+20.53</td>
 <td style='text-align: right;'>38.7%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>62</td>
 <td style='text-align: right;'>49.4</td>
 <td style='text-align: right;'>56.7</td>
 <td style='text-align: right;'>106.1</td>
+</tr>
+<tr>
+<td>Starry Sword Dance</td>
+<td style='text-align: right;'>+20.34</td>
+<td style='text-align: right;'>37.8%</td>
+<td style='text-align: right;'>17.4%</td>
+<td style='text-align: right;'>143</td>
+<td style='text-align: right;'>55.7</td>
+<td style='text-align: right;'>45.7</td>
+<td style='text-align: right;'>101.4</td>
 </tr>
 <tr>
 <td>Time Suppression</td>
@@ -168,7 +168,7 @@
 </tr>
 <tr>
 <td>Maid's Trick</td>
-<td style='text-align: right;'>+19.75</td>
+<td style='text-align: right;'>+19.76</td>
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>36</td>
@@ -178,7 +178,7 @@
 </tr>
 <tr>
 <td>Luna Clock</td>
-<td style='text-align: right;'>+19.28</td>
+<td style='text-align: right;'>+19.29</td>
 <td style='text-align: right;'>43.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>30</td>
@@ -188,27 +188,37 @@
 </tr>
 <tr>
 <td>Imaginary Timeline</td>
-<td style='text-align: right;'>+18.90</td>
+<td style='text-align: right;'>+19.03</td>
 <td style='text-align: right;'>34.6%</td>
-<td style='text-align: right;'>15.7%</td>
-<td style='text-align: right;'>350</td>
+<td style='text-align: right;'>15.6%</td>
+<td style='text-align: right;'>358</td>
 <td style='text-align: right;'>45.0</td>
 <td style='text-align: right;'>58.8</td>
 <td style='text-align: right;'>103.8</td>
 </tr>
 <tr>
 <td>Time Walk</td>
-<td style='text-align: right;'>+18.76</td>
+<td style='text-align: right;'>+18.77</td>
 <td style='text-align: right;'>37.5%</td>
-<td style='text-align: right;'>18.4%</td>
+<td style='text-align: right;'>18.3%</td>
 <td style='text-align: right;'>48</td>
 <td style='text-align: right;'>54.6</td>
 <td style='text-align: right;'>49.1</td>
 <td style='text-align: right;'>103.7</td>
 </tr>
 <tr>
+<td>Room Cleaning</td>
+<td style='text-align: right;'>+18.42</td>
+<td style='text-align: right;'>35.8%</td>
+<td style='text-align: right;'>17.4%</td>
+<td style='text-align: right;'>162</td>
+<td style='text-align: right;'>52.7</td>
+<td style='text-align: right;'>50.9</td>
+<td style='text-align: right;'>103.6</td>
+</tr>
+<tr>
 <td>Youkai Study</td>
-<td style='text-align: right;'>+18.14</td>
+<td style='text-align: right;'>+18.15</td>
 <td style='text-align: right;'>36.4%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>66</td>
@@ -218,7 +228,7 @@
 </tr>
 <tr>
 <td>Travel Preparation</td>
-<td style='text-align: right;'>+18.06</td>
+<td style='text-align: right;'>+18.04</td>
 <td style='text-align: right;'>34.6%</td>
 <td style='text-align: right;'>16.5%</td>
 <td style='text-align: right;'>266</td>
@@ -226,21 +236,11 @@
 <td style='text-align: right;'>53.3</td>
 <td style='text-align: right;'>99.4</td>
 </tr>
-<tr>
-<td>Room Cleaning</td>
-<td style='text-align: right;'>+17.98</td>
-<td style='text-align: right;'>35.4%</td>
-<td style='text-align: right;'>17.4%</td>
-<td style='text-align: right;'>161</td>
-<td style='text-align: right;'>52.7</td>
-<td style='text-align: right;'>50.9</td>
-<td style='text-align: right;'>103.6</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Cucumber Missile</strong></td>
-<td style='text-align: right;'>+17.68</td>
+<td style='text-align: right;'>+17.69</td>
 <td style='text-align: right;'>35.9%</td>
-<td style='text-align: right;'>18.3%</td>
+<td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>64</td>
 <td style='text-align: right;'><strong><span style='color: red;'>72.6</span></strong></td>
 <td style='text-align: right;'>40.8</td>
@@ -248,7 +248,7 @@
 </tr>
 <tr>
 <td>Tranquility</td>
-<td style='text-align: right;'>+17.61</td>
+<td style='text-align: right;'>+17.62</td>
 <td style='text-align: right;'>35.5%</td>
 <td style='text-align: right;'>17.9%</td>
 <td style='text-align: right;'>107</td>
@@ -258,7 +258,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Fortress of Silver</strong></td>
-<td style='text-align: right;'>+17.23</td>
+<td style='text-align: right;'>+17.24</td>
 <td style='text-align: right;'>36.2%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>47</td>
@@ -268,7 +268,7 @@
 </tr>
 <tr>
 <td>Vampire Huntress</td>
-<td style='text-align: right;'>+17.22</td>
+<td style='text-align: right;'>+17.23</td>
 <td style='text-align: right;'>35.1%</td>
 <td style='text-align: right;'>17.9%</td>
 <td style='text-align: right;'>114</td>
@@ -278,7 +278,7 @@
 </tr>
 <tr>
 <td>Purchase Materials</td>
-<td style='text-align: right;'>+17.17</td>
+<td style='text-align: right;'>+17.18</td>
 <td style='text-align: right;'>42.3%</td>
 <td style='text-align: right;'>18.5%</td>
 <td style='text-align: right;'>26</td>
@@ -288,7 +288,7 @@
 </tr>
 <tr>
 <td>Elegant Maid</td>
-<td style='text-align: right;'>+16.89</td>
+<td style='text-align: right;'>+16.90</td>
 <td style='text-align: right;'>35.1%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>77</td>
@@ -297,14 +297,14 @@
 <td style='text-align: right;'>94.6</td>
 </tr>
 <tr>
-<td>Princess Undine</td>
-<td style='text-align: right;'>+16.87</td>
-<td style='text-align: right;'>34.6%</td>
-<td style='text-align: right;'>17.8%</td>
-<td style='text-align: right;'>127</td>
-<td style='text-align: right;'>27.4</td>
-<td style='text-align: right;'>60.7</td>
-<td style='text-align: right;'>88.1</td>
+<td>Guard Up</td>
+<td style='text-align: right;'>+16.89</td>
+<td style='text-align: right;'>34.3%</td>
+<td style='text-align: right;'>17.4%</td>
+<td style='text-align: right;'>178</td>
+<td style='text-align: right;'>41.7</td>
+<td style='text-align: right;'>62.4</td>
+<td style='text-align: right;'>104.1</td>
 </tr>
 <tr>
 <td>Spatial Illusion</td>
@@ -318,7 +318,7 @@
 </tr>
 <tr>
 <td>Winter Resolution</td>
-<td style='text-align: right;'>+16.69</td>
+<td style='text-align: right;'>+16.70</td>
 <td style='text-align: right;'>34.7%</td>
 <td style='text-align: right;'>18.0%</td>
 <td style='text-align: right;'>95</td>
@@ -327,18 +327,18 @@
 <td style='text-align: right;'>80.6</td>
 </tr>
 <tr>
-<td>Guard Up</td>
-<td style='text-align: right;'>+16.67</td>
-<td style='text-align: right;'>34.1%</td>
-<td style='text-align: right;'>17.4%</td>
-<td style='text-align: right;'>173</td>
-<td style='text-align: right;'>41.7</td>
-<td style='text-align: right;'>62.4</td>
-<td style='text-align: right;'>104.1</td>
+<td>Melancholy Eruption</td>
+<td style='text-align: right;'>+16.69</td>
+<td style='text-align: right;'>37.8%</td>
+<td style='text-align: right;'>18.4%</td>
+<td style='text-align: right;'>37</td>
+<td style='text-align: right;'>41.2</td>
+<td style='text-align: right;'>53.7</td>
+<td style='text-align: right;'>94.9</td>
 </tr>
 <tr>
 <td>Great Tengu's Decree</td>
-<td style='text-align: right;'>+16.43</td>
+<td style='text-align: right;'>+16.44</td>
 <td style='text-align: right;'>36.6%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>41</td>
@@ -348,7 +348,7 @@
 </tr>
 <tr>
 <td>Silver Dimension</td>
-<td style='text-align: right;'>+16.34</td>
+<td style='text-align: right;'>+16.35</td>
 <td style='text-align: right;'>40.7%</td>
 <td style='text-align: right;'>18.5%</td>
 <td style='text-align: right;'>27</td>
@@ -356,29 +356,39 @@
 <td style='text-align: right;'>47.0</td>
 <td style='text-align: right;'>94.9</td>
 </tr>
+<tr>
+<td>Princess Undine</td>
+<td style='text-align: right;'>+16.32</td>
+<td style='text-align: right;'>34.1%</td>
+<td style='text-align: right;'>17.8%</td>
+<td style='text-align: right;'>132</td>
+<td style='text-align: right;'>27.4</td>
+<td style='text-align: right;'>60.7</td>
+<td style='text-align: right;'>88.1</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Play With Water</strong></td>
-<td style='text-align: right;'>+16.11</td>
+<td style='text-align: right;'>+16.15</td>
 <td style='text-align: right;'>33.1%</td>
-<td style='text-align: right;'>17.0%</td>
-<td style='text-align: right;'>242</td>
+<td style='text-align: right;'>16.9%</td>
+<td style='text-align: right;'>248</td>
 <td style='text-align: right;'><strong><span style='color: red;'>65.6</span></strong></td>
 <td style='text-align: right;'>52.7</td>
 <td style='text-align: right;'><strong><span style='color: red;'>118.3</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Knife of Damocles</strong></td>
-<td style='text-align: right;'>+16.07</td>
+<td style='text-align: right;'>+16.08</td>
 <td style='text-align: right;'>33.5%</td>
-<td style='text-align: right;'>17.5%</td>
-<td style='text-align: right;'>176</td>
+<td style='text-align: right;'>17.4%</td>
+<td style='text-align: right;'>179</td>
 <td style='text-align: right;'><strong><span style='color: red;'>69.8</span></strong></td>
 <td style='text-align: right;'>51.2</td>
 <td style='text-align: right;'><strong><span style='color: red;'>121.0</span></strong></td>
 </tr>
 <tr>
 <td>Accidental Dodge</td>
-<td style='text-align: right;'>+15.96</td>
+<td style='text-align: right;'>+15.97</td>
 <td style='text-align: right;'>34.0%</td>
 <td style='text-align: right;'>18.1%</td>
 <td style='text-align: right;'>97</td>
@@ -388,9 +398,9 @@
 </tr>
 <tr>
 <td>Apotheosis</td>
-<td style='text-align: right;'>+15.23</td>
+<td style='text-align: right;'>+15.24</td>
 <td style='text-align: right;'>34.9%</td>
-<td style='text-align: right;'>18.5%</td>
+<td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>43</td>
 <td style='text-align: right;'>38.5</td>
 <td style='text-align: right;'>39.3</td>
@@ -398,7 +408,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Danmaku Deflection</strong></td>
-<td style='text-align: right;'>+14.97</td>
+<td style='text-align: right;'>+14.98</td>
 <td style='text-align: right;'>33.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>60</td>
@@ -406,9 +416,19 @@
 <td style='text-align: right;'>61.8</td>
 <td style='text-align: right;'><strong><span style='color: red;'>115.5</span></strong></td>
 </tr>
+<tr>
+<td>Teacher's Dedication</td>
+<td style='text-align: right;'>+14.37</td>
+<td style='text-align: right;'>38.5%</td>
+<td style='text-align: right;'>18.5%</td>
+<td style='text-align: right;'>26</td>
+<td style='text-align: right;'>48.5</td>
+<td style='text-align: right;'>48.5</td>
+<td style='text-align: right;'>97.0</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Preparing the Banquet</strong></td>
-<td style='text-align: right;'>+13.94</td>
+<td style='text-align: right;'>+13.96</td>
 <td style='text-align: right;'>32.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>65</td>
@@ -418,7 +438,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Silver Loom</strong></td>
-<td style='text-align: right;'>+13.87</td>
+<td style='text-align: right;'>+13.88</td>
 <td style='text-align: right;'>32.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>62</td>
@@ -427,34 +447,14 @@
 <td style='text-align: right;'><strong><span style='color: red;'>122.8</span></strong></td>
 </tr>
 <tr>
-<td>Melancholy Eruption</td>
-<td style='text-align: right;'>+13.83</td>
-<td style='text-align: right;'>35.3%</td>
-<td style='text-align: right;'>18.5%</td>
-<td style='text-align: right;'>34</td>
-<td style='text-align: right;'>41.2</td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'>94.9</td>
-</tr>
-<tr>
 <td>Lunar Cycle</td>
-<td style='text-align: right;'>+13.67</td>
+<td style='text-align: right;'>+13.83</td>
 <td style='text-align: right;'>31.1%</td>
-<td style='text-align: right;'>17.4%</td>
-<td style='text-align: right;'>219</td>
+<td style='text-align: right;'>17.3%</td>
+<td style='text-align: right;'>228</td>
 <td style='text-align: right;'>43.3</td>
 <td style='text-align: right;'>47.6</td>
 <td style='text-align: right;'>90.8</td>
-</tr>
-<tr>
-<td>Teacher's Dedication</td>
-<td style='text-align: right;'>+13.54</td>
-<td style='text-align: right;'>40.0%</td>
-<td style='text-align: right;'>18.6%</td>
-<td style='text-align: right;'>20</td>
-<td style='text-align: right;'>48.5</td>
-<td style='text-align: right;'>48.5</td>
-<td style='text-align: right;'>97.0</td>
 </tr>
 </tbody>
 </table>
@@ -462,7 +462,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average money when visiting shops</strong>: 213.0 (Median: 228.5, N=428)</li>
+<li><strong>Average money when visiting shops</strong>: 212.2 (Median: 228.0, N=433)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -472,7 +472,7 @@
 
 <div class="shop-tendency-container">
 <div class="shop-tendency-column">
-<h4>With money in range: 0～150 Gold (N=116)</h4>
+<h4>With money in range: 0～150 Gold (N=120)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
@@ -486,6 +486,7 @@
 <li><span class="text-purchase">Starry Sword Dance</span>: 5</li>
 <li><span class="text-purchase">Play With Water</span>: 4</li>
 <li><span class="text-purchase">Dangerous Illusionist</span>: 4</li>
+<li><span class="text-purchase">Lunar Cycle</span>: 3</li>
 <li><span class="text-purchase">🧰 Water Gun</span>: 3</li>
 <li><span class="text-purchase">Tao Fetal Movement</span>: 3</li>
 <li><span class="text-purchase">Princess Undine</span>: 3</li>
@@ -494,7 +495,6 @@
 <li><span class="text-purchase">Private Square</span>: 2</li>
 <li><span class="text-purchase">Imaginary Timeline</span>: 2</li>
 <li><span class="text-purchase">Trick Bullets</span>: 2</li>
-<li><span class="text-purchase">Lunar Cycle</span>: 2</li>
 <li><span class="text-purchase">Heart Excerpt Slash</span>: 1</li>
 <li><span class="text-purchase">Déjà Vu</span>: 1</li>
 </ul>
@@ -506,7 +506,7 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Removed Cards
 <ul>
-<li><span class="text-remove">Poker Shot</span>: 30</li>
+<li><span class="text-remove">Poker Shot</span>: 31</li>
 <li><span class="text-remove">🌀 Creeping Hunger</span>: 14</li>
 <li><span class="text-remove">Black Key Defense</span>: 9</li>
 <li><span class="text-remove">Shoot</span>: 9</li>
@@ -516,7 +516,7 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>With money in range: 151～300 Gold (N=271)</h4>
+<h4>With money in range: 151～300 Gold (N=272)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
@@ -535,8 +535,8 @@
 <li><span class="text-purchase">Clean Energy</span>: 12</li>
 <li><span class="text-purchase">Travel Preparation</span>: 11</li>
 <li><span class="text-purchase">Lunar Cycle</span>: 11</li>
+<li><span class="text-purchase">Princess Undine</span>: 10</li>
 <li><span class="text-purchase">Ship's Phantom</span>: 9</li>
-<li><span class="text-purchase">Princess Undine</span>: 9</li>
 <li><span class="text-purchase">Purify the Land</span>: 8</li>
 <li><span class="text-purchase">Time Magic</span>: 8</li>
 <li><span class="text-purchase">Guard Up</span>: 8</li>
@@ -570,7 +570,7 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Removed Cards
 <ul>
-<li><span class="text-remove">Poker Shot</span>: 155</li>
+<li><span class="text-remove">Poker Shot</span>: 156</li>
 <li><span class="text-remove">🌀 Creeping Hunger</span>: 23</li>
 <li><span class="text-remove">Shoot</span>: 16</li>
 <li><span class="text-remove">Black Key Defense</span>: 7</li>
