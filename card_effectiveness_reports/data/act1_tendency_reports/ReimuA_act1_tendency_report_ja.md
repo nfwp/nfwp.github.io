@@ -19,8 +19,8 @@
 <li>昇天脚: 149回</li>
 <li>弾幕対決: 118回</li>
 <li>聖地巡礼: 82回</li>
-<li>陰陽宝玉: 68回</li>
 <li>住吉三神: 68回</li>
+<li>陰陽宝玉: 68回</li>
 <li>満月の咆哮: 64回</li>
 <li>紅内勁: 61回</li>
 <li>浄化活動: 43回</li>
@@ -63,9 +63,9 @@
 <td style='text-align: right;'>61.1%</td>
 <td style='text-align: right;'>26.2%</td>
 <td style='text-align: right;'>54</td>
-<td style='text-align: right;'>44.7</td>
+<td style='text-align: right;'>44.4</td>
 <td style='text-align: right;'>59.2</td>
-<td style='text-align: right;'>103.9</td>
+<td style='text-align: right;'>103.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 缶詰</strong></td>
@@ -73,9 +73,9 @@
 <td style='text-align: right;'>63.6%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>22</td>
-<td style='text-align: right;'>58.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.0</span></strong></td>
 <td style='text-align: right;'>73.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>131.8</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>133.3</span></strong></td>
 </tr>
 <tr>
 <td>厄祓い</td>
@@ -123,9 +123,9 @@
 <td style='text-align: right;'>46.2%</td>
 <td style='text-align: right;'>24.4%</td>
 <td style='text-align: right;'>422</td>
-<td style='text-align: right;'>43.2</td>
+<td style='text-align: right;'>42.5</td>
 <td style='text-align: right;'>62.3</td>
-<td style='text-align: right;'>105.5</td>
+<td style='text-align: right;'>104.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🌀 嫉妬</strong></td>
@@ -143,9 +143,9 @@
 <td style='text-align: right;'>47.7%</td>
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>151</td>
-<td style='text-align: right;'>39.1</td>
+<td style='text-align: right;'>38.7</td>
 <td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'>93.1</td>
+<td style='text-align: right;'>92.6</td>
 </tr>
 <tr>
 <td>護身の霊符</td>
@@ -163,9 +163,9 @@
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>25.6%</td>
 <td style='text-align: right;'>192</td>
-<td style='text-align: right;'>58.8</td>
+<td style='text-align: right;'>58.5</td>
 <td style='text-align: right;'>41.2</td>
-<td style='text-align: right;'>100.0</td>
+<td style='text-align: right;'>99.6</td>
 </tr>
 <tr>
 <td>緊縛陣</td>
@@ -183,9 +183,9 @@
 <td style='text-align: right;'>47.3%</td>
 <td style='text-align: right;'>25.7%</td>
 <td style='text-align: right;'>184</td>
-<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'>49.4</td>
 <td style='text-align: right;'>63.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>112.8</span></strong></td>
 </tr>
 <tr>
 <td>逆転結界</td>
@@ -193,9 +193,9 @@
 <td style='text-align: right;'>48.0%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>50</td>
-<td style='text-align: right;'>46.1</td>
+<td style='text-align: right;'>45.8</td>
 <td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>90.4</td>
+<td style='text-align: right;'>90.2</td>
 </tr>
 <tr>
 <td>鬼気怒濤</td>
@@ -244,8 +244,8 @@
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>359</td>
 <td style='text-align: right;'><strong><span style='color: red;'>62.9</span></strong></td>
-<td style='text-align: right;'>51.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.2</span></strong></td>
+<td style='text-align: right;'>51.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.0</span></strong></td>
 </tr>
 <tr>
 <td>神社の日常</td>
@@ -253,9 +253,9 @@
 <td style='text-align: right;'>51.5%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>33</td>
+<td style='text-align: right;'>46.3</td>
 <td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>93.2</td>
+<td style='text-align: right;'>92.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 博麗縁日</strong></td>
@@ -263,9 +263,9 @@
 <td style='text-align: right;'>46.2%</td>
 <td style='text-align: right;'>26.2%</td>
 <td style='text-align: right;'>91</td>
-<td style='text-align: right;'>59.2</td>
 <td style='text-align: right;'>58.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.1</span></strong></td>
+<td style='text-align: right;'>58.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.7</span></strong></td>
 </tr>
 <tr>
 <td>紅内勁</td>
@@ -283,9 +283,9 @@
 <td style='text-align: right;'>45.7%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>129</td>
-<td style='text-align: right;'>49.6</td>
-<td style='text-align: right;'>43.5</td>
-<td style='text-align: right;'>93.1</td>
+<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'>43.8</td>
+<td style='text-align: right;'>92.9</td>
 </tr>
 <tr>
 <td>博麗神拳</td>
@@ -383,9 +383,9 @@
 <td style='text-align: right;'>44.4%</td>
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>162</td>
-<td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>42.5</td>
-<td style='text-align: right;'>86.9</td>
+<td style='text-align: right;'>45.0</td>
+<td style='text-align: right;'>43.2</td>
+<td style='text-align: right;'>88.1</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 境界上空</strong></td>
@@ -404,8 +404,8 @@
 <td style='text-align: right;'>25.6%</td>
 <td style='text-align: right;'>232</td>
 <td style='text-align: right;'><strong><span style='color: red;'>61.8</span></strong></td>
-<td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>116.3</span></strong></td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>116.0</span></strong></td>
 </tr>
 <tr>
 <td>亜空点穴</td>
@@ -414,8 +414,8 @@
 <td style='text-align: right;'>25.2%</td>
 <td style='text-align: right;'>331</td>
 <td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>107.6</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>107.9</td>
 </tr>
 <tr>
 <td>御神酒</td>
@@ -424,8 +424,8 @@
 <td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>142</td>
 <td style='text-align: right;'>37.1</td>
-<td style='text-align: right;'>43.2</td>
-<td style='text-align: right;'>80.3</td>
+<td style='text-align: right;'>42.9</td>
+<td style='text-align: right;'>80.0</td>
 </tr>
 <tr>
 <td>天人飛翔</td>
@@ -491,8 +491,8 @@
 <li><span class="text-purchase">紅内勁</span>: 4回</li>
 <li><span class="text-purchase">住吉三神</span>: 4回</li>
 <li><span class="text-purchase">二重大結界</span>: 4回</li>
-<li><span class="text-purchase">境界遊行</span>: 2回</li>
 <li><span class="text-purchase">🧰 缶詰</span>: 2回</li>
+<li><span class="text-purchase">境界遊行</span>: 2回</li>
 <li><span class="text-purchase">厄祓い</span>: 2回</li>
 <li><span class="text-purchase">開運御札</span>: 2回</li>
 <li><span class="text-purchase">護身の霊符</span>: 2回</li>

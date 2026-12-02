@@ -31,8 +31,8 @@
 <li>Orthodox Rebellion: 20</li>
 <li>Crimson Energy Release: 18</li>
 <li>Full Moon Howl: 18</li>
-<li>Hand Warmer: 15</li>
 <li>True Full Moon: 15</li>
+<li>Hand Warmer: 15</li>
 <li>Spirit Assignment: 15</li>
 <li>Waste Utilization: 14</li>
 <li>Dark Satellite: 14</li>
@@ -62,9 +62,9 @@
 <td style='text-align: right;'>49.0%</td>
 <td style='text-align: right;'>20.6%</td>
 <td style='text-align: right;'>253</td>
-<td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>50.9</td>
-<td style='text-align: right;'>97.6</td>
+<td style='text-align: right;'>45.2</td>
+<td style='text-align: right;'>48.3</td>
+<td style='text-align: right;'>93.5</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🌀 Jealous</strong></td>
@@ -72,9 +72,9 @@
 <td style='text-align: right;'>59.1%</td>
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>22</td>
-<td style='text-align: right;'>47.7</td>
-<td style='text-align: right;'>63.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>111.5</span></strong></td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>58.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.3</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Canned Food</strong></td>
@@ -82,9 +82,9 @@
 <td style='text-align: right;'>46.4%</td>
 <td style='text-align: right;'>22.6%</td>
 <td style='text-align: right;'>69</td>
-<td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'>70.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>121.8</span></strong></td>
+<td style='text-align: right;'>50.7</td>
+<td style='text-align: right;'>68.6</td>
+<td style='text-align: right;'><strong><span style='color: red;'>119.2</span></strong></td>
 </tr>
 <tr>
 <td>Ready For Burst</td>
@@ -93,8 +93,8 @@
 <td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>129</td>
 <td style='text-align: right;'>34.7</td>
-<td style='text-align: right;'>51.2</td>
-<td style='text-align: right;'>85.9</td>
+<td style='text-align: right;'>52.0</td>
+<td style='text-align: right;'>86.7</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Luminous Mushroom</strong></td>
@@ -103,8 +103,8 @@
 <td style='text-align: right;'>20.1%</td>
 <td style='text-align: right;'>365</td>
 <td style='text-align: right;'>57.3</td>
-<td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.7</span></strong></td>
+<td style='text-align: right;'>53.6</td>
+<td style='text-align: right;'><strong><span style='color: red;'>111.0</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Radioactive Elements</strong></td>
@@ -112,9 +112,9 @@
 <td style='text-align: right;'>45.5%</td>
 <td style='text-align: right;'>22.6%</td>
 <td style='text-align: right;'>77</td>
-<td style='text-align: right;'><strong><span style='color: red;'>60.9</span></strong></td>
-<td style='text-align: right;'>46.4</td>
-<td style='text-align: right;'>107.3</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.0</span></strong></td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>106.7</td>
 </tr>
 <tr>
 <td>Firework Potion</td>
@@ -123,8 +123,8 @@
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>62</td>
 <td style='text-align: right;'>58.8</td>
-<td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>105.4</td>
+<td style='text-align: right;'>46.9</td>
+<td style='text-align: right;'>105.7</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Product of Failure</strong></td>
@@ -132,19 +132,19 @@
 <td style='text-align: right;'>42.7%</td>
 <td style='text-align: right;'>20.8%</td>
 <td style='text-align: right;'>295</td>
-<td style='text-align: right;'><strong><span style='color: red;'>62.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>61.4</span></strong></td>
 <td style='text-align: right;'>40.8</td>
-<td style='text-align: right;'>103.3</td>
+<td style='text-align: right;'>102.2</td>
 </tr>
-<tr class="specialist-row">
-<td><strong>🔥 Full Moon Howl</strong></td>
+<tr>
+<td>Full Moon Howl</td>
 <td style='text-align: right;'>+21.27</td>
 <td style='text-align: right;'>43.6%</td>
 <td style='text-align: right;'>22.4%</td>
 <td style='text-align: right;'>110</td>
-<td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'>57.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.2</span></strong></td>
+<td style='text-align: right;'>51.7</td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'>105.9</td>
 </tr>
 <tr>
 <td>Alioth</td>
@@ -152,9 +152,9 @@
 <td style='text-align: right;'>43.0%</td>
 <td style='text-align: right;'>21.8%</td>
 <td style='text-align: right;'>179</td>
-<td style='text-align: right;'>36.2</td>
-<td style='text-align: right;'>48.3</td>
-<td style='text-align: right;'>84.5</td>
+<td style='text-align: right;'>36.9</td>
+<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'>86.0</td>
 </tr>
 <tr>
 <td>Magic Converter</td>
@@ -163,8 +163,8 @@
 <td style='text-align: right;'>21.6%</td>
 <td style='text-align: right;'>213</td>
 <td style='text-align: right;'>40.4</td>
-<td style='text-align: right;'>53.1</td>
-<td style='text-align: right;'>93.5</td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>91.9</td>
 </tr>
 <tr>
 <td>Play Alone</td>
@@ -172,9 +172,9 @@
 <td style='text-align: right;'>48.5%</td>
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>33</td>
-<td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>29.7</td>
-<td style='text-align: right;'>73.0</td>
+<td style='text-align: right;'>42.7</td>
+<td style='text-align: right;'>32.7</td>
+<td style='text-align: right;'>75.4</td>
 </tr>
 <tr>
 <td>Emergency Defense</td>
@@ -182,9 +182,9 @@
 <td style='text-align: right;'>42.1%</td>
 <td style='text-align: right;'>21.4%</td>
 <td style='text-align: right;'>235</td>
-<td style='text-align: right;'>42.7</td>
+<td style='text-align: right;'>41.2</td>
 <td style='text-align: right;'>67.3</td>
-<td style='text-align: right;'>109.9</td>
+<td style='text-align: right;'>108.5</td>
 </tr>
 <tr>
 <td>🧰 Wolf Fur</td>
@@ -192,9 +192,9 @@
 <td style='text-align: right;'>42.7%</td>
 <td style='text-align: right;'>22.0%</td>
 <td style='text-align: right;'>157</td>
-<td style='text-align: right;'>44.0</td>
-<td style='text-align: right;'>40.0</td>
-<td style='text-align: right;'>84.0</td>
+<td style='text-align: right;'>45.8</td>
+<td style='text-align: right;'>39.5</td>
+<td style='text-align: right;'>85.3</td>
 </tr>
 <tr>
 <td>Bask in Stardust</td>
@@ -202,9 +202,9 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>170</td>
-<td style='text-align: right;'>44.9</td>
-<td style='text-align: right;'>52.8</td>
-<td style='text-align: right;'>97.7</td>
+<td style='text-align: right;'>44.6</td>
+<td style='text-align: right;'>53.4</td>
+<td style='text-align: right;'>98.0</td>
 </tr>
 <tr>
 <td>Directional Laser</td>
@@ -212,9 +212,9 @@
 <td style='text-align: right;'>43.1%</td>
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>65</td>
-<td style='text-align: right;'>41.2</td>
-<td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>95.4</td>
+<td style='text-align: right;'>39.5</td>
+<td style='text-align: right;'>53.1</td>
+<td style='text-align: right;'>92.6</td>
 </tr>
 <tr>
 <td>Mushroom Feast</td>
@@ -222,9 +222,9 @@
 <td style='text-align: right;'>41.5%</td>
 <td style='text-align: right;'>21.3%</td>
 <td style='text-align: right;'>260</td>
-<td style='text-align: right;'>37.5</td>
-<td style='text-align: right;'>68.6</td>
-<td style='text-align: right;'>106.1</td>
+<td style='text-align: right;'>38.0</td>
+<td style='text-align: right;'>70.3</td>
+<td style='text-align: right;'>108.4</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Astrology Study</strong></td>
@@ -233,8 +233,8 @@
 <td style='text-align: right;'>23.0%</td>
 <td style='text-align: right;'>28</td>
 <td style='text-align: right;'><strong><span style='color: red;'>64.5</span></strong></td>
-<td style='text-align: right;'>52.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>116.8</span></strong></td>
+<td style='text-align: right;'>52.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.3</span></strong></td>
 </tr>
 <tr>
 <td>Ageless Dream</td>
@@ -242,9 +242,9 @@
 <td style='text-align: right;'>41.1%</td>
 <td style='text-align: right;'>20.9%</td>
 <td style='text-align: right;'>314</td>
+<td style='text-align: right;'>52.5</td>
 <td style='text-align: right;'>51.7</td>
-<td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'>103.2</td>
+<td style='text-align: right;'>104.3</td>
 </tr>
 <tr>
 <td>Witch's Crucible</td>
@@ -252,9 +252,9 @@
 <td style='text-align: right;'>42.0%</td>
 <td style='text-align: right;'>22.0%</td>
 <td style='text-align: right;'>162</td>
-<td style='text-align: right;'>55.4</td>
-<td style='text-align: right;'>46.1</td>
-<td style='text-align: right;'>101.5</td>
+<td style='text-align: right;'>55.7</td>
+<td style='text-align: right;'>45.2</td>
+<td style='text-align: right;'>100.9</td>
 </tr>
 <tr>
 <td>Parting Woes</td>
@@ -262,9 +262,9 @@
 <td style='text-align: right;'>42.6%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>61</td>
-<td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'>48.0</td>
-<td style='text-align: right;'>101.4</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>45.8</td>
+<td style='text-align: right;'>100.3</td>
 </tr>
 <tr>
 <td>Meltdown</td>
@@ -272,9 +272,9 @@
 <td style='text-align: right;'>45.9%</td>
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>37</td>
-<td style='text-align: right;'>52.5</td>
-<td style='text-align: right;'>47.7</td>
-<td style='text-align: right;'>100.3</td>
+<td style='text-align: right;'>53.1</td>
+<td style='text-align: right;'>48.0</td>
+<td style='text-align: right;'>101.1</td>
 </tr>
 <tr>
 <td>Danmaku Notes</td>
@@ -292,9 +292,9 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>59</td>
-<td style='text-align: right;'>57.0</td>
+<td style='text-align: right;'>56.7</td>
 <td style='text-align: right;'>60.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>117.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.1</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Violin Solo</strong></td>
@@ -302,9 +302,9 @@
 <td style='text-align: right;'>42.1%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>57</td>
-<td style='text-align: right;'>59.2</td>
-<td style='text-align: right;'>58.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>117.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>63.1</span></strong></td>
+<td style='text-align: right;'>62.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>125.6</span></strong></td>
 </tr>
 <tr>
 <td>Hand Warmer</td>
@@ -312,9 +312,9 @@
 <td style='text-align: right;'>40.1%</td>
 <td style='text-align: right;'>21.1%</td>
 <td style='text-align: right;'>304</td>
-<td style='text-align: right;'>48.8</td>
-<td style='text-align: right;'>42.0</td>
-<td style='text-align: right;'>90.8</td>
+<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>42.3</td>
+<td style='text-align: right;'>91.7</td>
 </tr>
 <tr>
 <td>Fluorescent Forest</td>
@@ -323,8 +323,8 @@
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>196</td>
 <td style='text-align: right;'>40.8</td>
-<td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>84.1</td>
+<td style='text-align: right;'>43.0</td>
+<td style='text-align: right;'>83.8</td>
 </tr>
 <tr>
 <td>Wheel of Misfortune</td>
@@ -332,9 +332,9 @@
 <td style='text-align: right;'>41.0%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>61</td>
-<td style='text-align: right;'>48.0</td>
+<td style='text-align: right;'>47.5</td>
 <td style='text-align: right;'>38.0</td>
-<td style='text-align: right;'>86.0</td>
+<td style='text-align: right;'>85.5</td>
 </tr>
 <tr>
 <td>Clean Energy</td>
@@ -343,8 +343,8 @@
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>86</td>
 <td style='text-align: right;'>31.4</td>
-<td style='text-align: right;'>48.8</td>
-<td style='text-align: right;'>80.2</td>
+<td style='text-align: right;'>49.6</td>
+<td style='text-align: right;'>81.0</td>
 </tr>
 <tr>
 <td>Shoot the Moon</td>
@@ -352,9 +352,9 @@
 <td style='text-align: right;'>40.4%</td>
 <td style='text-align: right;'>22.6%</td>
 <td style='text-align: right;'>99</td>
-<td style='text-align: right;'>46.9</td>
+<td style='text-align: right;'>48.3</td>
 <td style='text-align: right;'>48.5</td>
-<td style='text-align: right;'>95.5</td>
+<td style='text-align: right;'>96.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Refine Potion</strong></td>
@@ -363,8 +363,8 @@
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>46</td>
 <td style='text-align: right;'><strong><span style='color: red;'>63.8</span></strong></td>
-<td style='text-align: right;'>51.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>115.5</span></strong></td>
+<td style='text-align: right;'>52.3</td>
+<td style='text-align: right;'><strong><span style='color: red;'>116.0</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Sin of the Black Pegasus</strong></td>
@@ -373,8 +373,8 @@
 <td style='text-align: right;'>22.3%</td>
 <td style='text-align: right;'>150</td>
 <td style='text-align: right;'><strong><span style='color: red;'>62.0</span></strong></td>
-<td style='text-align: right;'>50.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.6</span></strong></td>
+<td style='text-align: right;'>48.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.8</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Red Star Explosion</strong></td>
@@ -382,9 +382,9 @@
 <td style='text-align: right;'>39.7%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>63</td>
-<td style='text-align: right;'><strong><span style='color: red;'>60.0</span></strong></td>
+<td style='text-align: right;'>59.2</td>
 <td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.7</span></strong></td>
 </tr>
 <tr>
 <td>🧰 Ballistic Shield</td>
@@ -392,9 +392,9 @@
 <td style='text-align: right;'>39.4%</td>
 <td style='text-align: right;'>22.6%</td>
 <td style='text-align: right;'>104</td>
-<td style='text-align: right;'>39.5</td>
+<td style='text-align: right;'>40.0</td>
 <td style='text-align: right;'>58.0</td>
-<td style='text-align: right;'>97.6</td>
+<td style='text-align: right;'>98.0</td>
 </tr>
 <tr>
 <td>Keyboard Solo</td>
@@ -402,9 +402,9 @@
 <td style='text-align: right;'>47.8%</td>
 <td style='text-align: right;'>23.0%</td>
 <td style='text-align: right;'>23</td>
-<td style='text-align: right;'>40.0</td>
-<td style='text-align: right;'>49.6</td>
-<td style='text-align: right;'>89.6</td>
+<td style='text-align: right;'>41.6</td>
+<td style='text-align: right;'>46.4</td>
+<td style='text-align: right;'>87.9</td>
 </tr>
 <tr>
 <td>Stargazing</td>
@@ -412,9 +412,9 @@
 <td style='text-align: right;'>39.1%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>69</td>
-<td style='text-align: right;'>47.2</td>
-<td style='text-align: right;'>43.7</td>
-<td style='text-align: right;'>90.9</td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>43.3</td>
+<td style='text-align: right;'>90.0</td>
 </tr>
 <tr>
 <td>Run Away</td>
@@ -423,8 +423,8 @@
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>48</td>
 <td style='text-align: right;'>33.8</td>
-<td style='text-align: right;'>50.1</td>
-<td style='text-align: right;'>83.9</td>
+<td style='text-align: right;'>50.9</td>
+<td style='text-align: right;'>84.7</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Final Spark</strong></td>
@@ -432,9 +432,9 @@
 <td style='text-align: right;'>38.8%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>67</td>
-<td style='text-align: right;'><strong><span style='color: red;'>73.1</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>70.3</span></strong></td>
 <td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>127.0</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>124.2</span></strong></td>
 </tr>
 <tr>
 <td>Devour Desires</td>
@@ -442,9 +442,9 @@
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>23.0%</td>
 <td style='text-align: right;'>36</td>
-<td style='text-align: right;'>36.9</td>
-<td style='text-align: right;'>57.0</td>
-<td style='text-align: right;'>93.9</td>
+<td style='text-align: right;'>36.2</td>
+<td style='text-align: right;'>57.3</td>
+<td style='text-align: right;'>93.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 First Aid Kit</strong></td>
@@ -591,21 +591,21 @@
 <li><span class="text-purchase">🧰 Ballistic Shield</span>: 5</li>
 <li><span class="text-purchase">🧰 Canned Food</span>: 4</li>
 <li><span class="text-purchase">🧰 Water Gun</span>: 4</li>
-<li><span class="text-purchase">Luminous Mushroom</span>: 3</li>
 <li><span class="text-purchase">Devil's Codex</span>: 3</li>
 <li><span class="text-purchase">🧰 Supply Backpack</span>: 3</li>
 <li><span class="text-purchase">Fluorescent Forest</span>: 3</li>
 <li><span class="text-purchase">Dark Satellite</span>: 3</li>
 <li><span class="text-purchase">Bask in Stardust</span>: 3</li>
+<li><span class="text-purchase">Luminous Mushroom</span>: 3</li>
 <li><span class="text-purchase">Clean Energy</span>: 3</li>
-<li><span class="text-purchase">Ageless Dream</span>: 2</li>
-<li><span class="text-purchase">Hand Warmer</span>: 2</li>
 <li><span class="text-purchase">🧰 First Aid Kit</span>: 2</li>
+<li><span class="text-purchase">Ageless Dream</span>: 2</li>
 <li><span class="text-purchase">Cucumber Missile</span>: 2</li>
 <li><span class="text-purchase">Radioactive Elements</span>: 2</li>
 <li><span class="text-purchase">Too Big to Fail</span>: 2</li>
 <li><span class="text-purchase">Unexplained Fever</span>: 2</li>
 <li><span class="text-purchase">"Borrow" Materials</span>: 2</li>
+<li><span class="text-purchase">Hand Warmer</span>: 2</li>
 <li><span class="text-purchase">Product of Failure</span>: 2</li>
 <li><span class="text-purchase">🧰 Charged Tambourine</span>: 1</li>
 </ul>
@@ -615,7 +615,6 @@
 <ul>
 <li><span class="text-exhibit">Membership Card</span>: 3</li>
 <li><span class="text-exhibit">Hakurei Amulet</span>: 2</li>
-<li><span class="text-exhibit">Nimble Fabric</span>: 1</li>
 <li><span class="text-exhibit">Take-Copter</span>: 1</li>
 <li><span class="text-exhibit">Ribbon</span>: 1</li>
 <li><span class="text-exhibit">Oil</span>: 1</li>
@@ -624,6 +623,7 @@
 <li><span class="text-exhibit">Smart Speaker</span>: 1</li>
 <li><span class="text-exhibit">Soulgem</span>: 1</li>
 <li><span class="text-exhibit">Delicious Cookie</span>: 1</li>
+<li><span class="text-exhibit">Nimble Fabric</span>: 1</li>
 <li><span class="text-exhibit">Tengu's Pompoms</span>: 1</li>
 </ul>
 </div>

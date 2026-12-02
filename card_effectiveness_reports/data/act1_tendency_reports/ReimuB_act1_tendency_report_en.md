@@ -21,8 +21,8 @@
 <li>Talisman Protection: 38</li>
 <li>Orb of Duality: 37</li>
 <li>Spell Card Duel: 33</li>
-<li>Balanced Orbs: 30</li>
 <li>Three Gods of Sumiyoshi: 30</li>
+<li>Balanced Orbs: 30</li>
 <li>Freefly: 26</li>
 </ul></div>
 <div class="column"><ul>
@@ -62,9 +62,9 @@
 <td style='text-align: right;'>54.8%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>42</td>
-<td style='text-align: right;'>42.5</td>
-<td style='text-align: right;'>70.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.9</span></strong></td>
+<td style='text-align: right;'>43.1</td>
+<td style='text-align: right;'>70.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.5</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Canned Food</strong></td>
@@ -72,9 +72,9 @@
 <td style='text-align: right;'>57.6%</td>
 <td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>33</td>
-<td style='text-align: right;'>48.0</td>
-<td style='text-align: right;'>73.1</td>
-<td style='text-align: right;'><strong><span style='color: red;'>121.2</span></strong></td>
+<td style='text-align: right;'>47.9</td>
+<td style='text-align: right;'>73.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>121.1</span></strong></td>
 </tr>
 <tr>
 <td>Cleansing Exorcism</td>
@@ -82,9 +82,9 @@
 <td style='text-align: right;'>48.4%</td>
 <td style='text-align: right;'>23.0%</td>
 <td style='text-align: right;'>126</td>
-<td style='text-align: right;'>47.8</td>
-<td style='text-align: right;'>45.0</td>
-<td style='text-align: right;'>92.8</td>
+<td style='text-align: right;'>47.7</td>
+<td style='text-align: right;'>45.8</td>
+<td style='text-align: right;'>93.5</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Fist of the Hakurei</strong></td>
@@ -92,9 +92,9 @@
 <td style='text-align: right;'>54.3%</td>
 <td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>35</td>
-<td style='text-align: right;'>56.5</td>
-<td style='text-align: right;'>58.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.7</span></strong></td>
+<td style='text-align: right;'>56.0</td>
+<td style='text-align: right;'>58.3</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.2</span></strong></td>
 </tr>
 <tr>
 <td>🧰 Ballistic Shield</td>
@@ -102,9 +102,9 @@
 <td style='text-align: right;'>60.9%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>23</td>
-<td style='text-align: right;'>34.6</td>
-<td style='text-align: right;'>55.9</td>
-<td style='text-align: right;'>90.5</td>
+<td style='text-align: right;'>35.3</td>
+<td style='text-align: right;'>55.1</td>
+<td style='text-align: right;'>90.4</td>
 </tr>
 <tr>
 <td>Sake Offering</td>
@@ -112,19 +112,19 @@
 <td style='text-align: right;'>46.8%</td>
 <td style='text-align: right;'>23.7%</td>
 <td style='text-align: right;'>77</td>
-<td style='text-align: right;'>43.8</td>
-<td style='text-align: right;'>47.0</td>
-<td style='text-align: right;'>90.8</td>
+<td style='text-align: right;'>44.0</td>
+<td style='text-align: right;'>47.1</td>
+<td style='text-align: right;'>91.2</td>
 </tr>
-<tr>
-<td>Dance of Sacred Sakura</td>
+<tr class="specialist-row">
+<td><strong>🔥 Dance of Sacred Sakura</strong></td>
 <td style='text-align: right;'>+22.98</td>
 <td style='text-align: right;'>46.9%</td>
 <td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>64</td>
-<td style='text-align: right;'>59.3</td>
-<td style='text-align: right;'>36.8</td>
-<td style='text-align: right;'>96.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.2</span></strong></td>
+<td style='text-align: right;'>35.3</td>
+<td style='text-align: right;'>95.6</td>
 </tr>
 <tr>
 <td>True Majesty</td>
@@ -132,9 +132,9 @@
 <td style='text-align: right;'>46.4%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>56</td>
-<td style='text-align: right;'>43.5</td>
-<td style='text-align: right;'>43.2</td>
-<td style='text-align: right;'>86.7</td>
+<td style='text-align: right;'>43.7</td>
+<td style='text-align: right;'>43.4</td>
+<td style='text-align: right;'>87.1</td>
 </tr>
 <tr>
 <td>Talisman Protection</td>
@@ -142,9 +142,9 @@
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>21.8%</td>
 <td style='text-align: right;'>262</td>
-<td style='text-align: right;'>36.8</td>
-<td style='text-align: right;'>51.4</td>
-<td style='text-align: right;'>88.2</td>
+<td style='text-align: right;'>36.1</td>
+<td style='text-align: right;'>51.3</td>
+<td style='text-align: right;'>87.3</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Yin-Yang Rune</strong></td>
@@ -152,19 +152,19 @@
 <td style='text-align: right;'>46.2%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>52</td>
-<td style='text-align: right;'>52.0</td>
-<td style='text-align: right;'>66.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.3</span></strong></td>
+<td style='text-align: right;'>51.8</td>
+<td style='text-align: right;'>66.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.2</span></strong></td>
 </tr>
-<tr>
-<td>Superspeed Flier</td>
+<tr class="specialist-row">
+<td><strong>🔥 Superspeed Flier</strong></td>
 <td style='text-align: right;'>+21.89</td>
 <td style='text-align: right;'>56.5%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>23</td>
-<td style='text-align: right;'>53.0</td>
-<td style='text-align: right;'>55.0</td>
-<td style='text-align: right;'>108.0</td>
+<td style='text-align: right;'>56.6</td>
+<td style='text-align: right;'>56.9</td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.5</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Pagoda's Glare</strong></td>
@@ -172,9 +172,9 @@
 <td style='text-align: right;'>45.5%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>55</td>
-<td style='text-align: right;'><strong><span style='color: red;'>66.3</span></strong></td>
-<td style='text-align: right;'>49.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>116.2</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>67.4</span></strong></td>
+<td style='text-align: right;'>52.6</td>
+<td style='text-align: right;'><strong><span style='color: red;'>120.0</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Permanent Border</strong></td>
@@ -183,8 +183,8 @@
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>182</td>
 <td style='text-align: right;'><strong><span style='color: red;'>68.7</span></strong></td>
-<td style='text-align: right;'>47.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>115.9</span></strong></td>
+<td style='text-align: right;'>47.7</td>
+<td style='text-align: right;'><strong><span style='color: red;'>116.4</span></strong></td>
 </tr>
 <tr>
 <td>Freefly</td>
@@ -192,9 +192,9 @@
 <td style='text-align: right;'>44.8%</td>
 <td style='text-align: right;'>23.6%</td>
 <td style='text-align: right;'>96</td>
-<td style='text-align: right;'>51.4</td>
-<td style='text-align: right;'>42.8</td>
-<td style='text-align: right;'>94.3</td>
+<td style='text-align: right;'>51.3</td>
+<td style='text-align: right;'>43.1</td>
+<td style='text-align: right;'>94.4</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Hakurei Temple Fair</strong></td>
@@ -202,9 +202,9 @@
 <td style='text-align: right;'>44.8%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>58</td>
-<td style='text-align: right;'><strong><span style='color: red;'>61.1</span></strong></td>
-<td style='text-align: right;'>53.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>62.7</span></strong></td>
+<td style='text-align: right;'>55.7</td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.4</span></strong></td>
 </tr>
 <tr>
 <td>Binding Border</td>
@@ -212,9 +212,9 @@
 <td style='text-align: right;'>43.0%</td>
 <td style='text-align: right;'>22.3%</td>
 <td style='text-align: right;'>230</td>
-<td style='text-align: right;'>52.2</td>
-<td style='text-align: right;'>46.4</td>
-<td style='text-align: right;'>98.7</td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>98.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Secret Orbs</strong></td>
@@ -222,9 +222,9 @@
 <td style='text-align: right;'>44.4%</td>
 <td style='text-align: right;'>23.7%</td>
 <td style='text-align: right;'>90</td>
-<td style='text-align: right;'><strong><span style='color: red;'>63.2</span></strong></td>
-<td style='text-align: right;'>51.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>63.3</span></strong></td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.8</span></strong></td>
 </tr>
 <tr>
 <td>Orb of Duality</td>
@@ -232,9 +232,19 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>22.6%</td>
 <td style='text-align: right;'>205</td>
-<td style='text-align: right;'>45.6</td>
-<td style='text-align: right;'>54.1</td>
-<td style='text-align: right;'>99.7</td>
+<td style='text-align: right;'>45.5</td>
+<td style='text-align: right;'>53.9</td>
+<td style='text-align: right;'>99.4</td>
+</tr>
+<tr>
+<td>Hakurei Illusion</td>
+<td style='text-align: right;'>+19.61</td>
+<td style='text-align: right;'>52.0%</td>
+<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>25</td>
+<td style='text-align: right;'>53.1</td>
+<td style='text-align: right;'>46.3</td>
+<td style='text-align: right;'>99.5</td>
 </tr>
 <tr>
 <td>🧰 Water Gun</td>
@@ -243,18 +253,8 @@
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>25</td>
 <td style='text-align: right;'>38.4</td>
-<td style='text-align: right;'>64.6</td>
+<td style='text-align: right;'>64.7</td>
 <td style='text-align: right;'>103.0</td>
-</tr>
-<tr>
-<td>Hakurei Illusion</td>
-<td style='text-align: right;'>+19.61</td>
-<td style='text-align: right;'>52.0%</td>
-<td style='text-align: right;'>24.3%</td>
-<td style='text-align: right;'>25</td>
-<td style='text-align: right;'>53.6</td>
-<td style='text-align: right;'>46.2</td>
-<td style='text-align: right;'>99.7</td>
 </tr>
 <tr>
 <td>Dichromatic Lotus Butterfly</td>
@@ -262,9 +262,9 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>28</td>
-<td style='text-align: right;'>55.0</td>
-<td style='text-align: right;'>39.4</td>
-<td style='text-align: right;'>94.4</td>
+<td style='text-align: right;'>54.8</td>
+<td style='text-align: right;'>39.3</td>
+<td style='text-align: right;'>94.1</td>
 </tr>
 <tr>
 <td>Fleeting Fantasy</td>
@@ -272,9 +272,9 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>28</td>
-<td style='text-align: right;'>54.4</td>
-<td style='text-align: right;'>44.1</td>
-<td style='text-align: right;'>98.5</td>
+<td style='text-align: right;'>53.9</td>
+<td style='text-align: right;'>44.0</td>
+<td style='text-align: right;'>98.0</td>
 </tr>
 <tr>
 <td>Full Moon Howl</td>
@@ -282,9 +282,9 @@
 <td style='text-align: right;'>42.3%</td>
 <td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>78</td>
-<td style='text-align: right;'>54.1</td>
-<td style='text-align: right;'>54.7</td>
-<td style='text-align: right;'>108.8</td>
+<td style='text-align: right;'>53.7</td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'>107.9</td>
 </tr>
 <tr>
 <td>Barrier Slam</td>
@@ -292,9 +292,9 @@
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>23.4%</td>
 <td style='text-align: right;'>139</td>
-<td style='text-align: right;'>55.3</td>
-<td style='text-align: right;'>48.3</td>
-<td style='text-align: right;'>103.6</td>
+<td style='text-align: right;'>55.1</td>
+<td style='text-align: right;'>48.7</td>
+<td style='text-align: right;'>103.8</td>
 </tr>
 <tr>
 <td>Faithful Meditation</td>
@@ -302,9 +302,9 @@
 <td style='text-align: right;'>48.3%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>29</td>
-<td style='text-align: right;'>49.4</td>
-<td style='text-align: right;'>52.7</td>
-<td style='text-align: right;'>102.1</td>
+<td style='text-align: right;'>50.5</td>
+<td style='text-align: right;'>53.4</td>
+<td style='text-align: right;'>103.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Trumpet Solo</strong></td>
@@ -312,29 +312,9 @@
 <td style='text-align: right;'>42.1%</td>
 <td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>57</td>
-<td style='text-align: right;'><strong><span style='color: red;'>67.4</span></strong></td>
-<td style='text-align: right;'>35.4</td>
-<td style='text-align: right;'>102.8</td>
-</tr>
-<tr>
-<td>🌀 Jealous</td>
-<td style='text-align: right;'>+17.83</td>
-<td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>41</td>
-<td style='text-align: right;'>39.4</td>
-<td style='text-align: right;'>41.4</td>
-<td style='text-align: right;'>80.8</td>
-</tr>
-<tr>
-<td>Edge of Fantasy</td>
-<td style='text-align: right;'>+17.83</td>
-<td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>41</td>
-<td style='text-align: right;'>29.6</td>
-<td style='text-align: right;'>45.9</td>
-<td style='text-align: right;'>75.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>66.4</span></strong></td>
+<td style='text-align: right;'>34.6</td>
+<td style='text-align: right;'>100.9</td>
 </tr>
 <tr>
 <td>Talisman of Dreams</td>
@@ -342,9 +322,19 @@
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>41</td>
-<td style='text-align: right;'>53.8</td>
-<td style='text-align: right;'>29.6</td>
-<td style='text-align: right;'>83.4</td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'>32.6</td>
+<td style='text-align: right;'>86.8</td>
+</tr>
+<tr>
+<td>Edge of Fantasy</td>
+<td style='text-align: right;'>+17.83</td>
+<td style='text-align: right;'>43.9%</td>
+<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>41</td>
+<td style='text-align: right;'>29.5</td>
+<td style='text-align: right;'>47.4</td>
+<td style='text-align: right;'>77.0</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Tranquility</strong></td>
@@ -352,9 +342,19 @@
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>41</td>
-<td style='text-align: right;'>49.6</td>
+<td style='text-align: right;'>49.5</td>
 <td style='text-align: right;'>63.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>113.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.4</span></strong></td>
+</tr>
+<tr>
+<td>🌀 Jealous</td>
+<td style='text-align: right;'>+17.83</td>
+<td style='text-align: right;'>43.9%</td>
+<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>41</td>
+<td style='text-align: right;'>39.3</td>
+<td style='text-align: right;'>41.4</td>
+<td style='text-align: right;'>80.7</td>
 </tr>
 <tr>
 <td>Crimson Energy Release</td>
@@ -362,9 +362,9 @@
 <td style='text-align: right;'>43.2%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>44</td>
-<td style='text-align: right;'>37.4</td>
-<td style='text-align: right;'>48.0</td>
-<td style='text-align: right;'>85.4</td>
+<td style='text-align: right;'>37.3</td>
+<td style='text-align: right;'>48.2</td>
+<td style='text-align: right;'>85.5</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Entrench Body</strong></td>
@@ -372,9 +372,9 @@
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>84</td>
-<td style='text-align: right;'><strong><span style='color: red;'>61.6</span></strong></td>
-<td style='text-align: right;'>41.8</td>
-<td style='text-align: right;'>103.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.7</span></strong></td>
+<td style='text-align: right;'>42.1</td>
+<td style='text-align: right;'>102.8</td>
 </tr>
 <tr>
 <td>Clean Energy</td>
@@ -382,9 +382,9 @@
 <td style='text-align: right;'>46.7%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>30</td>
-<td style='text-align: right;'>45.3</td>
-<td style='text-align: right;'>54.4</td>
-<td style='text-align: right;'>99.7</td>
+<td style='text-align: right;'>49.2</td>
+<td style='text-align: right;'>56.3</td>
+<td style='text-align: right;'>105.5</td>
 </tr>
 <tr>
 <td>Purify the Land</td>
@@ -392,8 +392,8 @@
 <td style='text-align: right;'>41.1%</td>
 <td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>90</td>
-<td style='text-align: right;'>40.7</td>
-<td style='text-align: right;'>44.4</td>
+<td style='text-align: right;'>40.2</td>
+<td style='text-align: right;'>44.9</td>
 <td style='text-align: right;'>85.1</td>
 </tr>
 <tr>
@@ -402,9 +402,9 @@
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>48</td>
-<td style='text-align: right;'>47.3</td>
-<td style='text-align: right;'>47.5</td>
-<td style='text-align: right;'>94.8</td>
+<td style='text-align: right;'>47.1</td>
+<td style='text-align: right;'>47.9</td>
+<td style='text-align: right;'>95.1</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Dimensional Point Rift</strong></td>
@@ -412,9 +412,9 @@
 <td style='text-align: right;'>40.3%</td>
 <td style='text-align: right;'>23.5%</td>
 <td style='text-align: right;'>134</td>
-<td style='text-align: right;'><strong><span style='color: red;'>64.6</span></strong></td>
-<td style='text-align: right;'>59.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>123.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>63.9</span></strong></td>
+<td style='text-align: right;'>59.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>123.3</span></strong></td>
 </tr>
 <tr>
 <td>Above the Realm</td>
@@ -422,9 +422,9 @@
 <td style='text-align: right;'>40.3%</td>
 <td style='text-align: right;'>23.6%</td>
 <td style='text-align: right;'>129</td>
-<td style='text-align: right;'>50.9</td>
+<td style='text-align: right;'>50.3</td>
 <td style='text-align: right;'>58.6</td>
-<td style='text-align: right;'>109.5</td>
+<td style='text-align: right;'>108.9</td>
 </tr>
 <tr>
 <td>Breaking Boundaries</td>
@@ -432,8 +432,8 @@
 <td style='text-align: right;'>44.1%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>34</td>
-<td style='text-align: right;'>54.7</td>
-<td style='text-align: right;'>46.7</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>46.9</td>
 <td style='text-align: right;'>101.4</td>
 </tr>
 <tr>
@@ -442,9 +442,9 @@
 <td style='text-align: right;'>39.5%</td>
 <td style='text-align: right;'>23.3%</td>
 <td style='text-align: right;'>162</td>
-<td style='text-align: right;'>46.7</td>
-<td style='text-align: right;'>56.8</td>
-<td style='text-align: right;'>103.5</td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>56.6</td>
+<td style='text-align: right;'>103.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Evil-Sealing Circle</strong></td>
@@ -454,7 +454,7 @@
 <td style='text-align: right;'>75</td>
 <td style='text-align: right;'>57.2</td>
 <td style='text-align: right;'>57.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.3</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.5</span></strong></td>
 </tr>
 </tbody>
 </table>
@@ -535,11 +535,11 @@
 <li><span class="text-purchase">Ascension Kick</span>: 4</li>
 <li><span class="text-purchase">Wandering Heaven</span>: 4</li>
 <li><span class="text-purchase">Heart Excerpt Slash</span>: 4</li>
-<li><span class="text-purchase">Hakurei Temple Fair</span>: 3</li>
 <li><span class="text-purchase">Three Gods of Sumiyoshi</span>: 3</li>
 <li><span class="text-purchase">Entrench Body</span>: 3</li>
 <li><span class="text-purchase">Crimson Energy Release</span>: 3</li>
 <li><span class="text-purchase">Cleansing Exorcism</span>: 3</li>
+<li><span class="text-purchase">Hakurei Temple Fair</span>: 3</li>
 <li><span class="text-purchase">Great Duplex Barrier</span>: 3</li>
 <li><span class="text-purchase">Indiscriminate Ignition</span>: 2</li>
 </ul>
@@ -553,7 +553,6 @@
 <li><span class="text-exhibit">Hakurei Amulet</span>: 3</li>
 <li><span class="text-exhibit">Tengu's Fan</span>: 2</li>
 <li><span class="text-exhibit">Peony</span>: 2</li>
-<li><span class="text-exhibit">Black Notebook</span>: 1</li>
 <li><span class="text-exhibit">Radio</span>: 1</li>
 <li><span class="text-exhibit">Secret Cloak</span>: 1</li>
 <li><span class="text-exhibit">Omikuji</span>: 1</li>
@@ -561,6 +560,7 @@
 <li><span class="text-exhibit">Tengu's Clog</span>: 1</li>
 <li><span class="text-exhibit">Dango</span>: 1</li>
 <li><span class="text-exhibit">Soulgem</span>: 1</li>
+<li><span class="text-exhibit">Black Notebook</span>: 1</li>
 <li><span class="text-exhibit">Hina Doll</span>: 1</li>
 </ul>
 </div>

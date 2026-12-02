@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>MOD / JadeBox 調査 (Dev)</title>
+    <link rel="stylesheet" href="css/mods-dev.css">
+</head>
+<body>
+    <header class="md-header">
+        <div>
+            <h1 data-i18n-html="h1">MOD / JadeBox 調査 <span class="md-dev-badge">DEV</span></h1>
+            <p class="md-sub" data-i18n="sub">
+                生ログ全件から MOD / JadeBox の使用状況を集計した開発者向けページです。
+                既存の統計・ラン検索・JSON には影響しません。ナビにはリンクしていません。
+            </p>
+        </div>
+        <div class="md-header-side">
+            <div class="md-lang">
+                <button type="button" id="md-lang-ja" class="md-lang-btn" data-lang="ja">JA</button>
+                <button type="button" id="md-lang-en" class="md-lang-btn active" data-lang="en">EN</button>
+            </div>
+            <div id="md-meta" class="md-meta" data-i18n="meta_loading">読み込み中...</div>
+        </div>
+    </header>
+
+    <nav class="md-tabs" id="md-tabs">
+        <button type="button" class="md-tab active" data-tab="search" data-i18n="tab_search">ラン検索</button>
+        <button type="button" class="md-tab" data-tab="ranking" data-i18n="tab_ranking">MODランキング</button>
+        <button type="button" class="md-tab" data-tab="jadebox" data-i18n="tab_jadebox">JadeBox / オプション</button>
+    </nav>
+
+    <main class="md-main">
+        <section id="md-tab-search" class="md-panel active">
+            <div class="md-toolbar">
+                <div id="md-count" class="md-count" data-i18n="meta_loading">読み込み中...</div>
+                <div class="md-toolbar-actions">
+                    <label class="md-muted" for="md-page-size" data-i18n="label_page_size">表示件数</label>
+                    <select id="md-page-size" class="md-select" style="width:auto">
+                        <option value="50">50</option>
+                        <option value="100" selected>100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                    </select>
+                    <button type="button" id="md-reset" class="md-btn" data-i18n="btn_reset">条件をクリア</button>
+                </div>
+            </div>
+
+            <div id="md-condition" class="md-condition" data-i18n="cond_none">条件なし（全ラン）</div>
+
+            <div class="md-filter-layout">
+                <aside class="md-filter-side">
+                    <div class="md-filter-block">
+                        <label class="md-label" for="md-q" data-i18n="label_q">ランID検索</label>
+                        <input id="md-q" class="md-input" type="search" placeholder="2026-... / _L7_TrueEnd など" data-i18n-ph="ph_q">
+                        <p class="md-note" data-i18n="note_intro">
+                            このページは生ログ全件を対象にしているため、MOD使用ランは常に含まれます。
+                            MOD / JadeBox フィルターを選ぶと、その条件で自動的に絞り込みます。
+                        </p>
+                    </div>
+
+                    <details class="md-filter-block" open>
+                        <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span></summary>
+                        <input id="md-char-search" class="md-input md-search" type="search" placeholder="キャラ名で検索" data-i18n-ph="ph_char_search">
+                        <div id="md-char-list" class="md-check-list"></div>
+                    </details>
+
+                    <details class="md-filter-block">
+                        <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span></summary>
+                        <div id="md-version-list" class="md-check-list"></div>
+                    </details>
+
+                    <details class="md-filter-block" open>
+                        <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span></summary>
+                        <div class="md-subhead" data-i18n="sub_diff">難易度</div>
+                        <div id="md-diff-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_level">レベル</div>
+                        <div id="md-level-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_result">結果</div>
+                        <div id="md-result-list" class="md-check-list"></div>
+                    </details>
+
+                    <details class="md-filter-block" open>
+                        <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span></summary>
+                        <div class="md-mode-row">
+                            <label for="md-mod-mode" data-i18n="label_mode">含む条件</label>
+                            <select id="md-mod-mode" class="md-select">
+                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
+                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
+                            </select>
+                        </div>
+                        <div class="md-subhead" data-i18n="sub_inc_mod">含むMOD</div>
+                        <input id="md-mod-inc-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID / 別名で検索" data-i18n-ph="ph_mod_inc">
+                        <div id="md-mod-inc-list" class="md-check-list md-scroll"></div>
+                        <div class="md-subhead" data-i18n="sub_exc_mod">除外MOD（NOT）</div>
+                        <input id="md-mod-exc-search" class="md-input md-search" type="search" placeholder="除外するMODを検索" data-i18n-ph="ph_mod_exc">
+                        <div id="md-mod-exc-list" class="md-check-list md-scroll"></div>
+                    </details>
+
+                    <details class="md-filter-block">
+                        <summary><span data-i18n="sum_jb">JadeBox</span> <span class="md-summary-hint" id="md-jb-hint"></span></summary>
+                        <div class="md-mode-row">
+                            <label for="md-jb-mode" data-i18n="label_mode">含む条件</label>
+                            <select id="md-jb-mode" class="md-select">
+                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
+                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
+                            </select>
+                        </div>
+                        <div class="md-subhead" data-i18n="sub_inc_jb">含むJadeBox</div>
+                        <input id="md-jb-inc-search" class="md-input md-search" type="search" placeholder="JadeBox名 / IDで検索" data-i18n-ph="ph_jb_inc">
+                        <div id="md-jb-inc-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_exc_jb">除外JadeBox（NOT）</div>
+                        <input id="md-jb-exc-search" class="md-input md-search" type="search" placeholder="除外するJadeBoxを検索" data-i18n-ph="ph_jb_exc">
+                        <div id="md-jb-exc-list" class="md-check-list"></div>
+                    </details>
+
+                    <details class="md-filter-block">
+                        <summary><span data-i18n="sum_opts">ゲーム内オプション</span> <span class="md-summary-hint" data-i18n="hint_opts">Packs / Requests / フラグ</span></summary>
+                        <div class="md-mode-row">
+                            <label for="md-pack-mode" data-i18n="label_mode_pack">Packの含む条件</label>
+                            <select id="md-pack-mode" class="md-select">
+                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
+                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
+                            </select>
+                        </div>
+                        <div class="md-subhead" data-i18n="sub_inc_pack">含むPack</div>
+                        <input id="md-pack-inc-search" class="md-input md-search" type="search" placeholder="Pack IDで検索" data-i18n-ph="ph_pack_inc">
+                        <div id="md-pack-inc-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_exc_pack">除外Pack（NOT）</div>
+                        <input id="md-pack-exc-search" class="md-input md-search" type="search" placeholder="除外するPackを検索" data-i18n-ph="ph_pack_exc">
+                        <div id="md-pack-exc-list" class="md-check-list"></div>
+
+                        <div class="md-mode-row">
+                            <label for="md-req-mode" data-i18n="label_mode_req">Requestの含む条件</label>
+                            <select id="md-req-mode" class="md-select">
+                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
+                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
+                            </select>
+                        </div>
+                        <div class="md-subhead" data-i18n="sub_inc_req">含むRequest</div>
+                        <input id="md-req-inc-search" class="md-input md-search" type="search" placeholder="Request名で検索" data-i18n-ph="ph_req_inc">
+                        <div id="md-req-inc-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_exc_req">除外Request（NOT）</div>
+                        <input id="md-req-exc-search" class="md-input md-search" type="search" placeholder="除外するRequestを検索" data-i18n-ph="ph_req_exc">
+                        <div id="md-req-exc-list" class="md-check-list"></div>
+
+                        <div class="md-subhead" data-i18n="sub_other">その他</div>
+                        <label class="md-label" for="md-gamemode">GameMode</label>
+                        <select id="md-gamemode" class="md-select">
+                            <option value="" data-i18n="opt_unspecified">指定なし</option>
+                        </select>
+                        <label class="md-label" for="md-flag-bonus">HasClearBonus</label>
+                        <select id="md-flag-bonus" class="md-select">
+                            <option value="" data-i18n="opt_unspecified">指定なし</option>
+                            <option value="true">true</option>
+                            <option value="false">false</option>
+                            <option value="null" data-i18n="opt_unrecorded">未記録</option>
+                        </select>
+                        <label class="md-label" for="md-flag-random">ShowRandomResult</label>
+                        <select id="md-flag-random" class="md-select">
+                            <option value="" data-i18n="opt_unspecified">指定なし</option>
+                            <option value="true">true</option>
+                            <option value="false">false</option>
+                            <option value="null" data-i18n="opt_unrecorded">未記録</option>
+                        </select>
+                        <label class="md-label" for="md-flag-autoseed">IsAutoSeed</label>
+                        <select id="md-flag-autoseed" class="md-select">
+                            <option value="" data-i18n="opt_unspecified">指定なし</option>
+                            <option value="true">true</option>
+                            <option value="false">false</option>
+                            <option value="null" data-i18n="opt_unrecorded">未記録</option>
+                        </select>
+                    </details>
+                </aside>
+
+                <div class="md-results">
+                    <div class="md-table-wrap">
+                        <table class="md-table" id="md-table">
+                            <thead>
+                                <tr>
+                                    <th data-sort="id" data-i18n="th_id">ランID</th>
+                                    <th data-sort="v">ver</th>
+                                    <th data-sort="lv" data-i18n="th_diff">難易度</th>
+                                    <th data-sort="r" data-i18n="th_result">結果</th>
+                                    <th data-sort="c" data-i18n="th_char">キャラクター</th>
+                                    <th data-sort="pn" data-i18n="th_player">プレイヤー</th>
+                                    <th data-sort="mods" data-i18n="th_mods">使用MOD</th>
+                                    <th data-i18n="th_opts">JadeBox・オプション</th>
+                                </tr>
+                            </thead>
+                            <tbody id="md-tbody">
+                                <tr><td colspan="8" class="md-empty" data-i18n="meta_loading">読み込み中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="md-pager" class="md-pager"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="md-tab-ranking" class="md-panel">
+            <div class="md-toolbar">
+                <div class="md-toolbar-actions">
+                    <label><input type="radio" name="md-rank-scope" value="all" checked> <span data-i18n="scope_all">全ラン</span></label>
+                    <label><input type="radio" name="md-rank-scope" value="filtered"> <span data-i18n="scope_filtered">現在のフィルター</span></label>
+                    <span id="md-rank-denom" class="md-muted"></span>
+                </div>
+                <div class="md-toolbar-actions">
+                    <input id="md-rank-search" class="md-input" type="search" placeholder="MOD名 / GUIDで検索" data-i18n-ph="ph_rank_search" style="width:240px">
+                    <select id="md-rank-top" class="md-select" style="width:auto">
+                        <option value="20" data-i18n="rank_top_20">上位20</option>
+                        <option value="50" selected data-i18n="rank_top_50">上位50</option>
+                        <option value="100" data-i18n="rank_top_100">上位100</option>
+                        <option value="all" data-i18n="rank_top_all">全件</option>
+                    </select>
+                </div>
+            </div>
+            <p class="md-note" data-i18n="rank_note">
+                棒の長さは表示中の最大件数に対する相対値、右側の％は分母（全ランまたは現在のフィルター結果）に対する使用率です。
+                行をクリックすると、そのMODを「含むMOD」に追加してラン検索へ移動します。
+            </p>
+            <p class="md-legend-row">
+                <span class="md-legend-swatch"></span>
+                <span data-i18n="char_mod_legend">キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）</span>
+            </p>
+            <div id="md-rank-list" class="md-rank-list"></div>
+        </section>
+
+        <section id="md-tab-jadebox" class="md-panel">
+            <div class="md-toolbar">
+                <div class="md-toolbar-actions">
+                    <label><input type="radio" name="md-jb-scope" value="all" checked> <span data-i18n="scope_all">全ラン</span></label>
+                    <label><input type="radio" name="md-jb-scope" value="filtered"> <span data-i18n="scope_filtered">現在のフィルター</span></label>
+                    <span id="md-jb-denom" class="md-muted"></span>
+                </div>
+                <div class="md-toolbar-actions">
+                    <label for="md-jb-select" class="md-muted" data-i18n="label_jb_select">内訳を見るJadeBox</label>
+                    <select id="md-jb-select" class="md-select" style="width:auto;min-width:240px">
+                        <option value="" data-i18n="opt_jb_all">すべて（JadeBox情報あり）</option>
+                    </select>
+                    <button type="button" id="md-jb-filter-btn" class="md-btn" data-i18n="btn_jb_filter">このJadeBoxで絞り込む</button>
+                </div>
+            </div>
+            <p class="md-note" data-i18n="jb_note">
+                JadeBox は 1.7.2 以降のログにのみ記録されています（482ラン）。
+                古いランは「JadeBox不明」として扱われ、JadeBoxランキングの分母から除外されます。
+                JadeBoxごとの個別設定値はログに存在しないため、ゲーム内オプションは Packs / Requests / GameMode / Difficulty で表示します。
+            </p>
+            <div class="md-grid-2">
+                <div class="md-card">
+                    <h3 data-i18n="h_jb_rank">JadeBox使用率</h3>
+                    <div id="md-jb-rank"></div>
+                </div>
+                <div class="md-card">
+                    <h3 id="md-jb-detail-title" data-i18n="h_jb_detail">JadeBox別内訳</h3>
+                    <div id="md-jb-detail"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="md-loading" class="md-loading">
+        <div data-i18n="loading">データ読み込み中...</div>
+        <small data-i18n="loading_sub">data/mods_dev/master.json + runs.json（約7MB）</small>
+        <div id="md-loading-error" class="md-error"></div>
+    </div>
+
+    <script src="js/mods-dev.js"></script>
+</body>
+</html>

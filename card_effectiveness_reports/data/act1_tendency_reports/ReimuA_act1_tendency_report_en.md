@@ -19,8 +19,8 @@
 <li>Ascension Kick: 149</li>
 <li>Spell Card Duel: 118</li>
 <li>Wandering Heaven: 82</li>
-<li>Orb of Duality: 68</li>
 <li>Three Gods of Sumiyoshi: 68</li>
+<li>Orb of Duality: 68</li>
 <li>Full Moon Howl: 64</li>
 <li>Crimson Energy Release: 61</li>
 <li>Purify the Land: 43</li>
@@ -62,9 +62,9 @@
 <td style='text-align: right;'>61.1%</td>
 <td style='text-align: right;'>26.2%</td>
 <td style='text-align: right;'>54</td>
-<td style='text-align: right;'>44.7</td>
+<td style='text-align: right;'>44.4</td>
 <td style='text-align: right;'>59.2</td>
-<td style='text-align: right;'>103.9</td>
+<td style='text-align: right;'>103.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Canned Food</strong></td>
@@ -72,9 +72,9 @@
 <td style='text-align: right;'>63.6%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>22</td>
-<td style='text-align: right;'>58.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.0</span></strong></td>
 <td style='text-align: right;'>73.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>131.8</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>133.3</span></strong></td>
 </tr>
 <tr>
 <td>Cleansing Exorcism</td>
@@ -122,9 +122,9 @@
 <td style='text-align: right;'>46.2%</td>
 <td style='text-align: right;'>24.4%</td>
 <td style='text-align: right;'>422</td>
-<td style='text-align: right;'>43.2</td>
+<td style='text-align: right;'>42.5</td>
 <td style='text-align: right;'>62.3</td>
-<td style='text-align: right;'>105.5</td>
+<td style='text-align: right;'>104.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🌀 Jealous</strong></td>
@@ -142,9 +142,9 @@
 <td style='text-align: right;'>47.7%</td>
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>151</td>
-<td style='text-align: right;'>39.1</td>
+<td style='text-align: right;'>38.7</td>
 <td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'>93.1</td>
+<td style='text-align: right;'>92.6</td>
 </tr>
 <tr>
 <td>Talisman Protection</td>
@@ -162,9 +162,9 @@
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>25.6%</td>
 <td style='text-align: right;'>192</td>
-<td style='text-align: right;'>58.8</td>
+<td style='text-align: right;'>58.5</td>
 <td style='text-align: right;'>41.2</td>
-<td style='text-align: right;'>100.0</td>
+<td style='text-align: right;'>99.6</td>
 </tr>
 <tr>
 <td>Binding Border</td>
@@ -182,9 +182,9 @@
 <td style='text-align: right;'>47.3%</td>
 <td style='text-align: right;'>25.7%</td>
 <td style='text-align: right;'>184</td>
-<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'>49.4</td>
 <td style='text-align: right;'>63.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>112.8</span></strong></td>
 </tr>
 <tr>
 <td>Reverse Boundary</td>
@@ -192,9 +192,9 @@
 <td style='text-align: right;'>48.0%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>50</td>
-<td style='text-align: right;'>46.1</td>
+<td style='text-align: right;'>45.8</td>
 <td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>90.4</td>
+<td style='text-align: right;'>90.2</td>
 </tr>
 <tr>
 <td>Dreadful Raging Waves</td>
@@ -243,8 +243,8 @@
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>359</td>
 <td style='text-align: right;'><strong><span style='color: red;'>62.9</span></strong></td>
-<td style='text-align: right;'>51.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.2</span></strong></td>
+<td style='text-align: right;'>51.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.0</span></strong></td>
 </tr>
 <tr>
 <td>Slice of Life</td>
@@ -252,9 +252,9 @@
 <td style='text-align: right;'>51.5%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>33</td>
+<td style='text-align: right;'>46.3</td>
 <td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>93.2</td>
+<td style='text-align: right;'>92.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Hakurei Temple Fair</strong></td>
@@ -262,9 +262,9 @@
 <td style='text-align: right;'>46.2%</td>
 <td style='text-align: right;'>26.2%</td>
 <td style='text-align: right;'>91</td>
-<td style='text-align: right;'>59.2</td>
 <td style='text-align: right;'>58.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.1</span></strong></td>
+<td style='text-align: right;'>58.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.7</span></strong></td>
 </tr>
 <tr>
 <td>Crimson Energy Release</td>
@@ -282,9 +282,9 @@
 <td style='text-align: right;'>45.7%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>129</td>
-<td style='text-align: right;'>49.6</td>
-<td style='text-align: right;'>43.5</td>
-<td style='text-align: right;'>93.1</td>
+<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'>43.8</td>
+<td style='text-align: right;'>92.9</td>
 </tr>
 <tr>
 <td>Fist of the Hakurei</td>
@@ -382,9 +382,9 @@
 <td style='text-align: right;'>44.4%</td>
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>162</td>
-<td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>42.5</td>
-<td style='text-align: right;'>86.9</td>
+<td style='text-align: right;'>45.0</td>
+<td style='text-align: right;'>43.2</td>
+<td style='text-align: right;'>88.1</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Above the Realm</strong></td>
@@ -403,8 +403,8 @@
 <td style='text-align: right;'>25.6%</td>
 <td style='text-align: right;'>232</td>
 <td style='text-align: right;'><strong><span style='color: red;'>61.8</span></strong></td>
-<td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>116.3</span></strong></td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>116.0</span></strong></td>
 </tr>
 <tr>
 <td>Dimensional Point Rift</td>
@@ -413,8 +413,8 @@
 <td style='text-align: right;'>25.2%</td>
 <td style='text-align: right;'>331</td>
 <td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>107.6</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>107.9</td>
 </tr>
 <tr>
 <td>Sake Offering</td>
@@ -423,8 +423,8 @@
 <td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>142</td>
 <td style='text-align: right;'>37.1</td>
-<td style='text-align: right;'>43.2</td>
-<td style='text-align: right;'>80.3</td>
+<td style='text-align: right;'>42.9</td>
+<td style='text-align: right;'>80.0</td>
 </tr>
 <tr>
 <td>Celestial Flight</td>
@@ -490,8 +490,8 @@
 <li><span class="text-purchase">Crimson Energy Release</span>: 4</li>
 <li><span class="text-purchase">Three Gods of Sumiyoshi</span>: 4</li>
 <li><span class="text-purchase">Great Duplex Barrier</span>: 4</li>
-<li><span class="text-purchase">Breaking Boundaries</span>: 2</li>
 <li><span class="text-purchase">🧰 Canned Food</span>: 2</li>
+<li><span class="text-purchase">Breaking Boundaries</span>: 2</li>
 <li><span class="text-purchase">Cleansing Exorcism</span>: 2</li>
 <li><span class="text-purchase">Lucky Break</span>: 2</li>
 <li><span class="text-purchase">Talisman Protection</span>: 2</li>

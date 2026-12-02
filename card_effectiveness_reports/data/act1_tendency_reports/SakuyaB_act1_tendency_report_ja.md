@@ -30,9 +30,9 @@
 <li>Ｃ．リコシェ: 19回</li>
 <li>部屋掃除: 17回</li>
 <li>時間支配: 16回</li>
-<li>イカサマ: 13回</li>
 <li>船底の念縛霊: 13回</li>
 <li>咲夜特製ストップウォッチ: 13回</li>
+<li>イカサマ: 13回</li>
 <li>タイムマジック: 12回</li>
 <li>準備: 12回</li>
 <li>完全無欠: 11回</li>
@@ -64,8 +64,8 @@
 <td style='text-align: right;'>18.1%</td>
 <td style='text-align: right;'>49</td>
 <td style='text-align: right;'>30.2</td>
-<td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'>81.7</td>
+<td style='text-align: right;'>52.7</td>
+<td style='text-align: right;'>82.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 時間支配</strong></td>
@@ -74,8 +74,8 @@
 <td style='text-align: right;'>17.4%</td>
 <td style='text-align: right;'>115</td>
 <td style='text-align: right;'><strong><span style='color: red;'>62.4</span></strong></td>
-<td style='text-align: right;'>55.0</td>
-<td style='text-align: right;'><strong><span style='color: red;'>117.4</span></strong></td>
+<td style='text-align: right;'>54.6</td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.1</span></strong></td>
 </tr>
 <tr>
 <td>タイムマジック</td>
@@ -83,9 +83,9 @@
 <td style='text-align: right;'>43.8%</td>
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>48</td>
-<td style='text-align: right;'>52.1</td>
-<td style='text-align: right;'>56.0</td>
-<td style='text-align: right;'>108.1</td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>55.3</td>
+<td style='text-align: right;'>106.8</td>
 </tr>
 <tr>
 <td>ジャック・ザ・ルドビレ</td>
@@ -93,8 +93,8 @@
 <td style='text-align: right;'>39.4%</td>
 <td style='text-align: right;'>15.2%</td>
 <td style='text-align: right;'>317</td>
-<td style='text-align: right;'>51.8</td>
-<td style='text-align: right;'>43.6</td>
+<td style='text-align: right;'>52.1</td>
+<td style='text-align: right;'>43.3</td>
 <td style='text-align: right;'>95.4</td>
 </tr>
 <tr class="specialist-row">
@@ -103,9 +103,9 @@
 <td style='text-align: right;'>41.1%</td>
 <td style='text-align: right;'>16.9%</td>
 <td style='text-align: right;'>168</td>
-<td style='text-align: right;'>53.0</td>
+<td style='text-align: right;'>52.7</td>
 <td style='text-align: right;'>57.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 次は貴様だ！</strong></td>
@@ -113,9 +113,9 @@
 <td style='text-align: right;'>42.2%</td>
 <td style='text-align: right;'>18.1%</td>
 <td style='text-align: right;'>64</td>
-<td style='text-align: right;'><strong><span style='color: red;'>60.2</span></strong></td>
-<td style='text-align: right;'>44.3</td>
-<td style='text-align: right;'>104.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.7</span></strong></td>
+<td style='text-align: right;'>44.7</td>
+<td style='text-align: right;'>105.4</td>
 </tr>
 <tr>
 <td>弾幕手品</td>
@@ -133,9 +133,9 @@
 <td style='text-align: right;'>39.2%</td>
 <td style='text-align: right;'>17.5%</td>
 <td style='text-align: right;'>130</td>
-<td style='text-align: right;'>56.7</td>
-<td style='text-align: right;'>55.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.1</span></strong></td>
+<td style='text-align: right;'>59.0</td>
+<td style='text-align: right;'>53.3</td>
+<td style='text-align: right;'><strong><span style='color: red;'>112.3</span></strong></td>
 </tr>
 <tr>
 <td>プライベートスクウェア</td>
@@ -144,8 +144,8 @@
 <td style='text-align: right;'>18.2%</td>
 <td style='text-align: right;'>62</td>
 <td style='text-align: right;'>49.4</td>
-<td style='text-align: right;'>56.7</td>
-<td style='text-align: right;'>106.1</td>
+<td style='text-align: right;'>56.4</td>
+<td style='text-align: right;'>105.8</td>
 </tr>
 <tr>
 <td>星剣の舞</td>
@@ -154,8 +154,8 @@
 <td style='text-align: right;'>17.4%</td>
 <td style='text-align: right;'>143</td>
 <td style='text-align: right;'>55.7</td>
-<td style='text-align: right;'>45.7</td>
-<td style='text-align: right;'>101.4</td>
+<td style='text-align: right;'>46.0</td>
+<td style='text-align: right;'>101.7</td>
 </tr>
 <tr>
 <td>拘束時間</td>
@@ -164,8 +164,8 @@
 <td style='text-align: right;'>17.6%</td>
 <td style='text-align: right;'>122</td>
 <td style='text-align: right;'>44.3</td>
-<td style='text-align: right;'>57.1</td>
-<td style='text-align: right;'>101.5</td>
+<td style='text-align: right;'>56.7</td>
+<td style='text-align: right;'>101.1</td>
 </tr>
 <tr>
 <td>メイドの秘技</td>
@@ -173,9 +173,9 @@
 <td style='text-align: right;'>41.7%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>36</td>
-<td style='text-align: right;'>50.9</td>
+<td style='text-align: right;'>50.6</td>
 <td style='text-align: right;'>39.8</td>
-<td style='text-align: right;'>90.7</td>
+<td style='text-align: right;'>90.4</td>
 </tr>
 <tr>
 <td>ルナクロック</td>
@@ -184,8 +184,8 @@
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>30</td>
 <td style='text-align: right;'>58.1</td>
-<td style='text-align: right;'>46.7</td>
-<td style='text-align: right;'>104.8</td>
+<td style='text-align: right;'>47.0</td>
+<td style='text-align: right;'>105.1</td>
 </tr>
 <tr>
 <td>イマジナリバーチカルタイム</td>
@@ -194,8 +194,8 @@
 <td style='text-align: right;'>15.6%</td>
 <td style='text-align: right;'>358</td>
 <td style='text-align: right;'>45.0</td>
-<td style='text-align: right;'>58.8</td>
-<td style='text-align: right;'>103.8</td>
+<td style='text-align: right;'>58.3</td>
+<td style='text-align: right;'>103.4</td>
 </tr>
 <tr>
 <td>時渡り</td>
@@ -213,9 +213,9 @@
 <td style='text-align: right;'>35.8%</td>
 <td style='text-align: right;'>17.4%</td>
 <td style='text-align: right;'>162</td>
-<td style='text-align: right;'>52.7</td>
+<td style='text-align: right;'>52.4</td>
 <td style='text-align: right;'>50.9</td>
-<td style='text-align: right;'>103.6</td>
+<td style='text-align: right;'>103.3</td>
 </tr>
 <tr>
 <td>本読み</td>
@@ -234,8 +234,8 @@
 <td style='text-align: right;'>16.5%</td>
 <td style='text-align: right;'>266</td>
 <td style='text-align: right;'>46.0</td>
-<td style='text-align: right;'>53.3</td>
-<td style='text-align: right;'>99.4</td>
+<td style='text-align: right;'>54.0</td>
+<td style='text-align: right;'>100.0</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 きゅうりミサイル</strong></td>
@@ -263,9 +263,9 @@
 <td style='text-align: right;'>36.2%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>47</td>
-<td style='text-align: right;'><strong><span style='color: red;'>68.0</span></strong></td>
-<td style='text-align: right;'>63.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>131.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>69.8</span></strong></td>
+<td style='text-align: right;'>63.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>132.9</span></strong></td>
 </tr>
 <tr>
 <td>吸血鬼ハンター</td>
@@ -273,9 +273,9 @@
 <td style='text-align: right;'>35.1%</td>
 <td style='text-align: right;'>17.9%</td>
 <td style='text-align: right;'>114</td>
-<td style='text-align: right;'>55.3</td>
+<td style='text-align: right;'>56.0</td>
 <td style='text-align: right;'>42.5</td>
-<td style='text-align: right;'>97.8</td>
+<td style='text-align: right;'>98.5</td>
 </tr>
 <tr>
 <td>物資の購入</td>
@@ -304,8 +304,8 @@
 <td style='text-align: right;'>17.4%</td>
 <td style='text-align: right;'>178</td>
 <td style='text-align: right;'>41.7</td>
-<td style='text-align: right;'>62.4</td>
-<td style='text-align: right;'>104.1</td>
+<td style='text-align: right;'>64.7</td>
+<td style='text-align: right;'>106.3</td>
 </tr>
 <tr>
 <td>空間幻術</td>
@@ -313,9 +313,9 @@
 <td style='text-align: right;'>34.6%</td>
 <td style='text-align: right;'>17.7%</td>
 <td style='text-align: right;'>136</td>
-<td style='text-align: right;'>52.4</td>
+<td style='text-align: right;'>51.8</td>
 <td style='text-align: right;'>41.7</td>
-<td style='text-align: right;'>94.1</td>
+<td style='text-align: right;'>93.5</td>
 </tr>
 <tr>
 <td>降雪決行</td>
@@ -324,8 +324,8 @@
 <td style='text-align: right;'>18.0%</td>
 <td style='text-align: right;'>95</td>
 <td style='text-align: right;'>33.3</td>
-<td style='text-align: right;'>47.3</td>
-<td style='text-align: right;'>80.6</td>
+<td style='text-align: right;'>47.6</td>
+<td style='text-align: right;'>80.9</td>
 </tr>
 <tr>
 <td>杞人地を憂う</td>
@@ -334,8 +334,8 @@
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>37</td>
 <td style='text-align: right;'>41.2</td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'>94.9</td>
+<td style='text-align: right;'>55.7</td>
+<td style='text-align: right;'>96.9</td>
 </tr>
 <tr>
 <td>大天狗の号令</td>
@@ -354,8 +354,8 @@
 <td style='text-align: right;'>18.5%</td>
 <td style='text-align: right;'>27</td>
 <td style='text-align: right;'>47.9</td>
-<td style='text-align: right;'>47.0</td>
-<td style='text-align: right;'>94.9</td>
+<td style='text-align: right;'>47.3</td>
+<td style='text-align: right;'>95.2</td>
 </tr>
 <tr>
 <td>プリンセスウンディネ</td>
@@ -364,8 +364,8 @@
 <td style='text-align: right;'>17.8%</td>
 <td style='text-align: right;'>132</td>
 <td style='text-align: right;'>27.4</td>
-<td style='text-align: right;'>60.7</td>
-<td style='text-align: right;'>88.1</td>
+<td style='text-align: right;'>61.8</td>
+<td style='text-align: right;'>89.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 水遊び</strong></td>
@@ -374,8 +374,8 @@
 <td style='text-align: right;'>16.9%</td>
 <td style='text-align: right;'>248</td>
 <td style='text-align: right;'><strong><span style='color: red;'>65.6</span></strong></td>
-<td style='text-align: right;'>52.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.3</span></strong></td>
+<td style='text-align: right;'>52.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.0</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 ダモクレスの刃</strong></td>
@@ -383,9 +383,9 @@
 <td style='text-align: right;'>33.5%</td>
 <td style='text-align: right;'>17.4%</td>
 <td style='text-align: right;'>179</td>
-<td style='text-align: right;'><strong><span style='color: red;'>69.8</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>66.7</span></strong></td>
 <td style='text-align: right;'>51.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>121.0</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.9</span></strong></td>
 </tr>
 <tr>
 <td>偶然の回避</td>
@@ -394,8 +394,8 @@
 <td style='text-align: right;'>18.1%</td>
 <td style='text-align: right;'>97</td>
 <td style='text-align: right;'>42.1</td>
-<td style='text-align: right;'>52.1</td>
-<td style='text-align: right;'>94.2</td>
+<td style='text-align: right;'>51.8</td>
+<td style='text-align: right;'>93.9</td>
 </tr>
 <tr>
 <td>聖人化</td>
@@ -413,9 +413,9 @@
 <td style='text-align: right;'>33.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>60</td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'>61.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>115.5</span></strong></td>
+<td style='text-align: right;'>53.3</td>
+<td style='text-align: right;'>61.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.6</span></strong></td>
 </tr>
 <tr>
 <td>伝道教示</td>
@@ -423,9 +423,9 @@
 <td style='text-align: right;'>38.5%</td>
 <td style='text-align: right;'>18.5%</td>
 <td style='text-align: right;'>26</td>
-<td style='text-align: right;'>48.5</td>
-<td style='text-align: right;'>48.5</td>
-<td style='text-align: right;'>97.0</td>
+<td style='text-align: right;'>55.0</td>
+<td style='text-align: right;'>43.6</td>
+<td style='text-align: right;'>98.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 パーティーの支度</strong></td>
@@ -443,9 +443,9 @@
 <td style='text-align: right;'>32.3%</td>
 <td style='text-align: right;'>18.4%</td>
 <td style='text-align: right;'>62</td>
-<td style='text-align: right;'><strong><span style='color: red;'>63.1</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>63.8</span></strong></td>
 <td style='text-align: right;'>59.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>122.8</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>123.5</span></strong></td>
 </tr>
 <tr>
 <td>月相</td>
@@ -454,8 +454,8 @@
 <td style='text-align: right;'>17.3%</td>
 <td style='text-align: right;'>228</td>
 <td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>47.6</td>
-<td style='text-align: right;'>90.8</td>
+<td style='text-align: right;'>48.5</td>
+<td style='text-align: right;'>91.8</td>
 </tr>
 </tbody>
 </table>
@@ -487,11 +487,11 @@
 <li><span class="text-purchase">星剣の舞</span>: 5回</li>
 <li><span class="text-purchase">水遊び</span>: 4回</li>
 <li><span class="text-purchase">危険な手品師</span>: 4回</li>
-<li><span class="text-purchase">月相</span>: 3回</li>
 <li><span class="text-purchase">🧰 水鉄砲</span>: 3回</li>
 <li><span class="text-purchase">タオ胎動</span>: 3回</li>
 <li><span class="text-purchase">プリンセスウンディネ</span>: 3回</li>
 <li><span class="text-purchase">降雪決行</span>: 3回</li>
+<li><span class="text-purchase">月相</span>: 3回</li>
 <li><span class="text-purchase">浄化活動</span>: 2回</li>
 <li><span class="text-purchase">プライベートスクウェア</span>: 2回</li>
 <li><span class="text-purchase">イマジナリバーチカルタイム</span>: 2回</li>

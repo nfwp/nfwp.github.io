@@ -1,0 +1,1314 @@
+(() => {
+    'use strict';
+
+    const DATA_BASE = 'data/mods_dev/';
+    const $ = (id) => document.getElementById(id);
+    const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+    }[ch]));
+    const fmt = (n) => Number(n || 0).toLocaleString('ja-JP');
+    const pct = (n, d) => (d ? (n / d) * 100 : 0);
+    const fmtPct = (n, d) => {
+        const value = pct(n, d);
+        const digits = value > 0 && value < 1 ? 2 : 1;
+        return `${value.toFixed(digits).replace(/\.0+$/, '')}%`;
+    };
+    const lower = (value) => String(value || '').toLowerCase();
+
+    // ---------------------------------------------------------------- i18n
+    const I18N = {
+        ja: {
+            'title': 'MOD / JadeBox 調査 (Dev)',
+            'h1': 'MOD / JadeBox 調査 <span class="md-dev-badge">DEV</span>',
+            'sub': '生ログ全件から MOD / JadeBox の使用状況を集計した開発者向けページです。既存の統計・ラン検索・JSON には影響しません。ナビにはリンクしていません。',
+            'meta_loading': '読み込み中...',
+            'load_fail': '読み込み失敗',
+            'fetch_fail': 'の取得に失敗しました',
+            'file_hint': '\n\nfile:// で直接開いています。HTTPサーバー経由で開いてください。\n例: T:\\run_logs_test_ver2 で `python -m http.server 8777` を実行し、http://127.0.0.1:8777/card_effectiveness_reports/mods_dev.html を開く。',
+            'tab_search': 'ラン検索',
+            'tab_ranking': 'MODランキング',
+            'tab_jadebox': 'JadeBox / オプション',
+            'label_page_size': '表示件数',
+            'btn_reset': '条件をクリア',
+            'cond_none': '条件なし（全ラン）',
+            'label_q': 'ランID検索',
+            'ph_q': '2026-... / _L7_TrueEnd など',
+            'note_intro': 'このページは生ログ全件を対象にしているため、MOD使用ランは常に含まれます。MOD / JadeBox フィルターを選ぶと、その条件で自動的に絞り込みます。',
+            'sum_char': 'キャラクター',
+            'sum_version': 'バージョン',
+            'sum_basic': '難易度・レベル・結果',
+            'sub_diff': '難易度',
+            'sub_level': 'レベル',
+            'sub_result': '結果',
+            'sum_mod': 'MOD',
+            'sum_jb': 'JadeBox',
+            'sum_opts': 'ゲーム内オプション',
+            'hint_opts': 'Packs / Requests / フラグ',
+            'label_mode': '含む条件',
+            'label_mode_pack': 'Packの含む条件',
+            'label_mode_req': 'Requestの含む条件',
+            'opt_or': 'OR（いずれか）',
+            'opt_and': 'AND（すべて）',
+            'sub_inc_mod': '含むMOD',
+            'sub_exc_mod': '除外MOD（NOT）',
+            'ph_mod_inc': 'MOD名 / GUID / 別名で検索',
+            'ph_mod_exc': '除外するMODを検索',
+            'sub_inc_jb': '含むJadeBox',
+            'sub_exc_jb': '除外JadeBox（NOT）',
+            'ph_jb_inc': 'JadeBox名 / IDで検索',
+            'ph_jb_exc': '除外するJadeBoxを検索',
+            'sub_inc_pack': '含むPack',
+            'sub_exc_pack': '除外Pack（NOT）',
+            'ph_pack_inc': 'Pack IDで検索',
+            'ph_pack_exc': '除外するPackを検索',
+            'sub_inc_req': '含むRequest',
+            'sub_exc_req': '除外Request（NOT）',
+            'ph_req_inc': 'Request名で検索',
+            'ph_req_exc': '除外するRequestを検索',
+            'sub_other': 'その他',
+            'opt_unspecified': '指定なし',
+            'opt_unrecorded': '未記録',
+            'th_id': 'ランID',
+            'th_diff': '難易度',
+            'th_result': '結果',
+            'th_char': 'キャラクター',
+            'th_mods': '使用MOD',
+            'th_opts': 'JadeBox・オプション',
+            'scope_all': '全ラン',
+            'scope_filtered': '現在のフィルター',
+            'ph_rank_search': 'MOD名 / GUIDで検索',
+            'rank_top_20': '上位20',
+            'rank_top_50': '上位50',
+            'rank_top_100': '上位100',
+            'rank_top_all': '全件',
+            'rank_note': '棒の長さは表示中の最大件数に対する相対値、右側の％は分母（全ランまたは現在のフィルター結果）に対する使用率です。行をクリックすると、そのMODを「含むMOD」に追加してラン検索へ移動します。',
+            'label_jb_select': '内訳を見るJadeBox',
+            'opt_jb_all': 'すべて（JadeBox情報あり）',
+            'btn_jb_filter': 'このJadeBoxで絞り込む',
+            'jb_note': 'JadeBox は 1.7.2 以降のログにのみ記録されています（482ラン）。古いランは「JadeBox不明」として扱われ、JadeBoxランキングの分母から除外されます。JadeBoxごとの個別設定値はログに存在しないため、ゲーム内オプションは Packs / Requests / GameMode / Difficulty で表示します。',
+            'h_jb_rank': 'JadeBox使用率',
+            'h_jb_detail': 'JadeBox別内訳',
+            'loading': 'データ読み込み中...',
+            'loading_sub': 'data/mods_dev/master.json + runs.json（約7MB）',
+            // dynamic
+            'unit_runs': '件',
+            'filtered_tag': '（フィルター中）',
+            'cond_q': 'ランID',
+            'cond_char': 'キャラ',
+            'cond_ver': 'ver',
+            'cond_diff': '難易度',
+            'cond_level': 'レベル',
+            'cond_result': '結果',
+            'cond_mod': 'MOD',
+            'cond_not_mod': 'NOT MOD',
+            'cond_jb': 'JadeBox',
+            'cond_not_jb': 'NOT JadeBox',
+            'cond_pack': 'Pack',
+            'cond_not_pack': 'NOT Pack',
+            'cond_req': 'Request',
+            'cond_not_req': 'NOT Request',
+            'cond_gm': 'GameMode',
+            'cond_bonus': 'HasClearBonus',
+            'cond_random': 'ShowRandomResult',
+            'cond_autoseed': 'IsAutoSeed',
+            'empty_runs': '該当するランがありません',
+            'empty_mods': '該当するMODがありません',
+            'empty_jb': 'JadeBox情報があるランがありません',
+            'req_short': '難題',
+            'th_player': 'プレイヤー',
+            'ph_char_search': 'キャラ名で検索',
+            'char_mod_legend': 'キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）',
+            'pager_prev': '前',
+            'pager_next': '次',
+            'pager_page': 'ページ',
+            'hint_types': '種',
+            'hint_mods_detected': '種を検出',
+            'none_recorded': '(未記録)',
+            'meta_generated': '生成',
+            'meta_unknown': '不明',
+            'meta_runs': `全 {runs} ラン / MOD {mods} 種 / JadeBox {jbs} 種`,
+            'meta_jb_cov': 'JadeBox情報あり: {n} ラン',
+            'rank_denom': '分母: {den} ラン / 表示: {vis} 件',
+            'jb_denom': 'JadeBox情報あり: {n} / {total} ラン',
+            'jb_detail_all': 'JadeBox情報ありの全ラン',
+            'stat_runs': 'ラン',
+            'stat_te_rate': 'TrueEnd率',
+            'bk_result': '結果内訳',
+            'bk_level': 'レベル内訳',
+            'bk_diff': '難易度内訳',
+            'bk_pack': 'Pack内訳',
+            'bk_req': 'Requests内訳',
+            'bk_note': 'Pack / Requests は未記録のランがあるため、各内訳の合計は100%にならない場合があります。',
+            'bk_item': '項目',
+            'bk_count': '件数',
+            'bk_none': 'データなし',
+            'mt_aliases': '別名',
+            'mt_none': '(なし)',
+            'mt_used': '使用ラン',
+        },
+        en: {
+            'title': 'MOD / JadeBox Research (Dev)',
+            'h1': 'MOD / JadeBox Research <span class="md-dev-badge">DEV</span>',
+            'sub': 'Developer page aggregating MOD / JadeBox usage from all raw logs. Does not affect existing stats, the run finder, or JSON files. Not linked from the navigation.',
+            'meta_loading': 'Loading...',
+            'load_fail': 'Load failed',
+            'fetch_fail': 'could not be loaded',
+            'file_hint': "\n\nOpened via file://. Please serve it over HTTP.\ne.g. run `python -m http.server 8777` in T:\\run_logs_test_ver2 and open http://127.0.0.1:8777/card_effectiveness_reports/mods_dev.html",
+            'tab_search': 'Run Search',
+            'tab_ranking': 'MOD Ranking',
+            'tab_jadebox': 'JadeBox / Options',
+            'label_page_size': 'Rows',
+            'btn_reset': 'Clear filters',
+            'cond_none': 'No filters (all runs)',
+            'label_q': 'Run ID search',
+            'ph_q': 'e.g. 2026-... / _L7_TrueEnd',
+            'note_intro': 'This page covers every raw log, so runs using MODs are always included. Selecting a MOD / JadeBox filter narrows the results automatically.',
+            'sum_char': 'Character',
+            'sum_version': 'Version',
+            'sum_basic': 'Difficulty / Level / Result',
+            'sub_diff': 'Difficulty',
+            'sub_level': 'Level',
+            'sub_result': 'Result',
+            'sum_mod': 'MOD',
+            'sum_jb': 'JadeBox',
+            'sum_opts': 'In-game options',
+            'hint_opts': 'Packs / Requests / flags',
+            'label_mode': 'Match mode',
+            'label_mode_pack': 'Pack match mode',
+            'label_mode_req': 'Request match mode',
+            'opt_or': 'OR (any)',
+            'opt_and': 'AND (all)',
+            'sub_inc_mod': 'Include MODs',
+            'sub_exc_mod': 'Exclude MODs (NOT)',
+            'ph_mod_inc': 'Search MOD name / GUID / alias',
+            'ph_mod_exc': 'Search MODs to exclude',
+            'sub_inc_jb': 'Include JadeBoxes',
+            'sub_exc_jb': 'Exclude JadeBoxes (NOT)',
+            'ph_jb_inc': 'Search JadeBox name / ID',
+            'ph_jb_exc': 'Search JadeBoxes to exclude',
+            'sub_inc_pack': 'Include Packs',
+            'sub_exc_pack': 'Exclude Packs (NOT)',
+            'ph_pack_inc': 'Search Pack ID',
+            'ph_pack_exc': 'Search Packs to exclude',
+            'sub_inc_req': 'Include Requests',
+            'sub_exc_req': 'Exclude Requests (NOT)',
+            'ph_req_inc': 'Search Request name',
+            'ph_req_exc': 'Search Requests to exclude',
+            'sub_other': 'Other',
+            'opt_unspecified': 'Any',
+            'opt_unrecorded': 'Not recorded',
+            'th_id': 'Run ID',
+            'th_diff': 'Difficulty',
+            'th_result': 'Result',
+            'th_char': 'Character',
+            'th_mods': 'MODs Used',
+            'th_opts': 'JadeBox / Options',
+            'scope_all': 'All runs',
+            'scope_filtered': 'Current filter',
+            'ph_rank_search': 'Search MOD name / GUID',
+            'rank_top_20': 'Top 20',
+            'rank_top_50': 'Top 50',
+            'rank_top_100': 'Top 100',
+            'rank_top_all': 'All',
+            'rank_note': 'Bar length is relative to the largest count shown; the % on the right is the usage share of the denominator (all runs or the current filter result). Clicking a row adds that MOD to "Include MODs" and switches to Run Search.',
+            'label_jb_select': 'JadeBox to inspect',
+            'opt_jb_all': 'All (runs with JadeBox info)',
+            'btn_jb_filter': 'Filter by this JadeBox',
+            'jb_note': 'JadeBoxes are recorded only in logs from 1.7.2 or later (482 runs). Older runs are treated as "JadeBox unknown" and excluded from the JadeBox ranking denominator. Per-JadeBox setting values do not exist in the logs, so in-game options are shown as Packs / Requests / GameMode / Difficulty.',
+            'h_jb_rank': 'JadeBox Usage',
+            'h_jb_detail': 'JadeBox Breakdown',
+            'loading': 'Loading data...',
+            'loading_sub': 'data/mods_dev/master.json + runs.json (~7MB)',
+            'unit_runs': 'runs',
+            'filtered_tag': '(filtered)',
+            'cond_q': 'Run ID',
+            'cond_char': 'Char',
+            'cond_ver': 'ver',
+            'cond_diff': 'Diff',
+            'cond_level': 'Level',
+            'cond_result': 'Result',
+            'cond_mod': 'MOD',
+            'cond_not_mod': 'NOT MOD',
+            'cond_jb': 'JadeBox',
+            'cond_not_jb': 'NOT JadeBox',
+            'cond_pack': 'Pack',
+            'cond_not_pack': 'NOT Pack',
+            'cond_req': 'Request',
+            'cond_not_req': 'NOT Request',
+            'cond_gm': 'GameMode',
+            'cond_bonus': 'HasClearBonus',
+            'cond_random': 'ShowRandomResult',
+            'cond_autoseed': 'IsAutoSeed',
+            'empty_runs': 'No runs match the filters',
+            'empty_mods': 'No MODs match',
+            'empty_jb': 'No runs with JadeBox info',
+            'req_short': 'Request',
+            'th_player': 'Player',
+            'ph_char_search': 'Search character',
+            'char_mod_legend': 'Character-related MODs (name / GUID contains a character name)',
+            'pager_prev': 'Prev',
+            'pager_next': 'Next',
+            'pager_page': 'Page',
+            'hint_types': 'types',
+            'hint_mods_detected': 'mods detected',
+            'none_recorded': '(not recorded)',
+            'meta_generated': 'Generated',
+            'meta_unknown': 'unknown',
+            'meta_runs': '{runs} runs / {mods} MODs / {jbs} JadeBoxes',
+            'meta_jb_cov': 'With JadeBox info: {n} runs',
+            'rank_denom': 'Denominator: {den} runs / shown: {vis}',
+            'jb_denom': 'With JadeBox info: {n} / {total} runs',
+            'jb_detail_all': 'All runs with JadeBox info',
+            'stat_runs': 'runs',
+            'stat_te_rate': 'TrueEnd rate',
+            'bk_result': 'Result',
+            'bk_level': 'Level',
+            'bk_diff': 'Difficulty',
+            'bk_pack': 'Packs',
+            'bk_req': 'Requests',
+            'bk_note': 'Some runs have no Packs/Requests recorded, so breakdown totals may not reach 100%.',
+            'bk_item': 'Item',
+            'bk_count': 'Count',
+            'bk_none': 'No data',
+            'mt_aliases': 'Aliases',
+            'mt_none': '(none)',
+            'mt_used': 'Used in',
+        },
+    };
+
+    const LANG_KEY = 'mods_dev_lang';
+    let lang = 'ja';
+    try {
+        const saved = localStorage.getItem(LANG_KEY);
+        if (saved === 'en' || saved === 'ja') lang = saved;
+    } catch (e) { /* localStorage unavailable */ }
+
+    const t = (key, params) => {
+        let text = (I18N[lang] && I18N[lang][key]) ?? I18N.ja[key] ?? key;
+        if (params) {
+            for (const [name, value] of Object.entries(params)) {
+                text = text.replaceAll(`{${name}}`, value);
+            }
+        }
+        return text;
+    };
+
+    function applyI18n() {
+        document.title = t('title');
+        document.documentElement.lang = lang;
+        for (const el of document.querySelectorAll('[data-i18n]')) {
+            el.textContent = t(el.dataset.i18n);
+        }
+        for (const el of document.querySelectorAll('[data-i18n-html]')) {
+            el.innerHTML = t(el.dataset.i18nHtml);
+        }
+        for (const el of document.querySelectorAll('[data-i18n-ph]')) {
+            el.placeholder = t(el.dataset.i18nPh);
+        }
+        for (const button of document.querySelectorAll('.md-lang-btn')) {
+            button.classList.toggle('active', button.dataset.lang === lang);
+        }
+    }
+
+    function setLang(next) {
+        if (next !== 'ja' && next !== 'en') return;
+        if (next === lang) return;
+        lang = next;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* ignore */ }
+        applyI18n();
+        if (!master) return;
+        setMeta();
+        buildStaticControls();
+        buildFilterLists();
+        applyFilters();
+    }
+
+    const state = {
+        q: '',
+        chars: new Set(),
+        versions: new Set(),
+        diffs: new Set(),
+        levels: new Set(),
+        results: new Set(),
+        modInclude: new Set(),
+        modExclude: new Set(),
+        modMode: 'or',
+        jbInclude: new Set(),
+        jbExclude: new Set(),
+        jbMode: 'or',
+        packInclude: new Set(),
+        packExclude: new Set(),
+        packMode: 'or',
+        reqInclude: new Set(),
+        reqExclude: new Set(),
+        reqMode: 'or',
+        gameMode: '',
+        bonus: '',
+        random: '',
+        autoseed: '',
+        sortKey: 'id',
+        sortDir: -1,
+        page: 1,
+        pageSize: 100,
+        rankScope: 'all',
+        rankTop: 50,
+        rankSearch: '',
+        jbScope: 'all',
+        jbSelected: '',
+    };
+
+    let master = null;
+    let runs = [];
+    let filtered = [];
+    let modMap = new Map();
+    let jbMap = new Map();
+    let reqNameMap = new Map();
+    let charModSet = new Set();
+    let debounceTimer = null;
+
+    // MODs whose name / GUID mentions a character name (highlighted in the ranking tab)
+    const CHAR_MOD_RE = new RegExp(
+        'reimu|marisa|sakuya|cirno|koishi|meiling|youmu|yuyuko|patchouli|suika|remilia|flandre|alice'
+        + '|aya|yukari|sanae|mima|utsuho|komachi|momiji|shou|clownpiece|doremy|elly|kaguya|mokou|yuuka'
+        + '|kanako|suwako|satori|okina|chimata|enoko|yoshika|seija|kagerou|rumia|niko|tianzi|mayumi'
+        + '|tfol|probe|character|charactor|\\.char\\.|playable',
+        'i',
+    );
+
+    function shortGuid(guid) {
+        return guid || '';
+    }
+
+    // "2026-11-29T04-08-53Z_Reimu_A_..." -> "11-29 04:08" (full ID stays in href/title)
+    function shortRunId(id) {
+        const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2})-(\d{2})/.exec(String(id));
+        if (!m) return String(id);
+        return `${m[1]}-${m[2]} ${m[3]}:${m[4]}`;
+    }
+
+    function modName(id) {
+        return modMap.get(id)?.name || id;
+    }
+
+    function modTitle(id) {
+        const mod = modMap.get(id);
+        if (!mod) return id;
+        const aliases = (mod.aliases || []).length ? `\n${t('mt_aliases')}: ${mod.aliases.join(', ')}` : '';
+        return `${mod.name}\nGUID: ${mod.guid || t('mt_none')}${aliases}\n${t('mt_used')}: ${fmt(mod.n)}`;
+    }
+
+    function jbDisplayName(jb) {
+        return lang === 'en' ? (jb.name_en || jb.name) : jb.name;
+    }
+
+    function jbName(id) {
+        const jb = jbMap.get(id);
+        return jb ? jbDisplayName(jb) : id;
+    }
+
+    function jbTitle(id) {
+        const jb = jbMap.get(id);
+        if (!jb) return id;
+        const desc = lang === 'en' ? (jb.desc_en || jb.desc) : jb.desc;
+        return `${jbDisplayName(jb)}\nID: ${jb.id}\n${t('mt_used')}: ${fmt(jb.n)}${desc ? `\n${desc}` : ''}`;
+    }
+
+    function reqName(id) {
+        const item = reqNameMap.get(id);
+        if (!item) return id;
+        return lang === 'en' ? (item.name_en || item.name || id) : (item.name || id);
+    }
+
+    function runUrl(run) {
+        return `https://lbol-logs.github.io/${encodeURIComponent(run.v)}/${encodeURI(run.id)}`;
+    }
+
+    async function fetchJson(url) {
+        const response = await fetch(url, { cache: 'no-store' });
+        if (!response.ok) {
+            throw new Error(`${url} ${t('fetch_fail')} (HTTP ${response.status})`);
+        }
+        return response.json();
+    }
+
+    async function init() {
+        applyI18n();
+        try {
+            const [masterJson, runsJson] = await Promise.all([
+                fetchJson(`${DATA_BASE}master.json`),
+                fetchJson(`${DATA_BASE}runs.json`),
+            ]);
+            master = masterJson;
+            runs = Array.isArray(runsJson.runs) ? runsJson.runs : [];
+            modMap = new Map(master.mods.map((mod) => [mod.id, mod]));
+            jbMap = new Map(master.jadeboxes.map((jb) => [jb.id, jb]));
+            reqNameMap = new Map((master.options.requests || []).map((req) => [req.id, req]));
+            charModSet = new Set(master.mods
+                .filter((mod) => CHAR_MOD_RE.test(`${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`))
+                .map((mod) => mod.id));
+
+            setMeta();
+            buildStaticControls();
+            buildFilterLists();
+            bindEvents();
+            applyFilters();
+            $('md-loading').classList.add('hidden');
+        } catch (error) {
+            showLoadError(error);
+        }
+    }
+
+    function setMeta() {
+        const meta = master.meta || {};
+        const generated = meta.generated_at
+            ? new Date(meta.generated_at).toLocaleString(lang === 'en' ? 'en-US' : 'ja-JP')
+            : t('meta_unknown');
+        const coverage = meta.coverage || {};
+        $('md-meta').innerHTML = [
+            `${t('meta_generated')}: ${esc(generated)}`,
+            esc(t('meta_runs', {
+                runs: fmt(meta.total_runs),
+                mods: fmt(master.mods.length),
+                jbs: fmt(master.jadeboxes.length),
+            })),
+            esc(t('meta_jb_cov', { n: fmt(coverage.jadeboxes) })),
+        ].join('<br>');
+    }
+
+    function showLoadError(error) {
+        const fileHint = location.protocol === 'file:' ? t('file_hint') : '';
+        $('md-loading-error').textContent = `${error?.message || error}${fileHint}`;
+        $('md-meta').textContent = t('load_fail');
+        $('md-count').textContent = t('load_fail');
+    }
+
+    function buildStaticControls() {
+        const gm = $('md-gamemode');
+        const modes = (master.options.modes || []).map((mode) => {
+            const label = mode.id === '(none)' ? t('none_recorded') : mode.id;
+            return `<option value="${esc(mode.id)}">${esc(label)} (${fmt(mode.n)})</option>`;
+        }).join('');
+        gm.innerHTML = `<option value="">${esc(t('opt_unspecified'))}</option>${modes}`;
+    }
+
+    function buildFilterLists() {
+        const o = master.options;
+        const typeHint = (n) => (lang === 'en' ? `${n} types` : `${n}種`);
+        const modHint = (n) => (lang === 'en' ? `${n} mods detected` : `${n}種を検出`);
+        $('md-char-hint').textContent = typeHint(o.characters.length);
+        $('md-version-hint').textContent = typeHint(o.versions.length);
+        $('md-basic-hint').textContent = `${o.difficulties.length} / ${o.levels.length} / ${o.results.length}`;
+        $('md-mod-hint').textContent = modHint(master.mods.length);
+        $('md-jb-hint').textContent = typeHint(master.jadeboxes.length);
+
+        buildCheckList('md-char-list', o.characters, state.chars, (item) => item.id, {
+            searchId: 'md-char-search',
+            onChange: applyFilters,
+        });
+        buildCheckList('md-version-list', o.versions, state.versions, (item) => item.id, {
+            onChange: applyFilters,
+        });
+        buildCheckList('md-diff-list', o.difficulties, state.diffs, (item) => item.id, {
+            onChange: applyFilters,
+        });
+        buildCheckList('md-level-list', o.levels, state.levels, (item) => item.id, {
+            onChange: applyFilters,
+        });
+        buildCheckList('md-result-list', o.results, state.results, (item) => item.id, {
+            onChange: applyFilters,
+        });
+
+        buildCheckList('md-mod-inc-list', master.mods, state.modInclude, (item) => item.name, {
+            searchId: 'md-mod-inc-search',
+            otherSet: state.modExclude,
+            otherListId: 'md-mod-exc-list',
+            extra: (item) => shortGuid(item.guid),
+            meta: (item) => [item.name, item.guid, ...(item.aliases || [])].join(' '),
+            onChange: applyFilters,
+        });
+        buildCheckList('md-mod-exc-list', master.mods, state.modExclude, (item) => item.name, {
+            searchId: 'md-mod-exc-search',
+            otherSet: state.modInclude,
+            otherListId: 'md-mod-inc-list',
+            extra: (item) => shortGuid(item.guid),
+            meta: (item) => [item.name, item.guid, ...(item.aliases || [])].join(' '),
+            onChange: applyFilters,
+        });
+
+        buildCheckList('md-jb-inc-list', master.jadeboxes, state.jbInclude, (item) => jbDisplayName(item), {
+            searchId: 'md-jb-inc-search',
+            otherSet: state.jbExclude,
+            otherListId: 'md-jb-exc-list',
+            extra: (item) => item.id,
+            meta: (item) => [item.name, item.name_en || '', item.id].join(' '),
+            onChange: applyFilters,
+        });
+        buildCheckList('md-jb-exc-list', master.jadeboxes, state.jbExclude, (item) => jbDisplayName(item), {
+            searchId: 'md-jb-exc-search',
+            otherSet: state.jbInclude,
+            otherListId: 'md-jb-inc-list',
+            extra: (item) => item.id,
+            meta: (item) => [item.name, item.name_en || '', item.id].join(' '),
+            onChange: applyFilters,
+        });
+
+        buildCheckList('md-pack-inc-list', o.packs, state.packInclude, (item) => item.id, {
+            searchId: 'md-pack-inc-search',
+            otherSet: state.packExclude,
+            otherListId: 'md-pack-exc-list',
+            onChange: applyFilters,
+        });
+        buildCheckList('md-pack-exc-list', o.packs, state.packExclude, (item) => item.id, {
+            searchId: 'md-pack-exc-search',
+            otherSet: state.packInclude,
+            otherListId: 'md-pack-inc-list',
+            onChange: applyFilters,
+        });
+
+        buildCheckList('md-req-inc-list', o.requests, state.reqInclude, (item) => reqName(item.id), {
+            searchId: 'md-req-inc-search',
+            otherSet: state.reqExclude,
+            otherListId: 'md-req-exc-list',
+            extra: (item) => item.id,
+            meta: (item) => [item.name || '', item.name_en || '', item.id].join(' '),
+            onChange: applyFilters,
+        });
+        buildCheckList('md-req-exc-list', o.requests, state.reqExclude, (item) => reqName(item.id), {
+            searchId: 'md-req-exc-search',
+            otherSet: state.reqInclude,
+            otherListId: 'md-req-inc-list',
+            extra: (item) => item.id,
+            meta: (item) => [item.name || '', item.name_en || '', item.id].join(' '),
+            onChange: applyFilters,
+        });
+    }
+
+    function buildCheckList(containerId, items, selectedSet, labelFn, options = {}) {
+        const container = $(containerId);
+        if (!container) return;
+        const fragment = document.createDocumentFragment();
+
+        for (const item of items) {
+            const id = String(item.id);
+            const label = document.createElement('label');
+            label.className = 'md-check';
+            label.dataset.search = lower(options.meta ? options.meta(item) : `${id} ${labelFn(item)}`);
+            label.title = options.meta ? options.meta(item) : `${labelFn(item)} (${id})`;
+
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.value = id;
+            checkbox.checked = selectedSet.has(id);
+            checkbox.addEventListener('change', () => {
+                if (checkbox.checked) {
+                    selectedSet.add(id);
+                    if (options.otherSet) {
+                        options.otherSet.delete(id);
+                        const otherList = $(options.otherListId);
+                        if (otherList) {
+                            for (const other of otherList.querySelectorAll('input[type="checkbox"]')) {
+                                if (other.value === id) other.checked = false;
+                            }
+                        }
+                    }
+                } else {
+                    selectedSet.delete(id);
+                }
+                options.onChange?.();
+            });
+
+            const name = document.createElement('span');
+            name.className = 'md-check-label';
+            name.textContent = labelFn(item);
+
+            const count = document.createElement('span');
+            count.className = 'md-check-count';
+            const total = master ? (master.meta?.total_runs || runs.length) : 0;
+            count.textContent = total
+                ? `${fmt(item.n)} (${fmtPct(item.n, total)})`
+                : fmt(item.n);
+
+            label.append(checkbox, name, count);
+
+            if (options.extra) {
+                const extra = document.createElement('span');
+                extra.className = 'md-check-guid';
+                extra.textContent = options.extra(item);
+                label.append(extra);
+            }
+
+            fragment.append(label);
+        }
+
+        container.replaceChildren(fragment);
+
+        if (options.searchId) {
+            const search = $(options.searchId);
+            if (search) {
+                search.addEventListener('input', () => filterCheckList(container, search.value));
+            }
+        }
+    }
+
+    function filterCheckList(container, query) {
+        const needle = lower(query).trim();
+        for (const label of container.querySelectorAll('.md-check')) {
+            label.style.display = !needle || label.dataset.search.includes(needle) ? '' : 'none';
+        }
+    }
+
+    function bindEvents() {
+        document.querySelectorAll('.md-lang-btn').forEach((button) => {
+            button.addEventListener('click', () => setLang(button.dataset.lang));
+        });
+
+        document.querySelectorAll('.md-tab').forEach((button) => {
+            button.addEventListener('click', () => switchTab(button.dataset.tab));
+        });
+
+        $('md-reset').addEventListener('click', resetFilters);
+
+        $('md-q').addEventListener('input', (event) => {
+            state.q = lower(event.target.value).trim();
+            state.page = 1;
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(applyFilters, 120);
+        });
+
+        $('md-page-size').addEventListener('change', (event) => {
+            state.pageSize = Number(event.target.value) || 100;
+            state.page = 1;
+            applyFilters();
+        });
+
+        $('md-mod-mode').addEventListener('change', (event) => {
+            state.modMode = event.target.value;
+            applyFilters();
+        });
+        $('md-jb-mode').addEventListener('change', (event) => {
+            state.jbMode = event.target.value;
+            applyFilters();
+        });
+        $('md-pack-mode').addEventListener('change', (event) => {
+            state.packMode = event.target.value;
+            applyFilters();
+        });
+        $('md-req-mode').addEventListener('change', (event) => {
+            state.reqMode = event.target.value;
+            applyFilters();
+        });
+
+        $('md-gamemode').addEventListener('change', (event) => {
+            state.gameMode = event.target.value;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-flag-bonus').addEventListener('change', (event) => {
+            state.bonus = event.target.value;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-flag-random').addEventListener('change', (event) => {
+            state.random = event.target.value;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-flag-autoseed').addEventListener('change', (event) => {
+            state.autoseed = event.target.value;
+            state.page = 1;
+            applyFilters();
+        });
+
+        document.querySelectorAll('#md-table th[data-sort]').forEach((th) => {
+            th.addEventListener('click', () => {
+                const key = th.dataset.sort;
+                if (state.sortKey === key) {
+                    state.sortDir *= -1;
+                } else {
+                    state.sortKey = key;
+                    state.sortDir = key === 'id' || key === 'v' || key === 'c' ? -1 : -1;
+                }
+                state.page = 1;
+                renderTable();
+                renderPager();
+            });
+        });
+
+        $('md-pager').addEventListener('click', (event) => {
+            const button = event.target.closest('[data-page]');
+            if (!button) return;
+            const value = button.dataset.page;
+            const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+            if (value === 'prev') state.page = Math.max(1, state.page - 1);
+            else if (value === 'next') state.page = Math.min(totalPages, state.page + 1);
+            else state.page = Number(value) || 1;
+            renderTable();
+            renderPager();
+        });
+
+        $('md-tbody').addEventListener('click', (event) => {
+            const modChip = event.target.closest('.md-chip[data-mod]');
+            if (modChip) {
+                addModFilter(modChip.dataset.mod);
+                return;
+            }
+            const jbChip = event.target.closest('.md-chip[data-jb]');
+            if (jbChip) addJadeBoxFilter(jbChip.dataset.jb);
+        });
+
+        document.querySelectorAll('input[name="md-rank-scope"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.rankScope = event.target.value;
+                renderRanking();
+            });
+        });
+        $('md-rank-search').addEventListener('input', (event) => {
+            state.rankSearch = lower(event.target.value).trim();
+            renderRanking();
+        });
+        $('md-rank-top').addEventListener('change', (event) => {
+            state.rankTop = event.target.value === 'all' ? 'all' : Number(event.target.value);
+            renderRanking();
+        });
+        $('md-rank-list').addEventListener('click', (event) => {
+            const row = event.target.closest('.md-rank-row[data-mod]');
+            if (row) addModFilter(row.dataset.mod);
+        });
+
+        document.querySelectorAll('input[name="md-jb-scope"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.jbScope = event.target.value;
+                renderJadeBox();
+            });
+        });
+        $('md-jb-select').addEventListener('change', (event) => {
+            state.jbSelected = event.target.value;
+            renderJadeBox();
+        });
+        $('md-jb-filter-btn').addEventListener('click', () => {
+            if (state.jbSelected) addJadeBoxFilter(state.jbSelected);
+        });
+        $('md-jb-rank').addEventListener('click', (event) => {
+            const row = event.target.closest('.md-rank-row[data-jb]');
+            if (!row) return;
+            state.jbSelected = row.dataset.jb;
+            renderJadeBox();
+        });
+    }
+
+    function switchTab(name) {
+        document.querySelectorAll('.md-tab').forEach((button) => {
+            button.classList.toggle('active', button.dataset.tab === name);
+        });
+        document.querySelectorAll('.md-panel').forEach((panel) => {
+            panel.classList.toggle('active', panel.id === `md-tab-${name}`);
+        });
+        if (name === 'ranking') renderRanking();
+        if (name === 'jadebox') renderJadeBox();
+    }
+
+    function resetFilters() {
+        for (const key of [
+            'chars', 'versions', 'diffs', 'levels', 'results',
+            'modInclude', 'modExclude', 'jbInclude', 'jbExclude',
+            'packInclude', 'packExclude', 'reqInclude', 'reqExclude',
+        ]) {
+            state[key].clear();
+        }
+        state.q = '';
+        state.modMode = 'or';
+        state.jbMode = 'or';
+        state.packMode = 'or';
+        state.reqMode = 'or';
+        state.gameMode = '';
+        state.bonus = '';
+        state.random = '';
+        state.autoseed = '';
+        state.page = 1;
+
+        $('md-q').value = '';
+        $('md-mod-mode').value = 'or';
+        $('md-jb-mode').value = 'or';
+        $('md-pack-mode').value = 'or';
+        $('md-req-mode').value = 'or';
+        $('md-gamemode').value = '';
+        $('md-flag-bonus').value = '';
+        $('md-flag-random').value = '';
+        $('md-flag-autoseed').value = '';
+        document.querySelectorAll('.md-search').forEach((input) => { input.value = ''; });
+        document.querySelectorAll('.md-check input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
+        document.querySelectorAll('.md-check').forEach((label) => { label.style.display = ''; });
+
+        applyFilters();
+    }
+
+    function applyFilters() {
+        filtered = runs.filter(matches);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        state.page = Math.min(Math.max(1, state.page), totalPages);
+        renderCount();
+        renderCondition();
+        renderTable();
+        renderPager();
+        renderRanking();
+        renderJadeBox();
+    }
+
+    function includeMatch(selected, values, mode) {
+        if (!selected.size) return true;
+        if (mode === 'and') {
+            for (const value of selected) {
+                if (!values.includes(value)) return false;
+            }
+            return true;
+        }
+        for (const value of selected) {
+            if (values.includes(value)) return true;
+        }
+        return false;
+    }
+
+    function excludeMatch(selected, values) {
+        if (!selected.size) return true;
+        for (const value of selected) {
+            if (values.includes(value)) return false;
+        }
+        return true;
+    }
+
+    function anySelected(selected, values) {
+        if (!selected.size) return true;
+        for (const value of selected) {
+            if (values.includes(value)) return true;
+        }
+        return false;
+    }
+
+    function matches(run) {
+        if (state.q && !lower(run.id).includes(state.q)) return false;
+        if (!anySelected(state.chars, [run.c])) return false;
+        if (!anySelected(state.versions, [run.v])) return false;
+        if (!anySelected(state.diffs, [run.d])) return false;
+        if (!anySelected(state.levels, [run.lv])) return false;
+        if (!anySelected(state.results, [run.r])) return false;
+
+        if (!includeMatch(state.modInclude, run.m || [], state.modMode)) return false;
+        if (!excludeMatch(state.modExclude, run.m || [])) return false;
+        if (!includeMatch(state.jbInclude, run.j || [], state.jbMode)) return false;
+        if (!excludeMatch(state.jbExclude, run.j || [])) return false;
+        if (!includeMatch(state.packInclude, run.p || [], state.packMode)) return false;
+        if (!excludeMatch(state.packExclude, run.p || [])) return false;
+        if (!includeMatch(state.reqInclude, run.q || [], state.reqMode)) return false;
+        if (!excludeMatch(state.reqExclude, run.q || [])) return false;
+
+        if (state.gameMode) {
+            const gameMode = run.g || '(none)';
+            if (gameMode !== state.gameMode) return false;
+        }
+        if (state.bonus !== '' && String(run.b) !== state.bonus) return false;
+        if (state.random !== '' && String(run.x) !== state.random) return false;
+        if (state.autoseed !== '' && String(run.a) !== state.autoseed) return false;
+
+        return true;
+    }
+
+    function renderCount() {
+        const suffix = filtered.length === runs.length
+            ? ''
+            : ` <span class="md-muted">${esc(t('filtered_tag'))}</span>`;
+        $('md-count').innerHTML = `${fmt(filtered.length)} / ${fmt(runs.length)} ${esc(t('unit_runs'))} <span class="md-pct">(${fmtPct(filtered.length, runs.length)})</span>${suffix}`;
+    }
+
+    function renderCondition() {
+        const parts = [];
+        if (state.q) parts.push(`${t('cond_q')}: "${state.q}"`);
+        if (state.chars.size) parts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
+        if (state.versions.size) parts.push(`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`);
+        if (state.diffs.size) parts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
+        if (state.levels.size) parts.push(`${t('cond_level')}: ${[...state.levels].join(' OR ')}`);
+        if (state.results.size) parts.push(`${t('cond_result')}: ${[...state.results].join(' OR ')}`);
+        if (state.modInclude.size) {
+            parts.push(`${t('cond_mod')}: ${[...state.modInclude].map(modName).join(` ${state.modMode.toUpperCase()} `)}`);
+        }
+        if (state.modExclude.size) {
+            parts.push(`${t('cond_not_mod')}: ${[...state.modExclude].map(modName).join(' OR ')}`);
+        }
+        if (state.jbInclude.size) {
+            parts.push(`${t('cond_jb')}: ${[...state.jbInclude].map(jbName).join(` ${state.jbMode.toUpperCase()} `)}`);
+        }
+        if (state.jbExclude.size) {
+            parts.push(`${t('cond_not_jb')}: ${[...state.jbExclude].map(jbName).join(' OR ')}`);
+        }
+        if (state.packInclude.size) {
+            parts.push(`${t('cond_pack')}: ${[...state.packInclude].join(` ${state.packMode.toUpperCase()} `)}`);
+        }
+        if (state.packExclude.size) {
+            parts.push(`${t('cond_not_pack')}: ${[...state.packExclude].join(' OR ')}`);
+        }
+        if (state.reqInclude.size) {
+            parts.push(`${t('cond_req')}: ${[...state.reqInclude].map(reqName).join(` ${state.reqMode.toUpperCase()} `)}`);
+        }
+        if (state.reqExclude.size) {
+            parts.push(`${t('cond_not_req')}: ${[...state.reqExclude].map(reqName).join(' OR ')}`);
+        }
+        if (state.gameMode) parts.push(`${t('cond_gm')}: ${state.gameMode}`);
+        if (state.bonus !== '') parts.push(`${t('cond_bonus')}: ${state.bonus}`);
+        if (state.random !== '') parts.push(`${t('cond_random')}: ${state.random}`);
+        if (state.autoseed !== '') parts.push(`${t('cond_autoseed')}: ${state.autoseed}`);
+
+        $('md-condition').textContent = parts.length ? parts.join(' AND ') : t('cond_none');
+    }
+
+    function sortFiltered() {
+        const key = state.sortKey;
+        const dir = state.sortDir;
+        const sorted = filtered.slice();
+        sorted.sort((a, b) => {
+            let av;
+            let bv;
+            if (key === 'mods') {
+                av = (a.m || []).length;
+                bv = (b.m || []).length;
+            } else if (key === 'jb') {
+                av = (a.j || []).length;
+                bv = (b.j || []).length;
+            } else {
+                av = a[key] || '';
+                bv = b[key] || '';
+            }
+            if (typeof av === 'number' && typeof bv === 'number') {
+                return (av - bv) * dir;
+            }
+            return String(av).localeCompare(String(bv), 'ja') * dir;
+        });
+        return sorted;
+    }
+
+    function renderTable() {
+        const sorted = sortFiltered();
+        const start = (state.page - 1) * state.pageSize;
+        const rows = sorted.slice(start, start + state.pageSize);
+        const tbody = $('md-tbody');
+
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="8" class="md-empty">${esc(t('empty_runs'))}</td></tr>`;
+            renderSortMarks();
+            return;
+        }
+
+        tbody.innerHTML = rows.map(runRowHtml).join('');
+        renderSortMarks();
+    }
+
+    function renderSortMarks() {
+        document.querySelectorAll('#md-table th[data-sort]').forEach((th) => {
+            const active = th.dataset.sort === state.sortKey;
+            const mark = active ? (state.sortDir === 1 ? ' ▲' : ' ▼') : '';
+            th.innerHTML = `${esc(th.textContent.replace(/[ ▲▼]+$/, ''))}<span class="md-sort-mark">${mark}</span>`;
+        });
+    }
+
+    function runRowHtml(run) {
+        const modIds = run.m || [];
+        const jbIds = run.j || [];
+        const packs = run.p || [];
+        const requests = run.q || [];
+
+        const modChips = chipList(
+            modIds,
+            'mod',
+            (id) => modName(id),
+            (id) => modTitle(id),
+            8,
+        );
+        const jbChips = chipList(
+            jbIds,
+            'jb',
+            (id) => jbName(id),
+            (id) => jbTitle(id),
+            jbIds.length,
+        );
+        const packChips = chipList(
+            packs,
+            'pack',
+            (id) => id,
+            (id) => `Pack: ${id}`,
+            3,
+        );
+        const reqSummary = requests.length
+            ? `<span class="md-muted" title="${esc(requests.map(reqName).join(', '))}">${esc(t('req_short'))}: ${requests.length}</span>`
+            : `<span class="md-muted">${esc(t('req_short'))}: 0</span>`;
+        const modeText = run.g ? ` <span class="md-muted">${esc(run.g)}</span>` : '';
+        const resultClass = lower(run.r).replace(/[^a-z0-9_-]/g, '');
+
+        return `
+            <tr>
+                <td class="md-col-id"><a href="${esc(runUrl(run))}" target="_blank" rel="noopener" title="${esc(run.id)}">${esc(shortRunId(run.id))}</a></td>
+                <td>${esc(run.v)}</td>
+                <td>${esc(run.lv)} / ${esc(run.d)}</td>
+                <td><span class="md-result md-result-${resultClass}">${esc(run.r)}</span></td>
+                <td>${esc(run.c)}</td>
+                <td class="md-col-player">${esc(run.pn || '-')}</td>
+                <td class="md-col-mods">${modChips}</td>
+                <td class="md-col-opts">${jbChips}${packChips}${reqSummary}${modeText}</td>
+            </tr>
+        `;
+    }
+
+    function chipList(ids, kind, labelFn, titleFn, limit) {
+        if (!ids.length) return '<span class="md-muted">-</span>';
+        const shown = ids.slice(0, limit);
+        const rest = ids.length - shown.length;
+        const dataAttr = kind === 'mod' ? 'data-mod' : kind === 'jb' ? 'data-jb' : '';
+        const html = shown.map((id) => {
+            const data = dataAttr ? ` ${dataAttr}="${esc(id)}"` : '';
+            return `<span class="md-chip ${kind === 'mod' ? '' : kind}"${data} title="${esc(titleFn(id))}">${esc(labelFn(id))}</span>`;
+        }).join('');
+        if (rest > 0) {
+            const title = ids.map(titleFn).join('\n');
+            return `${html}<span class="md-chip more" title="${esc(title)}">+${rest}</span>`;
+        }
+        return html;
+    }
+
+    function renderPager() {
+        const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+        state.page = Math.min(Math.max(1, state.page), totalPages);
+        const pager = $('md-pager');
+        if (!filtered.length) {
+            pager.innerHTML = '';
+            return;
+        }
+
+        const pageButton = (page) => (
+            `<button type="button" class="md-page-btn ${page === state.page ? 'active' : ''}" data-page="${page}">${page}</button>`
+        );
+        const start = Math.max(1, state.page - 2);
+        const end = Math.min(totalPages, state.page + 2);
+        let html = `<button type="button" class="md-page-btn" data-page="prev" ${state.page <= 1 ? 'disabled' : ''}>‹ ${esc(t('pager_prev'))}</button>`;
+        if (start > 1) {
+            html += pageButton(1);
+            if (start > 2) html += '<span class="md-muted">…</span>';
+        }
+        for (let page = start; page <= end; page += 1) html += pageButton(page);
+        if (end < totalPages) {
+            if (end < totalPages - 1) html += '<span class="md-muted">…</span>';
+            html += pageButton(totalPages);
+        }
+        html += `<button type="button" class="md-page-btn" data-page="next" ${state.page >= totalPages ? 'disabled' : ''}>${esc(t('pager_next'))} ›</button>`;
+        html += `<span class="md-muted">${lang === 'en' ? `${t('pager_page')} ${state.page} / ${totalPages}` : `${state.page} / ${totalPages} ${t('pager_page')}`}</span>`;
+        pager.innerHTML = html;
+    }
+
+    function addModFilter(id) {
+        if (!id) return;
+        state.modInclude.add(id);
+        state.modExclude.delete(id);
+        syncCheckbox('md-mod-inc-list', id, true);
+        syncCheckbox('md-mod-exc-list', id, false);
+        state.page = 1;
+        switchTab('search');
+        applyFilters();
+    }
+
+    function addJadeBoxFilter(id) {
+        if (!id) return;
+        state.jbInclude.add(id);
+        state.jbExclude.delete(id);
+        syncCheckbox('md-jb-inc-list', id, true);
+        syncCheckbox('md-jb-exc-list', id, false);
+        state.page = 1;
+        switchTab('search');
+        applyFilters();
+    }
+
+    function syncCheckbox(containerId, id, checked) {
+        const container = $(containerId);
+        if (!container) return;
+        for (const checkbox of container.querySelectorAll('input[type="checkbox"]')) {
+            if (checkbox.value === id) checkbox.checked = checked;
+        }
+    }
+
+    function renderRanking() {
+        if (!master) return;
+        const scope = state.rankScope === 'filtered' ? filtered : runs;
+        const denominator = scope.length;
+        const counts = new Map();
+        for (const run of scope) {
+            for (const id of run.m || []) {
+                counts.set(id, (counts.get(id) || 0) + 1);
+            }
+        }
+
+        let rows = master.mods.map((mod) => ({ ...mod, count: counts.get(mod.id) || 0 }));
+        if (state.rankSearch) {
+            rows = rows.filter((mod) => {
+                const haystack = lower([mod.name, mod.guid, ...(mod.aliases || [])].join(' '));
+                return haystack.includes(state.rankSearch);
+            });
+        }
+        rows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ja'));
+
+        const visible = state.rankTop === 'all' ? rows : rows.slice(0, Number(state.rankTop));
+        const max = Math.max(1, ...visible.map((mod) => mod.count));
+        $('md-rank-denom').textContent = t('rank_denom', { den: fmt(denominator), vis: fmt(visible.length) });
+
+        if (!visible.length) {
+            $('md-rank-list').innerHTML = `<div class="md-empty">${esc(t('empty_mods'))}</div>`;
+            return;
+        }
+
+        $('md-rank-list').innerHTML = visible.map((mod, index) => `
+            <div class="md-rank-row${charModSet.has(mod.id) ? ' char-mod' : ''}" data-mod="${esc(mod.id)}" title="${esc(modTitle(mod.id))}">
+                <div class="md-rank-name">
+                    <span class="md-rank-no">#${index + 1}</span>${esc(mod.name)}
+                    <span class="md-rank-guid">${esc(shortGuid(mod.guid))}</span>
+                </div>
+                <div class="md-rank-bar"><span style="width:${(mod.count / max) * 100}%"></span></div>
+                <div class="md-rank-value">${fmt(mod.count)} <span class="md-pct">(${fmtPct(mod.count, denominator)})</span></div>
+            </div>
+        `).join('');
+    }
+
+    function renderJadeBox() {
+        if (!master) return;
+        const scope = state.jbScope === 'filtered' ? filtered : runs;
+        const jbRuns = scope.filter((run) => (run.j || []).length > 0);
+        const denominator = jbRuns.length;
+
+        const counts = new Map();
+        for (const run of jbRuns) {
+            for (const id of run.j || []) {
+                counts.set(id, (counts.get(id) || 0) + 1);
+            }
+        }
+
+        const allRows = master.jadeboxes.map((jb) => ({ ...jb, count: counts.get(jb.id) || 0 }));
+        allRows.sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'ja'));
+        const visible = allRows.filter((jb) => jb.count > 0);
+        const max = Math.max(1, ...visible.map((jb) => jb.count));
+
+        $('md-jb-denom').textContent = `${t('jb_denom', { n: fmt(denominator), total: fmt(scope.length) })} (${fmtPct(denominator, scope.length)})`;
+
+        const select = $('md-jb-select');
+        if (state.jbSelected && !allRows.some((jb) => jb.id === state.jbSelected)) {
+            state.jbSelected = '';
+        }
+        select.innerHTML = `<option value="">${esc(t('opt_jb_all'))}</option>` + allRows.map((jb) => (
+            `<option value="${esc(jb.id)}">${esc(jbDisplayName(jb))} (${fmt(jb.count)})</option>`
+        )).join('');
+        select.value = state.jbSelected;
+
+        if (!visible.length) {
+            $('md-jb-rank').innerHTML = `<div class="md-empty">${esc(t('empty_jb'))}</div>`;
+        } else {
+            $('md-jb-rank').innerHTML = visible.map((jb, index) => `
+                <div class="md-rank-row" data-jb="${esc(jb.id)}" title="${esc(jbTitle(jb.id))}">
+                    <div class="md-rank-name">
+                        <span class="md-rank-no">#${index + 1}</span>${esc(jbDisplayName(jb))}
+                        <span class="md-rank-guid">${esc(jb.id)}</span>
+                    </div>
+                    <div class="md-rank-bar"><span style="width:${(jb.count / max) * 100}%"></span></div>
+                    <div class="md-rank-value">${fmt(jb.count)} <span class="md-pct">(${fmtPct(jb.count, denominator)})</span></div>
+                </div>
+            `).join('');
+        }
+
+        $('md-jb-filter-btn').disabled = !state.jbSelected;
+        renderJadeBoxDetail(jbRuns);
+    }
+
+    function renderJadeBoxDetail(jbRuns) {
+        const selected = state.jbSelected;
+        const detailRuns = selected
+            ? jbRuns.filter((run) => (run.j || []).includes(selected))
+            : jbRuns;
+        const title = selected
+            ? `JadeBox: ${jbName(selected)}`
+            : t('jb_detail_all');
+        $('md-jb-detail-title').textContent = title;
+
+        if (!detailRuns.length) {
+            $('md-jb-detail').innerHTML = `<div class="md-empty">${esc(t('empty_runs'))}</div>`;
+            return;
+        }
+
+        const resultCounts = countBy(detailRuns, (run) => run.r);
+        const levelCounts = countBy(detailRuns, (run) => run.lv);
+        const diffCounts = countBy(detailRuns, (run) => run.d);
+        const packCounts = countMany(detailRuns, (run) => run.p || []);
+        const reqCounts = countMany(detailRuns, (run) => run.q || []);
+
+        const trueEnd = resultCounts.get('TrueEnd') || 0;
+        const failure = resultCounts.get('Failure') || 0;
+        const trueEndFail = resultCounts.get('TrueEndFail') || 0;
+        const normalEnd = resultCounts.get('NormalEnd') || 0;
+
+        $('md-jb-detail').innerHTML = `
+            <div class="md-summary-grid">
+                <div class="md-stat"><b>${fmt(detailRuns.length)}</b><span>${esc(t('stat_runs'))}</span></div>
+                <div class="md-stat"><b>${fmt(trueEnd)}</b><span>TrueEnd</span></div>
+                <div class="md-stat"><b>${fmtPct(trueEnd, detailRuns.length)}</b><span>${esc(t('stat_te_rate'))}</span></div>
+                <div class="md-stat"><b>${fmt(failure)}</b><span>Failure</span></div>
+                <div class="md-stat"><b>${fmt(trueEndFail)}</b><span>TrueEndFail</span></div>
+                <div class="md-stat"><b>${fmt(normalEnd)}</b><span>NormalEnd</span></div>
+            </div>
+            ${breakdownHtml(t('bk_result'), resultCounts, detailRuns.length, (id) => id, 20)}
+            ${breakdownHtml(t('bk_level'), levelCounts, detailRuns.length, (id) => id, 20)}
+            ${breakdownHtml(t('bk_diff'), diffCounts, detailRuns.length, (id) => id, 20)}
+            ${breakdownHtml(t('bk_pack'), packCounts, detailRuns.length, (id) => id, 20)}
+            ${breakdownHtml(t('bk_req'), reqCounts, detailRuns.length, (id) => reqName(id), 20)}
+            <p class="md-note">${esc(t('bk_note'))}</p>
+        `;
+    }
+
+    function countBy(items, keyFn) {
+        const counts = new Map();
+        for (const item of items) {
+            const key = keyFn(item);
+            counts.set(key, (counts.get(key) || 0) + 1);
+        }
+        return counts;
+    }
+
+    function countMany(items, valuesFn) {
+        const counts = new Map();
+        for (const item of items) {
+            for (const value of valuesFn(item)) {
+                counts.set(value, (counts.get(value) || 0) + 1);
+            }
+        }
+        return counts;
+    }
+
+    function breakdownHtml(title, counts, total, labelFn, limit) {
+        const entries = [...counts.entries()]
+            .sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'ja'))
+            .slice(0, limit);
+        if (!entries.length) {
+            return `<h4>${esc(title)}</h4><div class="md-muted">${esc(t('bk_none'))}</div>`;
+        }
+        const max = Math.max(1, ...entries.map((entry) => entry[1]));
+        const rows = entries.map(([id, count]) => `
+            <tr>
+                <td>${esc(labelFn(id))}</td>
+                <td style="width:110px"><div class="md-mini-bar"><span style="width:${(count / max) * 100}%"></span></div></td>
+                <td class="md-num">${fmt(count)} <span class="md-muted">(${fmtPct(count, total)})</span></td>
+            </tr>
+        `).join('');
+        return `
+            <h4>${esc(title)}</h4>
+            <table class="md-mini-table">
+                <thead><tr><th>${esc(t('bk_item'))}</th><th></th><th class="md-num">${esc(t('bk_count'))}</th></tr></thead>
+                <tbody>${rows}</tbody>
+            </table>
+        `;
+    }
+
+    init();
+})();
