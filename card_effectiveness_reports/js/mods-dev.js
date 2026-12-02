@@ -98,6 +98,9 @@
             'unit_runs': '件',
             'filtered_tag': '（フィルター中）',
             'cond_q': 'ランID',
+            'cond_pn': 'プレイヤー',
+            'label_pn': 'プレイヤー名検索',
+            'ph_pn': 'Reft2 など',
             'cond_char': 'キャラ',
             'cond_ver': 'ver',
             'cond_diff': '難易度',
@@ -226,6 +229,9 @@
             'unit_runs': 'runs',
             'filtered_tag': '(filtered)',
             'cond_q': 'Run ID',
+            'cond_pn': 'Player',
+            'label_pn': 'Player search',
+            'ph_pn': 'e.g. Reft2',
             'cond_char': 'Char',
             'cond_ver': 'ver',
             'cond_diff': 'Diff',
@@ -329,6 +335,7 @@
 
     const state = {
         q: '',
+        pn: '',
         chars: new Set(),
         versions: new Set(),
         diffs: new Set(),
@@ -381,13 +388,6 @@
 
     function shortGuid(guid) {
         return guid || '';
-    }
-
-    // "2026-11-29T04-08-53Z_Reimu_A_..." -> "11-29 04:08" (full ID stays in href/title)
-    function shortRunId(id) {
-        const m = /^\d{4}-(\d{2})-(\d{2})T(\d{2})-(\d{2})/.exec(String(id));
-        if (!m) return String(id);
-        return `${m[1]}-${m[2]} ${m[3]}:${m[4]}`;
     }
 
     function modName(id) {
@@ -679,6 +679,13 @@
             debounceTimer = setTimeout(applyFilters, 120);
         });
 
+        $('md-pn').addEventListener('input', (event) => {
+            state.pn = lower(event.target.value).trim();
+            state.page = 1;
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(applyFilters, 120);
+        });
+
         $('md-page-size').addEventListener('change', (event) => {
             state.pageSize = Number(event.target.value) || 100;
             state.page = 1;
@@ -820,6 +827,7 @@
             state[key].clear();
         }
         state.q = '';
+        state.pn = '';
         state.modMode = 'or';
         state.jbMode = 'or';
         state.packMode = 'or';
@@ -831,6 +839,7 @@
         state.page = 1;
 
         $('md-q').value = '';
+        $('md-pn').value = '';
         $('md-mod-mode').value = 'or';
         $('md-jb-mode').value = 'or';
         $('md-pack-mode').value = 'or';
@@ -890,6 +899,7 @@
 
     function matches(run) {
         if (state.q && !lower(run.id).includes(state.q)) return false;
+        if (state.pn && !lower(run.pn || '').includes(state.pn)) return false;
         if (!anySelected(state.chars, [run.c])) return false;
         if (!anySelected(state.versions, [run.v])) return false;
         if (!anySelected(state.diffs, [run.d])) return false;
@@ -926,6 +936,7 @@
     function renderCondition() {
         const parts = [];
         if (state.q) parts.push(`${t('cond_q')}: "${state.q}"`);
+        if (state.pn) parts.push(`${t('cond_pn')}: "${state.pn}"`);
         if (state.chars.size) parts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
         if (state.versions.size) parts.push(`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`);
         if (state.diffs.size) parts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
@@ -1047,7 +1058,7 @@
 
         return `
             <tr>
-                <td class="md-col-id"><a href="${esc(runUrl(run))}" target="_blank" rel="noopener" title="${esc(run.id)}">${esc(shortRunId(run.id))}</a></td>
+                <td class="md-col-id"><a href="${esc(runUrl(run))}" target="_blank" rel="noopener">${esc(run.id)}</a></td>
                 <td>${esc(run.v)}</td>
                 <td>${esc(run.lv)} / ${esc(run.d)}</td>
                 <td><span class="md-result md-result-${resultClass}">${esc(run.r)}</span></td>

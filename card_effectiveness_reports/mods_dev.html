@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css">
+    <link rel="stylesheet" href="css/mods-dev.css?v=2">
 </head>
 <body>
     <header class="md-header">
@@ -18,8 +18,8 @@
         </div>
         <div class="md-header-side">
             <div class="md-lang">
-                <button type="button" id="md-lang-ja" class="md-lang-btn" data-lang="ja">JA</button>
-                <button type="button" id="md-lang-en" class="md-lang-btn active" data-lang="en">EN</button>
+                <button type="button" id="md-lang-ja" class="md-lang-btn active" data-lang="ja">JA</button>
+                <button type="button" id="md-lang-en" class="md-lang-btn" data-lang="en">EN</button>
             </div>
             <div id="md-meta" class="md-meta" data-i18n="meta_loading">読み込み中...</div>
         </div>
@@ -54,6 +54,8 @@
                     <div class="md-filter-block">
                         <label class="md-label" for="md-q" data-i18n="label_q">ランID検索</label>
                         <input id="md-q" class="md-input" type="search" placeholder="2026-... / _L7_TrueEnd など" data-i18n-ph="ph_q">
+                        <label class="md-label" for="md-pn" data-i18n="label_pn">プレイヤー名検索</label>
+                        <input id="md-pn" class="md-input" type="search" placeholder="Reft2 など" data-i18n-ph="ph_pn">
                         <p class="md-note" data-i18n="note_intro">
                             このページは生ログ全件を対象にしているため、MOD使用ランは常に含まれます。
                             MOD / JadeBox フィルターを選ぶと、その条件で自動的に絞り込みます。
@@ -266,6 +268,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js"></script>
+    <script src="js/mods-dev.js?v=3"></script>
 </body>
 </html>
