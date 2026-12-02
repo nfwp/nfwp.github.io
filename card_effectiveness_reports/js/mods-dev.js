@@ -85,7 +85,7 @@
             'rank_top_50': '上位50',
             'rank_top_100': '上位100',
             'rank_top_all': '全件',
-            'rank_note': '棒の長さは表示中の最大件数に対する相対値、右側の％は分母（全ランまたは現在のフィルター結果）に対する使用率です。行をクリックすると、そのMODを「含むMOD」に追加してラン検索へ移動します。',
+            'rank_note': '棒の長さは表示中の最大値に対する相対値です。ランモードの％は分母（全ランまたは現在のフィルター結果）に対する使用率、プレイヤーモードの％はそのMODを使ったことがあるプレイヤーの割合（全プレイヤー中・現在のフィルターとは独立）です。行をクリックすると、そのMODを「含むMOD」に追加してラン検索へ移動します。',
             'label_jb_select': '内訳を見るJadeBox',
             'opt_jb_all': 'すべて（JadeBox情報あり）',
             'btn_jb_filter': 'このJadeBoxで絞り込む',
@@ -107,6 +107,23 @@
             'ph_player_exc': '除外するプレイヤーを検索',
             'cond_player': 'プレイヤー',
             'cond_not_player': 'NOT プレイヤー',
+            'sub_impact': 'MOD影響検出',
+            'f_map_irregular': 'マップ非定型 (StsMap影響)',
+            'f_boss_over': 'Act4ボスHP > 999 (LBOL MP影響)',
+            'cond_map_irregular': 'マップ非定型',
+            'cond_boss_over': 'Act4ボスHP>999',
+            'chip_map_irregular': 'マップ非定型 (StsMapがマップ構造を変更)',
+            'chip_boss_over': 'Act4ボスHP>999 (LBOL MPの影響)',
+            'impact_head': 'MOD影響チェック',
+            'impact_select': '影響を見るMOD',
+            'impact_pick': 'MODを選択',
+            'impact_map': 'マップ非定型率',
+            'impact_boss': 'Act4ボスHP>999率',
+            'impact_on': 'このMODあり',
+            'impact_off': 'このMODなし',
+            'impact_runs': 'ラン数',
+            'impact_none': 'MODを選択すると、マップ非定型率とAct4ボスHP>999率を比較します(全ラン基準)。バニラのマップ非定型率はほぼ0%、Act4ボスHP>999は0.3%程度です。',
+            'impact_no_boss': 'データなし',
             'preset_head': 'フィルターの保存',
             'preset_name_ph': 'プリセット名を入力',
             'preset_save': '保存',
@@ -147,6 +164,10 @@
             'meta_runs': `全 {runs} ラン / MOD {mods} 種 / JadeBox {jbs} 種`,
             'meta_jb_cov': 'JadeBox情報あり: {n} ラン',
             'rank_denom': '分母: {den} ラン / 表示: {vis} 件',
+            'rank_denom_players': 'プレイヤー: {den} 名 / 表示: {vis} 件',
+            'mode_runs': 'ラン',
+            'mode_players': 'プレイヤー',
+            'mt_players': '使用プレイヤー',
             'jb_denom': 'JadeBox情報あり: {n} / {total} ラン',
             'jb_detail_all': 'JadeBox情報ありの全ラン',
             'stat_runs': 'ラン',
@@ -228,7 +249,7 @@
             'rank_top_50': 'Top 50',
             'rank_top_100': 'Top 100',
             'rank_top_all': 'All',
-            'rank_note': 'Bar length is relative to the largest count shown; the % on the right is the usage share of the denominator (all runs or the current filter result). Clicking a row adds that MOD to "Include MODs" and switches to Run Search.',
+            'rank_note': 'Bar length is relative to the largest value shown. In Runs mode the % is the share of the denominator (all runs or the current filter result); in Players mode it is the share of players who have ever used the MOD (out of all players — independent of the current filter). Clicking a row adds that MOD to "Include MODs" and switches to Run Search.',
             'label_jb_select': 'JadeBox to inspect',
             'opt_jb_all': 'All (runs with JadeBox info)',
             'btn_jb_filter': 'Filter by this JadeBox',
@@ -249,6 +270,23 @@
             'ph_player_exc': 'Search players to exclude',
             'cond_player': 'Player',
             'cond_not_player': 'NOT Player',
+            'sub_impact': 'MOD impact detection',
+            'f_map_irregular': 'Irregular map (StsMap effect)',
+            'f_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
+            'cond_map_irregular': 'Irregular map',
+            'cond_boss_over': 'Act4 boss HP>999',
+            'chip_map_irregular': 'Irregular map (StsMap changed the map structure)',
+            'chip_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
+            'impact_head': 'MOD Impact Check',
+            'impact_select': 'MOD to inspect',
+            'impact_pick': 'Pick a MOD',
+            'impact_map': 'Irregular map rate',
+            'impact_boss': 'Act4 boss HP > 999 rate',
+            'impact_on': 'With MOD',
+            'impact_off': 'Without MOD',
+            'impact_runs': 'runs',
+            'impact_none': 'Pick a MOD to compare the irregular-map rate and the act4-boss-HP-over-999 rate (based on all runs). The vanilla irregular-map rate is ~0% and the vanilla boss-HP-over-999 rate is ~0.3%.',
+            'impact_no_boss': 'No data',
             'preset_head': 'Saved filters',
             'preset_name_ph': 'Preset name',
             'preset_save': 'Save',
@@ -289,6 +327,10 @@
             'meta_runs': '{runs} runs / {mods} MODs / {jbs} JadeBoxes',
             'meta_jb_cov': 'With JadeBox info: {n} runs',
             'rank_denom': 'Denominator: {den} runs / shown: {vis}',
+            'rank_denom_players': 'Players: {den} / shown: {vis}',
+            'mode_runs': 'Runs',
+            'mode_players': 'Players',
+            'mt_players': 'Players',
             'jb_denom': 'With JadeBox info: {n} / {total} runs',
             'jb_detail_all': 'All runs with JadeBox info',
             'stat_runs': 'runs',
@@ -530,11 +572,15 @@
         bonus: '',
         random: '',
         autoseed: '',
+        mapIrregular: false,
+        bossOver999: false,
+        impactMod: '',
         sortKey: 'id',
         sortDir: -1,
         page: 1,
         pageSize: 100,
         rankScope: 'all',
+        rankMode: 'runs',
         rankTop: 50,
         rankSearch: '',
         jbScope: 'all',
@@ -545,6 +591,7 @@
     let runs = [];
     let filtered = [];
     let playerList = [];
+    let modPlayerCount = new Map();  // modId -> number of players who ever used it
     let modMap = new Map();
     let jbMap = new Map();
     let reqNameMap = new Map();
@@ -572,7 +619,9 @@
         const mod = modMap.get(id);
         if (!mod) return id;
         const aliases = (mod.aliases || []).length ? `\n${t('mt_aliases')}: ${mod.aliases.join(', ')}` : '';
-        return `${mod.name}\nGUID: ${mod.guid || t('mt_none')}${aliases}\n${t('mt_used')}: ${fmt(mod.n)}`;
+        const players = modPlayerCount.get(id);
+        const playerLine = typeof players === 'number' ? `\n${t('mt_players')}: ${fmt(players)}` : '';
+        return `${mod.name}\nGUID: ${mod.guid || t('mt_none')}${aliases}\n${t('mt_used')}: ${fmt(mod.n)}${playerLine}`;
     }
 
     function jbDisplayName(jb) {
@@ -631,6 +680,19 @@
             playerList = [...playerCounts.entries()]
                 .map(([id, n]) => ({ id, n }))
                 .sort((a, b) => b.n - a.n || a.id.localeCompare(b.id, 'ja'));
+
+            // distinct players per mod (for the player-based usage breakdown)
+            const modPlayers = new Map();
+            for (const run of runs) {
+                const p = run.pn || '';
+                if (!p) continue;
+                for (const id of run.m || []) {
+                    let set = modPlayers.get(id);
+                    if (!set) { set = new Set(); modPlayers.set(id, set); }
+                    set.add(p);
+                }
+            }
+            modPlayerCount = new Map([...modPlayers.entries()].map(([id, set]) => [id, set.size]));
             charModSet = new Set(master.mods
                 .filter((mod) => CHAR_MOD_RE.test(`${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`))
                 .map((mod) => mod.id));
@@ -946,6 +1008,20 @@
             state.page = 1;
             applyFilters();
         });
+        $('md-map-irregular').addEventListener('change', (event) => {
+            state.mapIrregular = event.target.checked;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-boss-over999').addEventListener('change', (event) => {
+            state.bossOver999 = event.target.checked;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-impact-select').addEventListener('change', (event) => {
+            state.impactMod = event.target.value;
+            renderImpact();
+        });
 
         document.querySelectorAll('#md-table th[data-sort]').forEach((th) => {
             th.addEventListener('click', () => {
@@ -984,6 +1060,12 @@
             if (jbChip) addJadeBoxFilter(jbChip.dataset.jb);
         });
 
+        document.querySelectorAll('input[name="md-rank-mode"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.rankMode = event.target.value;
+                renderRanking();
+            });
+        });
         document.querySelectorAll('input[name="md-rank-scope"]').forEach((radio) => {
             radio.addEventListener('change', (event) => {
                 state.rankScope = event.target.value;
@@ -1031,7 +1113,7 @@
         document.querySelectorAll('.md-panel').forEach((panel) => {
             panel.classList.toggle('active', panel.id === `md-tab-${name}`);
         });
-        if (name === 'ranking') renderRanking();
+        if (name === 'ranking') { renderRanking(); renderImpact(); }
         if (name === 'jadebox') renderJadeBox();
     }
 
@@ -1054,6 +1136,8 @@
         state.bonus = '';
         state.random = '';
         state.autoseed = '';
+        state.mapIrregular = false;
+        state.bossOver999 = false;
         state.page = 1;
 
         $('md-q').value = '';
@@ -1066,6 +1150,8 @@
         $('md-flag-bonus').value = '';
         $('md-flag-random').value = '';
         $('md-flag-autoseed').value = '';
+        $('md-map-irregular').checked = false;
+        $('md-boss-over999').checked = false;
         document.querySelectorAll('.md-search').forEach((input) => { input.value = ''; });
         document.querySelectorAll('.md-check input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
         document.querySelectorAll('.md-check').forEach((label) => { label.style.display = ''; });
@@ -1083,6 +1169,7 @@
         renderPager();
         renderRanking();
         renderJadeBox();
+        renderImpact();
     }
 
     function includeMatch(selected, values, mode) {
@@ -1120,6 +1207,8 @@
         if (state.pn && !lower(run.pn || '').includes(state.pn)) return false;
         if (!anySelected(state.players, [run.pn || ''])) return false;
         if (!excludeMatch(state.playerExclude, [run.pn || ''])) return false;
+        if (state.mapIrregular && !run.mi) return false;
+        if (state.bossOver999 && !((run.b4 || 0) > 999)) return false;
         if (!anySelected(state.chars, [run.c])) return false;
         if (!anySelected(state.versions, [run.v])) return false;
         if (!anySelected(state.diffs, [run.d])) return false;
@@ -1192,6 +1281,8 @@
         if (state.bonus !== '') parts.push(`${t('cond_bonus')}: ${state.bonus}`);
         if (state.random !== '') parts.push(`${t('cond_random')}: ${state.random}`);
         if (state.autoseed !== '') parts.push(`${t('cond_autoseed')}: ${state.autoseed}`);
+        if (state.mapIrregular) parts.push(t('cond_map_irregular'));
+        if (state.bossOver999) parts.push(t('cond_boss_over'));
 
         $('md-condition').textContent = parts.length ? parts.join(' AND ') : t('cond_none');
     }
@@ -1276,6 +1367,7 @@
             ? `<span class="md-muted" title="${esc(requests.map(reqName).join(', '))}">${esc(t('req_short'))}: ${requests.length}</span>`
             : `<span class="md-muted">${esc(t('req_short'))}: 0</span>`;
         const modeText = run.g ? ` <span class="md-muted">${esc(run.g)}</span>` : '';
+        const impactFlags = `${run.mi ? `<span class="md-chip impact" title="${esc(t('chip_map_irregular'))}">✔STSMAP</span>` : ''}${((run.b4 || 0) > 999) ? `<span class="md-chip impact" title="${esc(t('chip_boss_over'))}">✔LBOLMP</span>` : ''}`;
         const resultClass = lower(run.r).replace(/[^a-z0-9_-]/g, '');
 
         return `
@@ -1283,7 +1375,10 @@
                 <td class="md-col-id"><a href="${esc(runUrl(run))}" target="_blank" rel="noopener">${esc(run.id)}</a></td>
                 <td>${esc(run.v)}</td>
                 <td>${esc(run.lv)} / ${esc(run.d)}</td>
-                <td><span class="md-result md-result-${resultClass}">${esc(run.r)}</span></td>
+                <td class="md-result-cell">
+                    <span class="md-result md-result-${resultClass}">${esc(run.r)}</span>
+                    ${impactFlags ? `<div class="md-impact-flags">${impactFlags}</div>` : ''}
+                </td>
                 <td>${esc(run.c)}</td>
                 <td class="md-col-player">${esc(run.pn || '-')}</td>
                 <td class="md-col-mods">${modChips}</td>
@@ -1369,16 +1464,27 @@
 
     function renderRanking() {
         if (!master) return;
-        const scope = state.rankScope === 'filtered' ? filtered : runs;
-        const denominator = scope.length;
-        const counts = new Map();
-        for (const run of scope) {
-            for (const id of run.m || []) {
-                counts.set(id, (counts.get(id) || 0) + 1);
+        const playersMode = state.rankMode === 'players';
+        const scopeWrap = $('md-rank-scope-wrap');
+        if (scopeWrap) scopeWrap.style.display = playersMode ? 'none' : '';
+
+        let rows;
+        let denominator;
+        if (playersMode) {
+            denominator = playerList.length;
+            rows = master.mods.map((mod) => ({ ...mod, count: modPlayerCount.get(mod.id) || 0 }));
+        } else {
+            const scope = state.rankScope === 'filtered' ? filtered : runs;
+            denominator = scope.length;
+            const counts = new Map();
+            for (const run of scope) {
+                for (const id of run.m || []) {
+                    counts.set(id, (counts.get(id) || 0) + 1);
+                }
             }
+            rows = master.mods.map((mod) => ({ ...mod, count: counts.get(mod.id) || 0 }));
         }
 
-        let rows = master.mods.map((mod) => ({ ...mod, count: counts.get(mod.id) || 0 }));
         if (state.rankSearch) {
             rows = rows.filter((mod) => {
                 const haystack = lower([mod.name, mod.guid, ...(mod.aliases || [])].join(' '));
@@ -1389,7 +1495,9 @@
 
         const visible = state.rankTop === 'all' ? rows : rows.slice(0, Number(state.rankTop));
         const max = Math.max(1, ...visible.map((mod) => mod.count));
-        $('md-rank-denom').textContent = t('rank_denom', { den: fmt(denominator), vis: fmt(visible.length) });
+        $('md-rank-denom').textContent = playersMode
+            ? t('rank_denom_players', { den: fmt(denominator), vis: fmt(visible.length) })
+            : t('rank_denom', { den: fmt(denominator), vis: fmt(visible.length) });
 
         if (!visible.length) {
             $('md-rank-list').innerHTML = `<div class="md-empty">${esc(t('empty_mods'))}</div>`;
@@ -1406,6 +1514,69 @@
                 <div class="md-rank-value">${fmt(mod.count)} <span class="md-pct">(${fmtPct(mod.count, denominator)})</span></div>
             </div>
         `).join('');
+    }
+
+    function renderImpact() {
+        if (!master) return;
+        const sel = $('md-impact-select');
+        if (!sel.dataset.built) {
+            sel.innerHTML = `<option value="">${esc(t('impact_pick'))}</option>` + master.mods
+                .map((mod) => `<option value="${esc(mod.id)}">${esc(mod.name)}</option>`).join('');
+            sel.dataset.built = '1';
+        }
+        sel.value = state.impactMod;
+        const body = $('md-impact-body');
+        if (!state.impactMod) {
+            body.innerHTML = `<div class="md-empty">${esc(t('impact_none'))}</div>`;
+            return;
+        }
+
+        let onRuns = 0, onMi = 0, onB4 = 0, onB4Over = 0;
+        let offRuns = 0, offMi = 0, offB4 = 0, offB4Over = 0;
+        for (const run of runs) {
+            const isOn = (run.m || []).includes(state.impactMod);
+            const b4 = run.b4;
+            if (isOn) {
+                onRuns += 1;
+                if (run.mi) onMi += 1;
+                if (b4 !== null && b4 !== undefined) {
+                    onB4 += 1;
+                    if (b4 > 999) onB4Over += 1;
+                }
+            } else {
+                offRuns += 1;
+                if (run.mi) offMi += 1;
+                if (b4 !== null && b4 !== undefined) {
+                    offB4 += 1;
+                    if (b4 > 999) offB4Over += 1;
+                }
+            }
+        }
+
+        const rate = (n, d) => (d ? `${fmt(n)} / ${fmt(d)} <span class="md-pct">(${fmtPct(n, d)})</span>` : `<span class="md-muted">${esc(t('impact_no_boss'))}</span>`);
+        body.innerHTML = `
+            <table class="md-mini-table">
+                <thead><tr><th></th><th class="md-num">${esc(t('impact_on'))}</th><th class="md-num">${esc(t('impact_off'))}</th></tr></thead>
+                <tbody>
+                    <tr>
+                        <td>${esc(t('impact_map'))}</td>
+                        <td class="md-num">${rate(onMi, onRuns)}</td>
+                        <td class="md-num">${rate(offMi, offRuns)}</td>
+                    </tr>
+                    <tr>
+                        <td>${esc(t('impact_boss'))}</td>
+                        <td class="md-num">${rate(onB4Over, onB4)}</td>
+                        <td class="md-num">${rate(offB4Over, offB4)}</td>
+                    </tr>
+                    <tr>
+                        <td>${esc(t('impact_boss'))} (${esc(t('impact_runs'))})</td>
+                        <td class="md-num">${fmt(onB4)}</td>
+                        <td class="md-num">${fmt(offB4)}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="md-note">${esc(t('impact_none'))}</p>
+        `;
     }
 
     function renderJadeBox() {

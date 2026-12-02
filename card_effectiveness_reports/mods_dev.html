@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=3">
+    <link rel="stylesheet" href="css/mods-dev.css?v=5">
 </head>
 <body>
     <header class="md-header">
@@ -70,6 +70,12 @@
                             MOD / JadeBox フィルターを選ぶと、その条件で自動的に絞り込みます。
                         </p>
                     </div>
+
+					<div class="md-filter-block">
+						<div class="md-subhead" data-i18n="sub_impact">MOD影響検出</div>
+						<label class="md-check-inline"><input type="checkbox" id="md-map-irregular"> <span data-i18n="f_map_irregular">マップ非定型 (StsMap影響)</span></label>
+						<label class="md-check-inline"><input type="checkbox" id="md-boss-over999"> <span data-i18n="f_boss_over">Act4ボスHP &gt; 999 (LBOL MP影響)</span></label>
+					</div>
 
                     <details class="md-filter-block">
                         <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span></summary>
@@ -222,8 +228,12 @@
         <section id="md-tab-ranking" class="md-panel">
             <div class="md-toolbar">
                 <div class="md-toolbar-actions">
-                    <label><input type="radio" name="md-rank-scope" value="all" checked> <span data-i18n="scope_all">全ラン</span></label>
-                    <label><input type="radio" name="md-rank-scope" value="filtered"> <span data-i18n="scope_filtered">現在のフィルター</span></label>
+                    <label><input type="radio" name="md-rank-mode" value="runs" checked> <span data-i18n="mode_runs">ラン</span></label>
+                    <label><input type="radio" name="md-rank-mode" value="players"> <span data-i18n="mode_players">プレイヤー</span></label>
+                    <span id="md-rank-scope-wrap">
+                        <label><input type="radio" name="md-rank-scope" value="all" checked> <span data-i18n="scope_all">全ラン</span></label>
+                        <label><input type="radio" name="md-rank-scope" value="filtered"> <span data-i18n="scope_filtered">現在のフィルター</span></label>
+                    </span>
                     <span id="md-rank-denom" class="md-muted"></span>
                 </div>
                 <div class="md-toolbar-actions">
@@ -277,6 +287,14 @@
                     <div id="md-jb-detail"></div>
                 </div>
             </div>
+            <div class="md-card md-impact-card">
+                <h3 data-i18n="impact_head">MOD影響チェック</h3>
+                <div class="md-toolbar-actions">
+                    <label for="md-impact-select" class="md-muted" data-i18n="impact_select">影響を見るMOD</label>
+                    <select id="md-impact-select" class="md-select" style="width:auto;min-width:240px"></select>
+                </div>
+                <div id="md-impact-body"></div>
+            </div>
         </section>
     </main>
 
@@ -286,6 +304,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=8"></script>
+    <script src="js/mods-dev.js?v=12"></script>
 </body>
 </html>

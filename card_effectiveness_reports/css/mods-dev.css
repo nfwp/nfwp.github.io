@@ -299,10 +299,8 @@ body {
 }
 
 .md-filter-side {
-    position: sticky;
-    top: 12px;
-    max-height: calc(100vh - 24px);
-    overflow: auto;
+    /* no sticky / no height cap: tall expanded blocks must stay fully reachable
+       (sticky + internal scroll made the bottom blocks inaccessible) */
     padding-right: 4px;
 }
 
@@ -430,6 +428,62 @@ body {
     white-space: nowrap;
     color: #94a3b8;
     font-size: 10px;
+}
+
+.md-result-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+.md-check-inline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 5px 0;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.md-check-inline input {
+    margin: 0;
+}
+
+.md-chip.impact {
+    background: #fee2e2;
+    border: 1px solid #ef4444;
+    color: #991b1b;
+}
+
+.md-impact-flags {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+.md-impact-flags .md-chip {
+    font-size: 9px;
+    padding: 1px 6px;
+}
+
+.md-impact-card {
+    margin-top: 16px;
+}
+
+.md-impact-card .md-toolbar-actions {
+    margin: 8px 0 10px;
+}
+
+.md-impact-card .md-mini-table {
+    width: 100%;
+}
+
+.md-impact-card .md-mini-table th:first-child,
+.md-impact-card .md-mini-table td:first-child {
+    text-align: left;
 }
 
 .md-subhead {
