@@ -107,6 +107,11 @@
             'ph_player_exc': '除外するプレイヤーを検索',
             'cond_player': 'プレイヤー',
             'cond_not_player': 'NOT プレイヤー',
+            'preset_head': 'フィルターの保存',
+            'preset_name_ph': 'プリセット名を入力',
+            'preset_save': '保存',
+            'preset_none': '保存済みのフィルターはありません',
+            'preset_del': '削除',
             'cond_char': 'キャラ',
             'cond_ver': 'ver',
             'cond_diff': '難易度',
@@ -244,6 +249,11 @@
             'ph_player_exc': 'Search players to exclude',
             'cond_player': 'Player',
             'cond_not_player': 'NOT Player',
+            'preset_head': 'Saved filters',
+            'preset_name_ph': 'Preset name',
+            'preset_save': 'Save',
+            'preset_none': 'No saved filters yet',
+            'preset_del': 'Delete',
             'cond_char': 'Char',
             'cond_ver': 'ver',
             'cond_diff': 'Diff',
@@ -346,6 +356,152 @@
         buildStaticControls();
         buildFilterLists();
         applyFilters();
+    }
+
+    // ---------------------------------------------------------- filter presets
+    const PRESET_KEY = 'mods_dev_presets_v1';
+    let presets = {};
+    try {
+        presets = JSON.parse(localStorage.getItem(PRESET_KEY) || '{}');
+        if (typeof presets !== 'object' || !presets || Array.isArray(presets)) presets = {};
+    } catch (e) { presets = {}; }
+
+    function serializeState() {
+        return {
+            q: state.q,
+            pn: state.pn,
+            players: [...state.players],
+            playerExclude: [...state.playerExclude],
+            chars: [...state.chars],
+            versions: [...state.versions],
+            diffs: [...state.diffs],
+            levels: [...state.levels],
+            results: [...state.results],
+            modInclude: [...state.modInclude],
+            modExclude: [...state.modExclude],
+            modMode: state.modMode,
+            jbInclude: [...state.jbInclude],
+            jbExclude: [...state.jbExclude],
+            jbMode: state.jbMode,
+            packInclude: [...state.packInclude],
+            packExclude: [...state.packExclude],
+            packMode: state.packMode,
+            reqInclude: [...state.reqInclude],
+            reqExclude: [...state.reqExclude],
+            reqMode: state.reqMode,
+            gameMode: state.gameMode,
+            bonus: state.bonus,
+            random: state.random,
+            autoseed: state.autoseed,
+        };
+    }
+
+    function persistPresets() {
+        try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); } catch (e) { /* ignore */ }
+    }
+
+    function savePreset() {
+        const name = ($('md-preset-name').value || '').trim();
+        if (!name) return;
+        presets[name] = serializeState();
+        persistPresets();
+        $('md-preset-name').value = '';
+        $('md-preset-save').disabled = true;
+        renderPresets();
+    }
+
+    function deletePreset(name) {
+        if (!(name in presets)) return;
+        delete presets[name];
+        persistPresets();
+        renderPresets();
+    }
+
+    function syncAllCheckboxes() {
+        const groups = [
+            ['md-player-inc-list', state.players], ['md-player-exc-list', state.playerExclude],
+            ['md-char-list', state.chars], ['md-version-list', state.versions],
+            ['md-diff-list', state.diffs], ['md-level-list', state.levels],
+            ['md-result-list', state.results],
+            ['md-mod-inc-list', state.modInclude], ['md-mod-exc-list', state.modExclude],
+            ['md-jb-inc-list', state.jbInclude], ['md-jb-exc-list', state.jbExclude],
+            ['md-pack-inc-list', state.packInclude], ['md-pack-exc-list', state.packExclude],
+            ['md-req-inc-list', state.reqInclude], ['md-req-exc-list', state.reqExclude],
+        ];
+        for (const [listId, set] of groups) {
+            const container = $(listId);
+            if (!container) continue;
+            for (const checkbox of container.querySelectorAll('input[type="checkbox"]')) {
+                checkbox.checked = set.has(checkbox.value);
+            }
+        }
+    }
+
+    // NOTE: checkbox change handlers capture the Set instances from init(),
+    // so presets must MUTATE the existing sets instead of replacing them.
+    function refillSet(set, values) {
+        set.clear();
+        for (const value of values || []) set.add(value);
+    }
+
+    function applyPreset(name) {
+        const saved = presets[name];
+        if (!saved) return;
+        resetFilters();
+        state.q = saved.q || '';
+        state.pn = saved.pn || '';
+        refillSet(state.players, saved.players);
+        refillSet(state.playerExclude, saved.playerExclude);
+        refillSet(state.chars, saved.chars);
+        refillSet(state.versions, saved.versions);
+        refillSet(state.diffs, saved.diffs);
+        refillSet(state.levels, saved.levels);
+        refillSet(state.results, saved.results);
+        refillSet(state.modInclude, saved.modInclude);
+        refillSet(state.modExclude, saved.modExclude);
+        state.modMode = saved.modMode === 'and' ? 'and' : 'or';
+        refillSet(state.jbInclude, saved.jbInclude);
+        refillSet(state.jbExclude, saved.jbExclude);
+        state.jbMode = saved.jbMode === 'and' ? 'and' : 'or';
+        refillSet(state.packInclude, saved.packInclude);
+        refillSet(state.packExclude, saved.packExclude);
+        state.packMode = saved.packMode === 'and' ? 'and' : 'or';
+        refillSet(state.reqInclude, saved.reqInclude);
+        refillSet(state.reqExclude, saved.reqExclude);
+        state.reqMode = saved.reqMode === 'and' ? 'and' : 'or';
+        state.gameMode = saved.gameMode || '';
+        state.bonus = typeof saved.bonus === 'string' ? saved.bonus : '';
+        state.random = typeof saved.random === 'string' ? saved.random : '';
+        state.autoseed = typeof saved.autoseed === 'string' ? saved.autoseed : '';
+        state.page = 1;
+        $('md-q').value = state.q;
+        $('md-pn').value = state.pn;
+        $('md-mod-mode').value = state.modMode;
+        $('md-jb-mode').value = state.jbMode;
+        $('md-pack-mode').value = state.packMode;
+        $('md-req-mode').value = state.reqMode;
+        $('md-gamemode').value = state.gameMode;
+        $('md-flag-bonus').value = state.bonus;
+        $('md-flag-random').value = state.random;
+        $('md-flag-autoseed').value = state.autoseed;
+        syncAllCheckboxes();
+        applyFilters();
+    }
+
+    function renderPresets() {
+        const list = $('md-preset-list');
+        if (!list) return;
+        const names = Object.keys(presets).sort((a, b) => a.localeCompare(b, 'ja'));
+        if (!names.length) {
+            list.innerHTML = `<div class="md-muted">${esc(t('preset_none'))}</div>`;
+            return;
+        }
+        list.innerHTML = names.map((name) => `
+            <div class="md-preset-item">
+                <button type="button" class="md-preset-btn" data-preset="${esc(name)}" title="${esc(name)}">${esc(name)}</button>
+                <button type="button" class="md-preset-del" data-preset-del="${esc(name)}" title="${esc(t('preset_del'))}">✕</button>
+            </div>
+        `).join('');
     }
 
     const state = {
@@ -483,6 +639,7 @@
             buildStaticControls();
             buildFilterLists();
             bindEvents();
+            renderPresets();
             applyFilters();
             $('md-loading').classList.add('hidden');
         } catch (error) {
@@ -714,6 +871,23 @@
         });
 
         $('md-reset').addEventListener('click', resetFilters);
+
+        $('md-preset-save').addEventListener('click', savePreset);
+        $('md-preset-name').addEventListener('input', (event) => {
+            $('md-preset-save').disabled = !(event.target.value || '').trim();
+        });
+        $('md-preset-name').addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' && ($('md-preset-name').value || '').trim()) savePreset();
+        });
+        $('md-preset-list').addEventListener('click', (event) => {
+            const applyBtn = event.target.closest('[data-preset]');
+            if (applyBtn) {
+                applyPreset(applyBtn.dataset.preset);
+                return;
+            }
+            const delBtn = event.target.closest('[data-preset-del]');
+            if (delBtn) deletePreset(delBtn.dataset.presetDel);
+        });
 
         $('md-q').addEventListener('input', (event) => {
             state.q = lower(event.target.value).trim();

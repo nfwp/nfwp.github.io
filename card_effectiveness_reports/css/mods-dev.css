@@ -105,6 +105,76 @@ body {
     font-size: 11px;
 }
 
+.md-preset-block {
+    padding: 10px 12px;
+    background: var(--lbol-panel);
+    border: 1px solid var(--lbol-line);
+    border-radius: var(--lbol-radius);
+}
+
+.md-preset-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.md-preset-row .md-input {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.md-preset-row .md-btn {
+    flex: 0 0 auto;
+}
+
+.md-preset-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 8px;
+}
+
+.md-preset-item {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid var(--lbol-line);
+    border-radius: 999px;
+    overflow: hidden;
+    background: var(--lbol-panel);
+}
+
+.md-preset-btn {
+    border: 0;
+    background: transparent;
+    padding: 3px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--lbol-text);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.md-preset-btn:hover {
+    background: var(--lbol-accent-soft);
+}
+
+.md-preset-del {
+    border: 0;
+    border-left: 1px solid var(--lbol-line);
+    background: transparent;
+    color: var(--lbol-text-muted);
+    cursor: pointer;
+    padding: 0 7px;
+    font-size: 10px;
+}
+
+.md-preset-del:hover {
+    color: #b91c1c;
+    background: #fef2f2;
+}
+
 .md-tabs {
     display: flex;
     gap: 4px;

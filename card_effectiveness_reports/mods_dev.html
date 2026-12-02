@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=2">
+    <link rel="stylesheet" href="css/mods-dev.css?v=3">
 </head>
 <body>
     <header class="md-header">
@@ -51,6 +51,15 @@
 
             <div class="md-filter-layout">
                 <aside class="md-filter-side">
+                    <div class="md-filter-block md-preset-block">
+                        <div class="md-subhead" data-i18n="preset_head">フィルターの保存</div>
+                        <div class="md-preset-row">
+                            <input id="md-preset-name" class="md-input" type="text" placeholder="プリセット名を入力" data-i18n-ph="preset_name_ph">
+                            <button type="button" id="md-preset-save" class="md-btn" data-i18n="preset_save" disabled>保存</button>
+                        </div>
+                        <div id="md-preset-list" class="md-preset-list"></div>
+                    </div>
+
                     <div class="md-filter-block">
                         <label class="md-label" for="md-q" data-i18n="label_q">ランID検索</label>
                         <input id="md-q" class="md-input" type="search" placeholder="2026-... / _L7_TrueEnd など" data-i18n-ph="ph_q">
@@ -62,7 +71,7 @@
                         </p>
                     </div>
 
-                    <details class="md-filter-block" open>
+                    <details class="md-filter-block">
                         <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span></summary>
                         <input id="md-char-search" class="md-input md-search" type="search" placeholder="キャラ名で検索" data-i18n-ph="ph_char_search">
                         <div id="md-char-list" class="md-check-list"></div>
@@ -82,7 +91,7 @@
                         <div id="md-version-list" class="md-check-list"></div>
                     </details>
 
-                    <details class="md-filter-block" open>
+                    <details class="md-filter-block">
                         <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span></summary>
                         <div class="md-subhead" data-i18n="sub_diff">難易度</div>
                         <div id="md-diff-list" class="md-check-list"></div>
@@ -92,7 +101,7 @@
                         <div id="md-result-list" class="md-check-list"></div>
                     </details>
 
-                    <details class="md-filter-block" open>
+                    <details class="md-filter-block">
                         <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span></summary>
                         <div class="md-mode-row">
                             <label for="md-mod-mode" data-i18n="label_mode">含む条件</label>
@@ -277,6 +286,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=6"></script>
+    <script src="js/mods-dev.js?v=8"></script>
 </body>
 </html>
