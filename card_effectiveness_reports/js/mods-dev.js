@@ -101,6 +101,12 @@
             'cond_pn': 'プレイヤー',
             'label_pn': 'プレイヤー名検索',
             'ph_pn': 'Reft2 など',
+            'sum_player': 'プレイヤー',
+            'ph_player_inc': 'プレイヤー名で検索',
+            'sub_exc_player': '除外プレイヤー（NOT）',
+            'ph_player_exc': '除外するプレイヤーを検索',
+            'cond_player': 'プレイヤー',
+            'cond_not_player': 'NOT プレイヤー',
             'cond_char': 'キャラ',
             'cond_ver': 'ver',
             'cond_diff': '難易度',
@@ -232,6 +238,12 @@
             'cond_pn': 'Player',
             'label_pn': 'Player search',
             'ph_pn': 'e.g. Reft2',
+            'sum_player': 'Player',
+            'ph_player_inc': 'Search player name',
+            'sub_exc_player': 'Exclude players (NOT)',
+            'ph_player_exc': 'Search players to exclude',
+            'cond_player': 'Player',
+            'cond_not_player': 'NOT Player',
             'cond_char': 'Char',
             'cond_ver': 'ver',
             'cond_diff': 'Diff',
@@ -339,6 +351,8 @@
     const state = {
         q: '',
         pn: '',
+        players: new Set(),
+        playerExclude: new Set(),
         chars: new Set(),
         versions: new Set(),
         diffs: new Set(),
@@ -374,6 +388,7 @@
     let master = null;
     let runs = [];
     let filtered = [];
+    let playerList = [];
     let modMap = new Map();
     let jbMap = new Map();
     let reqNameMap = new Map();
@@ -450,6 +465,16 @@
             modMap = new Map(master.mods.map((mod) => [mod.id, mod]));
             jbMap = new Map(master.jadeboxes.map((jb) => [jb.id, jb]));
             reqNameMap = new Map((master.options.requests || []).map((req) => [req.id, req]));
+
+            // unique players with counts, sorted by usage (for the player checklist)
+            const playerCounts = new Map();
+            for (const run of runs) {
+                const name = run.pn || '(unknown)';
+                playerCounts.set(name, (playerCounts.get(name) || 0) + 1);
+            }
+            playerList = [...playerCounts.entries()]
+                .map(([id, n]) => ({ id, n }))
+                .sort((a, b) => b.n - a.n || a.id.localeCompare(b.id, 'ja'));
             charModSet = new Set(master.mods
                 .filter((mod) => CHAR_MOD_RE.test(`${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`))
                 .map((mod) => mod.id));
@@ -502,14 +527,29 @@
         const o = master.options;
         const typeHint = (n) => (lang === 'en' ? `${n} types` : `${n}種`);
         const modHint = (n) => (lang === 'en' ? `${n} mods detected` : `${n}種を検出`);
+        const playerHint = (n) => (lang === 'en' ? `${n} players` : `${n}名`);
         $('md-char-hint').textContent = typeHint(o.characters.length);
         $('md-version-hint').textContent = typeHint(o.versions.length);
         $('md-basic-hint').textContent = `${o.difficulties.length} / ${o.levels.length} / ${o.results.length}`;
         $('md-mod-hint').textContent = modHint(master.mods.length);
         $('md-jb-hint').textContent = typeHint(master.jadeboxes.length);
+        $('md-player-hint').textContent = playerHint(playerList.length);
 
         buildCheckList('md-char-list', o.characters, state.chars, (item) => item.id, {
             searchId: 'md-char-search',
+            onChange: applyFilters,
+        });
+
+        buildCheckList('md-player-inc-list', playerList, state.players, (item) => item.id, {
+            searchId: 'md-player-inc-search',
+            otherSet: state.playerExclude,
+            otherListId: 'md-player-exc-list',
+            onChange: applyFilters,
+        });
+        buildCheckList('md-player-exc-list', playerList, state.playerExclude, (item) => item.id, {
+            searchId: 'md-player-exc-search',
+            otherSet: state.players,
+            otherListId: 'md-player-inc-list',
             onChange: applyFilters,
         });
         buildCheckList('md-version-list', o.versions, state.versions, (item) => item.id, {
@@ -823,6 +863,7 @@
 
     function resetFilters() {
         for (const key of [
+            'players', 'playerExclude',
             'chars', 'versions', 'diffs', 'levels', 'results',
             'modInclude', 'modExclude', 'jbInclude', 'jbExclude',
             'packInclude', 'packExclude', 'reqInclude', 'reqExclude',
@@ -903,6 +944,8 @@
     function matches(run) {
         if (state.q && !lower(run.id).includes(state.q)) return false;
         if (state.pn && !lower(run.pn || '').includes(state.pn)) return false;
+        if (!anySelected(state.players, [run.pn || ''])) return false;
+        if (!excludeMatch(state.playerExclude, [run.pn || ''])) return false;
         if (!anySelected(state.chars, [run.c])) return false;
         if (!anySelected(state.versions, [run.v])) return false;
         if (!anySelected(state.diffs, [run.d])) return false;
@@ -940,6 +983,8 @@
         const parts = [];
         if (state.q) parts.push(`${t('cond_q')}: "${state.q}"`);
         if (state.pn) parts.push(`${t('cond_pn')}: "${state.pn}"`);
+        if (state.players.size) parts.push(`${t('cond_player')}: ${[...state.players].join(' OR ')}`);
+        if (state.playerExclude.size) parts.push(`${t('cond_not_player')}: ${[...state.playerExclude].join(' OR ')}`);
         if (state.chars.size) parts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
         if (state.versions.size) parts.push(`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`);
         if (state.diffs.size) parts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);

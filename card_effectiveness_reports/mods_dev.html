@@ -69,6 +69,15 @@
                     </details>
 
                     <details class="md-filter-block">
+                        <summary><span data-i18n="sum_player">プレイヤー</span> <span class="md-summary-hint" id="md-player-hint"></span></summary>
+                        <input id="md-player-inc-search" class="md-input md-search" type="search" placeholder="プレイヤー名で検索" data-i18n-ph="ph_player_inc">
+                        <div id="md-player-inc-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_exc_player">除外プレイヤー（NOT）</div>
+                        <input id="md-player-exc-search" class="md-input md-search" type="search" placeholder="除外するプレイヤーを検索" data-i18n-ph="ph_player_exc">
+                        <div id="md-player-exc-list" class="md-check-list"></div>
+                    </details>
+
+                    <details class="md-filter-block">
                         <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span></summary>
                         <div id="md-version-list" class="md-check-list"></div>
                     </details>
@@ -268,6 +277,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=5"></script>
+    <script src="js/mods-dev.js?v=6"></script>
 </body>
 </html>
