@@ -286,11 +286,14 @@
         },
     };
 
-    const LANG_KEY = 'mods_dev_lang';
-    let lang = 'ja';
+    // Default language is EN (audience: mod developers). v2 key resets the
+    // saved preference of browsers that had 'ja' stored under the old key.
+    const LANG_KEY = 'mods_dev_lang_v2';
+    let lang = 'en';
     try {
         const saved = localStorage.getItem(LANG_KEY);
         if (saved === 'en' || saved === 'ja') lang = saved;
+        else localStorage.removeItem('mods_dev_lang');
     } catch (e) { /* localStorage unavailable */ }
 
     const t = (key, params) => {
