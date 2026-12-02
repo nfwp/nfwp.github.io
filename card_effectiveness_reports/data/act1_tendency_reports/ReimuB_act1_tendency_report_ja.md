@@ -258,16 +258,6 @@
 <td style='text-align: right;'>103.0</td>
 </tr>
 <tr>
-<td>二色蓮花蝶</td>
-<td style='text-align: right;'>+19.26</td>
-<td style='text-align: right;'>50.0%</td>
-<td style='text-align: right;'>24.3%</td>
-<td style='text-align: right;'>28</td>
-<td style='text-align: right;'>54.8</td>
-<td style='text-align: right;'>39.3</td>
-<td style='text-align: right;'>94.1</td>
-</tr>
-<tr>
 <td>幻想一重</td>
 <td style='text-align: right;'>+19.26</td>
 <td style='text-align: right;'>50.0%</td>
@@ -276,6 +266,16 @@
 <td style='text-align: right;'>53.9</td>
 <td style='text-align: right;'>44.0</td>
 <td style='text-align: right;'>98.0</td>
+</tr>
+<tr>
+<td>二色蓮花蝶</td>
+<td style='text-align: right;'>+19.26</td>
+<td style='text-align: right;'>50.0%</td>
+<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>28</td>
+<td style='text-align: right;'>54.8</td>
+<td style='text-align: right;'>39.3</td>
+<td style='text-align: right;'>94.1</td>
 </tr>
 <tr>
 <td>満月の咆哮</td>
@@ -328,6 +328,16 @@
 <td style='text-align: right;'>86.8</td>
 </tr>
 <tr>
+<td>🌀 嫉妬</td>
+<td style='text-align: right;'>+17.83</td>
+<td style='text-align: right;'>43.9%</td>
+<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>41</td>
+<td style='text-align: right;'>39.3</td>
+<td style='text-align: right;'>41.4</td>
+<td style='text-align: right;'>80.7</td>
+</tr>
+<tr>
 <td>幻想辺境</td>
 <td style='text-align: right;'>+17.83</td>
 <td style='text-align: right;'>43.9%</td>
@@ -346,16 +356,6 @@
 <td style='text-align: right;'>49.5</td>
 <td style='text-align: right;'>63.9</td>
 <td style='text-align: right;'><strong><span style='color: red;'>113.4</span></strong></td>
-</tr>
-<tr>
-<td>🌀 嫉妬</td>
-<td style='text-align: right;'>+17.83</td>
-<td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>41</td>
-<td style='text-align: right;'>39.3</td>
-<td style='text-align: right;'>41.4</td>
-<td style='text-align: right;'>80.7</td>
 </tr>
 <tr>
 <td>紅内勁</td>

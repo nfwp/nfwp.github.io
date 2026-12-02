@@ -83,9 +83,9 @@
 <td style='text-align: right;'>48.4%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>223</td>
-<td style='text-align: right;'><strong><span style='color: red;'>66.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>65.8</span></strong></td>
 <td style='text-align: right;'>47.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.1</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.0</span></strong></td>
 </tr>
 <tr>
 <td>氷上の妖精</td>
@@ -123,9 +123,9 @@
 <td style='text-align: right;'>47.2%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>246</td>
-<td style='text-align: right;'>47.2</td>
+<td style='text-align: right;'>47.5</td>
 <td style='text-align: right;'>49.3</td>
-<td style='text-align: right;'>96.5</td>
+<td style='text-align: right;'>96.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 スイートポテトルーム</strong></td>
@@ -133,9 +133,9 @@
 <td style='text-align: right;'>49.0%</td>
 <td style='text-align: right;'>26.7%</td>
 <td style='text-align: right;'>51</td>
-<td style='text-align: right;'>44.7</td>
+<td style='text-align: right;'>43.7</td>
 <td style='text-align: right;'>66.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>111.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
 </tr>
 <tr>
 <td>フルパノラマショット</td>
@@ -193,9 +193,9 @@
 <td style='text-align: right;'>46.1%</td>
 <td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>128</td>
-<td style='text-align: right;'>47.5</td>
+<td style='text-align: right;'>47.8</td>
 <td style='text-align: right;'>59.0</td>
-<td style='text-align: right;'>106.5</td>
+<td style='text-align: right;'>106.8</td>
 </tr>
 <tr>
 <td>妖精の目覚め</td>
@@ -213,9 +213,9 @@
 <td style='text-align: right;'>44.7%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>273</td>
-<td style='text-align: right;'>42.2</td>
+<td style='text-align: right;'>41.8</td>
 <td style='text-align: right;'>52.2</td>
-<td style='text-align: right;'>94.4</td>
+<td style='text-align: right;'>94.0</td>
 </tr>
 <tr>
 <td>薄氷を踏む</td>
@@ -234,8 +234,8 @@
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>21</td>
 <td style='text-align: right;'>48.4</td>
-<td style='text-align: right;'>60.4</td>
-<td style='text-align: right;'>108.8</td>
+<td style='text-align: right;'>60.9</td>
+<td style='text-align: right;'>109.3</td>
 </tr>
 <tr>
 <td>真夏の妖精の夢、ラルバ</td>
@@ -243,9 +243,9 @@
 <td style='text-align: right;'>44.3%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>271</td>
-<td style='text-align: right;'>41.8</td>
+<td style='text-align: right;'>42.2</td>
 <td style='text-align: right;'>39.6</td>
-<td style='text-align: right;'>81.4</td>
+<td style='text-align: right;'>81.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 フラッシュ</strong></td>
@@ -353,9 +353,9 @@
 <td style='text-align: right;'>43.4%</td>
 <td style='text-align: right;'>25.1%</td>
 <td style='text-align: right;'>251</td>
-<td style='text-align: right;'>49.6</td>
-<td style='text-align: right;'>45.1</td>
-<td style='text-align: right;'>94.6</td>
+<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>45.4</td>
+<td style='text-align: right;'>94.7</td>
 </tr>
 <tr>
 <td>クリーンエネルギー</td>
@@ -373,9 +373,9 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>30</td>
-<td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>54.3</td>
-<td style='text-align: right;'>98.7</td>
+<td style='text-align: right;'>42.6</td>
+<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>97.6</td>
 </tr>
 <tr>
 <td>かき氷</td>
@@ -383,9 +383,9 @@
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>26.8%</td>
 <td style='text-align: right;'>38</td>
-<td style='text-align: right;'>42.6</td>
+<td style='text-align: right;'>43.0</td>
 <td style='text-align: right;'>49.0</td>
-<td style='text-align: right;'>91.6</td>
+<td style='text-align: right;'>92.0</td>
 </tr>
 <tr>
 <td>のびーるアーム</td>
@@ -393,9 +393,9 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>92</td>
-<td style='text-align: right;'>47.8</td>
+<td style='text-align: right;'>48.1</td>
 <td style='text-align: right;'>34.2</td>
-<td style='text-align: right;'>82.1</td>
+<td style='text-align: right;'>82.4</td>
 </tr>
 <tr>
 <td>桜色の海</td>
@@ -528,11 +528,11 @@
 <li><span class="text-purchase">クリーンエネルギー</span>: 14回</li>
 <li><span class="text-purchase">🧰 ライオットシールド</span>: 13回</li>
 <li><span class="text-purchase">猛吹雪</span>: 12回</li>
-<li><span class="text-purchase">アイスシールド</span>: 8回</li>
 <li><span class="text-purchase">水遊び</span>: 8回</li>
 <li><span class="text-purchase">真夏の妖精の夢、ラルバ</span>: 8回</li>
 <li><span class="text-purchase">🧰 水鉄砲</span>: 8回</li>
 <li><span class="text-purchase">🧰 フラッシュ</span>: 8回</li>
+<li><span class="text-purchase">アイスシールド</span>: 8回</li>
 <li><span class="text-purchase">プリンセスウンディネ</span>: 7回</li>
 <li><span class="text-purchase">メイド妖精、カスミ</span>: 7回</li>
 <li><span class="text-purchase">氷漬けの標本</span>: 7回</li>
@@ -591,11 +591,11 @@
 <li><span class="text-purchase">🧰 バックパック</span>: 2回</li>
 <li><span class="text-purchase">フルーツクラッシュアイス</span>: 2回</li>
 <li><span class="text-purchase">猛吹雪</span>: 2回</li>
-<li><span class="text-purchase">メイド妖精、カスミ</span>: 1回</li>
 <li><span class="text-purchase">弾幕の玉繭</span>: 1回</li>
 <li><span class="text-purchase">氷鏡反射</span>: 1回</li>
 <li><span class="text-purchase">花鳥風月</span>: 1回</li>
 <li><span class="text-purchase">妖精の目覚め</span>: 1回</li>
+<li><span class="text-purchase">メイド妖精、カスミ</span>: 1回</li>
 <li><span class="text-purchase">完璧な偽装</span>: 1回</li>
 <li><span class="text-purchase">🧰 ロボット掃除機</span>: 1回</li>
 <li><span class="text-purchase">夏の爽風</span>: 1回</li>

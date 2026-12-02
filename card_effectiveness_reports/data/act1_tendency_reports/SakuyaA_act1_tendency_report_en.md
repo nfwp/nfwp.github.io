@@ -377,16 +377,6 @@
 <td style='text-align: right;'><strong><span style='color: red;'>121.2</span></strong></td>
 </tr>
 <tr>
-<td>Trumpet Solo</td>
-<td style='text-align: right;'>+18.01</td>
-<td style='text-align: right;'>43.2%</td>
-<td style='text-align: right;'>24.0%</td>
-<td style='text-align: right;'>44</td>
-<td style='text-align: right;'>57.2</td>
-<td style='text-align: right;'>35.9</td>
-<td style='text-align: right;'>93.1</td>
-</tr>
-<tr>
 <td>Jack the Ludo Bile</td>
 <td style='text-align: right;'>+18.01</td>
 <td style='text-align: right;'>43.2%</td>
@@ -395,6 +385,16 @@
 <td style='text-align: right;'>47.0</td>
 <td style='text-align: right;'>59.2</td>
 <td style='text-align: right;'>106.2</td>
+</tr>
+<tr>
+<td>Trumpet Solo</td>
+<td style='text-align: right;'>+18.01</td>
+<td style='text-align: right;'>43.2%</td>
+<td style='text-align: right;'>24.0%</td>
+<td style='text-align: right;'>44</td>
+<td style='text-align: right;'>57.2</td>
+<td style='text-align: right;'>35.9</td>
+<td style='text-align: right;'>93.1</td>
 </tr>
 <tr>
 <td>🧰 Ballistic Shield</td>

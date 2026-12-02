@@ -82,9 +82,9 @@
 <td style='text-align: right;'>48.4%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>223</td>
-<td style='text-align: right;'><strong><span style='color: red;'>66.9</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>65.8</span></strong></td>
 <td style='text-align: right;'>47.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.1</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.0</span></strong></td>
 </tr>
 <tr>
 <td>Fairy On Ice</td>
@@ -122,9 +122,9 @@
 <td style='text-align: right;'>47.2%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>246</td>
-<td style='text-align: right;'>47.2</td>
+<td style='text-align: right;'>47.5</td>
 <td style='text-align: right;'>49.3</td>
-<td style='text-align: right;'>96.5</td>
+<td style='text-align: right;'>96.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Sweet Sweet Potato</strong></td>
@@ -132,9 +132,9 @@
 <td style='text-align: right;'>49.0%</td>
 <td style='text-align: right;'>26.7%</td>
 <td style='text-align: right;'>51</td>
-<td style='text-align: right;'>44.7</td>
+<td style='text-align: right;'>43.7</td>
 <td style='text-align: right;'>66.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>111.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
 </tr>
 <tr>
 <td>Panoramic Shot</td>
@@ -192,9 +192,9 @@
 <td style='text-align: right;'>46.1%</td>
 <td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>128</td>
-<td style='text-align: right;'>47.5</td>
+<td style='text-align: right;'>47.8</td>
 <td style='text-align: right;'>59.0</td>
-<td style='text-align: right;'>106.5</td>
+<td style='text-align: right;'>106.8</td>
 </tr>
 <tr>
 <td>Fairy's Wake-Up</td>
@@ -212,9 +212,9 @@
 <td style='text-align: right;'>44.7%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>273</td>
-<td style='text-align: right;'>42.2</td>
+<td style='text-align: right;'>41.8</td>
 <td style='text-align: right;'>52.2</td>
-<td style='text-align: right;'>94.4</td>
+<td style='text-align: right;'>94.0</td>
 </tr>
 <tr>
 <td>On Thin Ice</td>
@@ -233,8 +233,8 @@
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>21</td>
 <td style='text-align: right;'>48.4</td>
-<td style='text-align: right;'>60.4</td>
-<td style='text-align: right;'>108.8</td>
+<td style='text-align: right;'>60.9</td>
+<td style='text-align: right;'>109.3</td>
 </tr>
 <tr>
 <td>Larva, God of Evernight</td>
@@ -242,9 +242,9 @@
 <td style='text-align: right;'>44.3%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>271</td>
-<td style='text-align: right;'>41.8</td>
+<td style='text-align: right;'>42.2</td>
 <td style='text-align: right;'>39.6</td>
-<td style='text-align: right;'>81.4</td>
+<td style='text-align: right;'>81.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Flashlight</strong></td>
@@ -352,9 +352,9 @@
 <td style='text-align: right;'>43.4%</td>
 <td style='text-align: right;'>25.1%</td>
 <td style='text-align: right;'>251</td>
-<td style='text-align: right;'>49.6</td>
-<td style='text-align: right;'>45.1</td>
-<td style='text-align: right;'>94.6</td>
+<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>45.4</td>
+<td style='text-align: right;'>94.7</td>
 </tr>
 <tr>
 <td>Clean Energy</td>
@@ -372,9 +372,9 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>30</td>
-<td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>54.3</td>
-<td style='text-align: right;'>98.7</td>
+<td style='text-align: right;'>42.6</td>
+<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>97.6</td>
 </tr>
 <tr>
 <td>Summer Ice</td>
@@ -382,9 +382,9 @@
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>26.8%</td>
 <td style='text-align: right;'>38</td>
-<td style='text-align: right;'>42.6</td>
+<td style='text-align: right;'>43.0</td>
 <td style='text-align: right;'>49.0</td>
-<td style='text-align: right;'>91.6</td>
+<td style='text-align: right;'>92.0</td>
 </tr>
 <tr>
 <td>Exteeending Aaaarm</td>
@@ -392,9 +392,9 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>92</td>
-<td style='text-align: right;'>47.8</td>
+<td style='text-align: right;'>48.1</td>
 <td style='text-align: right;'>34.2</td>
-<td style='text-align: right;'>82.1</td>
+<td style='text-align: right;'>82.4</td>
 </tr>
 <tr>
 <td>Sakura-Colored Sea</td>
@@ -527,11 +527,11 @@
 <li><span class="text-purchase">Clean Energy</span>: 14</li>
 <li><span class="text-purchase">🧰 Ballistic Shield</span>: 13</li>
 <li><span class="text-purchase">Blizzard</span>: 12</li>
-<li><span class="text-purchase">Ice Barrier</span>: 8</li>
 <li><span class="text-purchase">Play With Water</span>: 8</li>
 <li><span class="text-purchase">Larva, God of Evernight</span>: 8</li>
 <li><span class="text-purchase">🧰 Water Gun</span>: 8</li>
 <li><span class="text-purchase">🧰 Flashlight</span>: 8</li>
+<li><span class="text-purchase">Ice Barrier</span>: 8</li>
 <li><span class="text-purchase">Princess Undine</span>: 7</li>
 <li><span class="text-purchase">Kasumi, Mansion Maid</span>: 7</li>
 <li><span class="text-purchase">Frozen Specimen</span>: 7</li>
@@ -590,11 +590,11 @@
 <li><span class="text-purchase">🧰 Supply Backpack</span>: 2</li>
 <li><span class="text-purchase">Yummy Fruit Freezies</span>: 2</li>
 <li><span class="text-purchase">Blizzard</span>: 2</li>
-<li><span class="text-purchase">Kasumi, Mansion Maid</span>: 1</li>
 <li><span class="text-purchase">Rainbow Danmaku Dupion</span>: 1</li>
 <li><span class="text-purchase">Frost Refraction</span>: 1</li>
 <li><span class="text-purchase">Beauties of Nature</span>: 1</li>
 <li><span class="text-purchase">Fairy's Wake-Up</span>: 1</li>
+<li><span class="text-purchase">Kasumi, Mansion Maid</span>: 1</li>
 <li><span class="text-purchase">In Plain Sight</span>: 1</li>
 <li><span class="text-purchase">🧰 Intelligent Sweeping Robot</span>: 1</li>
 <li><span class="text-purchase">Refreshing Breeze</span>: 1</li>
