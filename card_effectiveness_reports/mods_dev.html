@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=8">
+    <link rel="stylesheet" href="css/mods-dev.css?v=9">
 </head>
 <body>
     <header class="md-header">
@@ -63,7 +63,10 @@
                     </div>
 
                     <div class="md-filter-block">
-                        <label class="md-label" for="md-q" data-i18n="label_q">ランID検索</label>
+                        <div class="md-head-row">
+                            <label class="md-label" for="md-q" data-i18n="label_q">ランID検索</label>
+                            <button type="button" class="md-clear-btn" data-clear="qpn" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button>
+                        </div>
                         <input id="md-q" class="md-input" type="search" placeholder="2026-... / _L7_TrueEnd など" data-i18n-ph="ph_q">
                         <label class="md-label" for="md-pn" data-i18n="label_pn">プレイヤー名検索</label>
                         <input id="md-pn" class="md-input" type="search" placeholder="Reft2 など" data-i18n-ph="ph_pn">
@@ -74,7 +77,10 @@
                     </div>
 
                     <div class="md-filter-block">
-                        <div class="md-subhead" data-i18n="sum_active_mod">Active MOD 検出</div>
+                        <div class="md-head-row">
+                            <div class="md-subhead" data-i18n="sum_active_mod">Active MOD 検出</div>
+                            <button type="button" class="md-clear-btn" data-clear="impact" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button>
+                        </div>
                         <div class="md-section-cond" id="md-cond-impact"></div>
                         <label class="md-check-inline"><input type="checkbox" id="md-map-irregular"> <span data-i18n="f_map_irregular">マップ非定型 (StsMap影響)</span></label>
                         <label class="md-check-inline"><input type="checkbox" id="md-double-boss"> <span data-i18n="f_double_boss">Act3ボス2回 (Double Boss)</span></label>
@@ -82,25 +88,29 @@
                     </div>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span><span class="md-summary-cond" id="md-cond-char"></span></summary>
+                        <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span><span class="md-summary-cond" id="md-cond-char"></span><button type="button" class="md-clear-btn" data-clear="char" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
+                        <div class="md-quick-row">
+                            <label class="md-check-inline"><input type="checkbox" id="md-vanilla-only"> <span data-i18n="f_vanilla_only">バニラキャラのみ</span></label>
+                            <label class="md-check-inline"><input type="checkbox" id="md-mod-only"> <span data-i18n="f_mod_only">MODキャラのみ</span></label>
+                        </div>
                         <input id="md-char-search" class="md-input md-search" type="search" placeholder="キャラ名で検索" data-i18n-ph="ph_char_search">
                         <div id="md-char-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_player">プレイヤー</span> <span class="md-summary-hint" id="md-player-hint"></span><span class="md-summary-cond" id="md-cond-player"></span></summary>
+                        <summary><span data-i18n="sum_player">プレイヤー</span> <span class="md-summary-hint" id="md-player-hint"></span><span class="md-summary-cond" id="md-cond-player"></span><button type="button" class="md-clear-btn" data-clear="player" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
                         <input id="md-player-search" class="md-input md-search" type="search" placeholder="プレイヤー名で検索" data-i18n-ph="ph_player_inc">
                         <div id="md-player-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span><span class="md-summary-cond" id="md-cond-version"></span></summary>
+                        <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span><span class="md-summary-cond" id="md-cond-version"></span><button type="button" class="md-clear-btn" data-clear="version" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div id="md-version-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span><span class="md-summary-cond" id="md-cond-basic"></span></summary>
+                        <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span><span class="md-summary-cond" id="md-cond-basic"></span><button type="button" class="md-clear-btn" data-clear="basic" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div class="md-subhead" data-i18n="sub_diff">難易度</div>
                         <div id="md-diff-list" class="md-check-list"></div>
                         <div class="md-subhead" data-i18n="sub_level">レベル</div>
@@ -110,21 +120,21 @@
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span><span class="md-summary-cond" id="md-cond-mod"></span></summary>
+                        <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span><span class="md-summary-cond" id="md-cond-mod"></span><button type="button" class="md-clear-btn" data-clear="mod" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
                         <input id="md-mod-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID / 別名で検索" data-i18n-ph="ph_mod_inc">
                         <div id="md-mod-list" class="md-check-list md-scroll"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_jb">JadeBox</span> <span class="md-summary-hint" id="md-jb-hint"></span><span class="md-summary-cond" id="md-cond-jb"></span></summary>
+                        <summary><span data-i18n="sum_jb">JadeBox</span> <span class="md-summary-hint" id="md-jb-hint"></span><span class="md-summary-cond" id="md-cond-jb"></span><button type="button" class="md-clear-btn" data-clear="jb" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
                         <input id="md-jb-search" class="md-input md-search" type="search" placeholder="JadeBox名 / IDで検索" data-i18n-ph="ph_jb_inc">
                         <div id="md-jb-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_opts">ゲーム内オプション</span> <span class="md-summary-hint" data-i18n="hint_opts">Packs / Requests / フラグ</span><span class="md-summary-cond" id="md-cond-opts"></span></summary>
+                        <summary><span data-i18n="sum_opts">ゲーム内オプション</span> <span class="md-summary-hint" data-i18n="hint_opts">Packs / Requests / フラグ</span><span class="md-summary-cond" id="md-cond-opts"></span><button type="button" class="md-clear-btn" data-clear="opts" data-i18n-title="clear_section" title="このセクションの条件をクリア">✕</button></summary>
                         <div class="md-subhead" data-i18n="sub_pack">Pack</div>
                         <div class="md-section-cond" id="md-cond-pack"></div>
                         <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
@@ -281,6 +291,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=17"></script>
+    <script src="js/mods-dev.js?v=18"></script>
 </body>
 </html>

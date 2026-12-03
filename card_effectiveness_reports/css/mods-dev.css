@@ -313,6 +313,8 @@ body {
 }
 
 .md-filter-block > summary {
+    display: flex;
+    align-items: baseline;
     cursor: pointer;
     font-size: 13px;
     font-weight: 700;
@@ -442,14 +444,14 @@ body {
 .md-section-cond {
     display: inline-block;
     max-width: 100%;
+    min-width: 0;
     margin-left: 8px;
     color: #7c3aed;
     font-size: 10px;
     font-weight: 400;
     line-height: 1.4;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
     vertical-align: bottom;
 }
 
@@ -568,6 +570,63 @@ body {
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
+}
+
+/* header rows with a per-section clear button */
+.md-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.md-head-row .md-label,
+.md-head-row .md-subhead {
+    flex: 0 1 auto;
+    min-width: 0;
+}
+
+.md-head-row .md-label {
+    margin-top: 0;
+}
+
+.md-clear-btn {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-left: auto;
+    padding: 0;
+    border: 1px solid var(--lbol-line);
+    border-radius: 4px;
+    background: var(--lbol-panel);
+    color: var(--lbol-text-muted);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.md-clear-btn:hover:not(:disabled) {
+    color: #b91c1c;
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.md-clear-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* vanilla-only / mod-only quick toggles */
+.md-quick-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    margin: 6px 0 2px;
+}
+
+.md-quick-row .md-check-inline {
+    margin: 0;
 }
 
 .md-mode-row {

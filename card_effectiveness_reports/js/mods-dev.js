@@ -115,6 +115,9 @@
             'f_map_irregular': 'マップ非定型 (StsMap影響)',
             'f_double_boss': 'Act3ボス2回 (Double Boss)',
             'f_boss_over': 'Act4ボスHP > 999 (LBOL MP影響)',
+            'f_vanilla_only': 'バニラキャラのみ',
+            'f_mod_only': 'MODキャラのみ',
+            'clear_section': 'このセクションの条件をクリア',
             'cond_map_irregular': 'マップ非定型',
             'cond_double_boss': 'Act3ボス2回',
             'cond_boss_over': 'Act4ボスHP>999',
@@ -299,6 +302,9 @@
             'f_map_irregular': 'Irregular map (StsMap effect)',
             'f_double_boss': 'Act3 double boss (Double Boss)',
             'f_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
+            'f_vanilla_only': 'Vanilla characters only',
+            'f_mod_only': 'MOD characters only',
+            'clear_section': "Clear this section's filters",
             'cond_map_irregular': 'Irregular map',
             'cond_double_boss': 'Act3 double boss',
             'cond_boss_over': 'Act4 boss HP>999',
@@ -424,6 +430,9 @@
         for (const el of document.querySelectorAll('[data-i18n-ph]')) {
             el.placeholder = t(el.dataset.i18nPh);
         }
+        for (const el of document.querySelectorAll('[data-i18n-title]')) {
+            el.title = t(el.dataset.i18nTitle);
+        }
         for (const button of document.querySelectorAll('.md-lang-btn')) {
             button.classList.toggle('active', button.dataset.lang === lang);
         }
@@ -481,6 +490,8 @@
             mapIrregular: state.mapIrregular,
             doubleBoss: state.doubleBoss,
             bossOver999: state.bossOver999,
+            vanillaOnly: state.vanillaOnly,
+            modOnly: state.modOnly,
         };
     }
 
@@ -531,6 +542,8 @@
         if (state.mapIrregular) obj.mi = 1;
         if (state.doubleBoss) obj.db = 1;
         if (state.bossOver999) obj.b9 = 1;
+        if (state.vanillaOnly) obj.v1 = 1;
+        if (state.modOnly) obj.m1 = 1;
         return obj;
     }
 
@@ -610,6 +623,8 @@
         state.mapIrregular = saved.mi === 1 || saved.mi === true;
         state.doubleBoss = saved.db === 1 || saved.db === true;
         state.bossOver999 = saved.b9 === 1 || saved.b9 === true;
+        state.vanillaOnly = saved.v1 === 1 || saved.v1 === true;
+        state.modOnly = saved.m1 === 1 || saved.m1 === true;
         state.page = 1;
 
         $('md-q').value = state.q;
@@ -621,6 +636,8 @@
         $('md-map-irregular').checked = state.mapIrregular;
         $('md-double-boss').checked = state.doubleBoss;
         $('md-boss-over999').checked = state.bossOver999;
+        $('md-vanilla-only').checked = state.vanillaOnly;
+        $('md-mod-only').checked = state.modOnly;
         syncAllCheckboxes();
     }
 
@@ -740,6 +757,9 @@
         state.mapIrregular = !!saved.mapIrregular;
         state.doubleBoss = !!saved.doubleBoss;
         state.bossOver999 = !!saved.bossOver999;
+        state.vanillaOnly = !!saved.vanillaOnly;
+        state.modOnly = !!saved.modOnly;
+        if (state.vanillaOnly && state.modOnly) state.modOnly = false;
         state.page = 1;
         $('md-q').value = state.q;
         $('md-pn').value = state.pn;
@@ -750,6 +770,8 @@
         $('md-map-irregular').checked = state.mapIrregular;
         $('md-double-boss').checked = state.doubleBoss;
         $('md-boss-over999').checked = state.bossOver999;
+        $('md-vanilla-only').checked = state.vanillaOnly;
+        $('md-mod-only').checked = state.modOnly;
         syncAllCheckboxes();
         applyFilters();
     }
@@ -800,6 +822,8 @@
         mapIrregular: false,
         doubleBoss: false,
         bossOver999: false,
+        vanillaOnly: false,
+        modOnly: false,
         impactMod: '',
         sortKey: 'id',
         sortDir: -1,
@@ -1259,6 +1283,70 @@
             state.page = 1;
             applyFilters();
         });
+        // vanilla-only / mod-only quick toggles (mutually exclusive)
+        $('md-vanilla-only').addEventListener('change', (event) => {
+            state.vanillaOnly = event.target.checked;
+            if (state.vanillaOnly && state.modOnly) {
+                state.modOnly = false;
+                $('md-mod-only').checked = false;
+            }
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-mod-only').addEventListener('change', (event) => {
+            state.modOnly = event.target.checked;
+            if (state.modOnly && state.vanillaOnly) {
+                state.vanillaOnly = false;
+                $('md-vanilla-only').checked = false;
+            }
+            state.page = 1;
+            applyFilters();
+        });
+        // per-section clear buttons
+        const clearSection = {
+            qpn() {
+                state.q = ''; state.pn = '';
+                $('md-q').value = ''; $('md-pn').value = '';
+            },
+            char() {
+                state.chars.clear();
+                state.vanillaOnly = false; state.modOnly = false;
+                $('md-vanilla-only').checked = false; $('md-mod-only').checked = false;
+            },
+            player() {
+                state.players.clear(); state.playerAnd.clear(); state.playerExclude.clear();
+            },
+            version() { state.versions.clear(); },
+            basic() { state.diffs.clear(); state.levels.clear(); state.results.clear(); },
+            mod() { state.modInclude.clear(); state.modAnd.clear(); state.modExclude.clear(); },
+            jb() { state.jbInclude.clear(); state.jbAnd.clear(); state.jbExclude.clear(); },
+            opts() {
+                for (const key of ['packInclude', 'packAnd', 'packExclude', 'reqInclude', 'reqAnd', 'reqExclude']) state[key].clear();
+                state.gameMode = ''; state.bonus = ''; state.random = ''; state.autoseed = '';
+                $('md-gamemode').value = ''; $('md-flag-bonus').value = '';
+                $('md-flag-random').value = ''; $('md-flag-autoseed').value = '';
+            },
+            impact() {
+                state.mapIrregular = false; state.doubleBoss = false; state.bossOver999 = false;
+                $('md-map-irregular').checked = false;
+                $('md-double-boss').checked = false;
+                $('md-boss-over999').checked = false;
+            },
+        };
+        document.querySelectorAll('.md-clear-btn').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                // keep the surrounding <summary> from toggling
+                event.preventDefault();
+                event.stopPropagation();
+                const fn = clearSection[button.dataset.clear];
+                if (!fn || button.disabled) return;
+                fn();
+                syncAllCheckboxes();
+                refreshTristateUI();
+                state.page = 1;
+                applyFilters();
+            });
+        });
         $('md-impact-select').addEventListener('change', (event) => {
             state.impactMod = event.target.value;
             renderImpact();
@@ -1386,6 +1474,8 @@
         state.mapIrregular = false;
         state.doubleBoss = false;
         state.bossOver999 = false;
+        state.vanillaOnly = false;
+        state.modOnly = false;
         state.page = 1;
 
         $('md-q').value = '';
@@ -1397,6 +1487,8 @@
         $('md-map-irregular').checked = false;
         $('md-double-boss').checked = false;
         $('md-boss-over999').checked = false;
+        $('md-vanilla-only').checked = false;
+        $('md-mod-only').checked = false;
         document.querySelectorAll('.md-search').forEach((input) => { input.value = ''; });
         document.querySelectorAll('.md-check input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
         document.querySelectorAll('.md-check').forEach((label) => { label.style.display = ''; });
@@ -1457,6 +1549,8 @@
         if (state.doubleBoss && !run.db) return false;
         if (state.bossOver999 && !((run.b4 || 0) > 999)) return false;
         if (!anySelected(state.chars, [run.c])) return false;
+        if (state.vanillaOnly && !VANILLA_CHARS.has(run.c)) return false;
+        if (state.modOnly && VANILLA_CHARS.has(run.c)) return false;
         if (!anySelected(state.versions, [run.v])) return false;
         if (!anySelected(state.diffs, [run.d])) return false;
         if (!anySelected(state.levels, [run.lv])) return false;
@@ -1501,7 +1595,10 @@
     }
 
     function renderCondition() {
-        const charParts = state.chars.size ? [`${t('cond_char')}: ${[...state.chars].join(' OR ')}`] : [];
+        const charParts = [];
+        if (state.chars.size) charParts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
+        if (state.vanillaOnly) charParts.push(t('f_vanilla_only'));
+        if (state.modOnly) charParts.push(t('f_mod_only'));
         const versionParts = state.versions.size ? [`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`] : [];
         const basicParts = [];
         if (state.diffs.size) basicParts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
@@ -1540,6 +1637,22 @@
         setSectionCond('md-cond-req', reqParts);
         setSectionCond('md-cond-opts', [...packParts, ...reqParts, ...optParts]);
         setSectionCond('md-cond-impact', impactParts);
+
+        // per-section clear buttons: enabled only when that section has filters
+        const clearActive = {
+            qpn: !!(state.q || state.pn),
+            char: state.chars.size > 0 || state.vanillaOnly || state.modOnly,
+            player: state.players.size > 0 || state.playerAnd.size > 0 || state.playerExclude.size > 0 || !!state.pn,
+            version: state.versions.size > 0,
+            basic: state.diffs.size > 0 || state.levels.size > 0 || state.results.size > 0,
+            mod: state.modInclude.size > 0 || state.modAnd.size > 0 || state.modExclude.size > 0,
+            jb: state.jbInclude.size > 0 || state.jbAnd.size > 0 || state.jbExclude.size > 0,
+            opts: packParts.length > 0 || reqParts.length > 0 || optParts.length > 0,
+            impact: impactParts.length > 0,
+        };
+        for (const button of document.querySelectorAll('.md-clear-btn')) {
+            button.disabled = !clearActive[button.dataset.clear];
+        }
     }
 
     function sortFiltered() {
