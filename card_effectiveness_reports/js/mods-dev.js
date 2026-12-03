@@ -137,6 +137,10 @@
             'preset_save': '保存',
             'preset_none': '保存済みのフィルターはありません',
             'preset_del': '削除',
+            'url_copy': 'URLをコピー',
+            'url_copied': 'コピーしました',
+            'url_copy_fail': 'コピー失敗',
+            'url_note': 'フィルター設定はURLに自動反映されます。URLを共有すると同じ絞り込みを再現できます。',
             'cond_char': 'キャラ',
             'cond_ver': 'ver',
             'cond_diff': '難易度',
@@ -308,6 +312,10 @@
             'preset_save': 'Save',
             'preset_none': 'No saved filters yet',
             'preset_del': 'Delete',
+            'url_copy': 'Copy URL',
+            'url_copied': 'Copied',
+            'url_copy_fail': 'Copy failed',
+            'url_note': 'Filter settings are kept in the URL. Share the URL to reproduce the same filtering.',
             'cond_char': 'Char',
             'cond_ver': 'ver',
             'cond_diff': 'Diff',
@@ -460,6 +468,142 @@
 
     function persistPresets() {
         try { localStorage.setItem(PRESET_KEY, JSON.stringify(presets)); } catch (e) { /* ignore */ }
+    }
+
+    // -------------------------------------------------------- URL filter state
+    // The whole filter state is encoded into ?f=<base64url JSON> so a URL can be
+    // shared. localStorage presets remain unchanged.
+    const URL_STATE_PARAM = 'f';
+    let urlSyncTimer = null;
+
+    function compactState() {
+        const obj = {};
+        const put = (key, value) => {
+            if (value !== '' && value !== undefined && value !== null) obj[key] = value;
+        };
+        const putList = (key, set) => {
+            if (set.size) obj[key] = [...set];
+        };
+        put('q', state.q);
+        put('pn', state.pn);
+        putList('pl', state.players);
+        putList('plA', state.playerAnd);
+        putList('plE', state.playerExclude);
+        putList('ch', state.chars);
+        putList('ver', state.versions);
+        putList('df', state.diffs);
+        putList('lv', state.levels);
+        putList('rs', state.results);
+        putList('mo', state.modInclude);
+        putList('moA', state.modAnd);
+        putList('moE', state.modExclude);
+        putList('jb', state.jbInclude);
+        putList('jbA', state.jbAnd);
+        putList('jbE', state.jbExclude);
+        putList('pk', state.packInclude);
+        putList('pkA', state.packAnd);
+        putList('pkE', state.packExclude);
+        putList('rq', state.reqInclude);
+        putList('rqA', state.reqAnd);
+        putList('rqE', state.reqExclude);
+        put('gm', state.gameMode);
+        put('bn', state.bonus);
+        put('rn', state.random);
+        put('as', state.autoseed);
+        if (state.mapIrregular) obj.mi = 1;
+        if (state.doubleBoss) obj.db = 1;
+        if (state.bossOver999) obj.b9 = 1;
+        return obj;
+    }
+
+    function encodeFilterState(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = '';
+        for (const byte of bytes) bin += String.fromCharCode(byte);
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeFilterState(text) {
+        const padded = text.replace(/-/g, '+').replace(/_/g, '/');
+        const bin = atob(padded + '='.repeat((4 - (padded.length % 4)) % 4));
+        const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+        const obj = JSON.parse(new TextDecoder().decode(bytes));
+        return obj && typeof obj === 'object' && !Array.isArray(obj) ? obj : null;
+    }
+
+    function syncUrl(immediate) {
+        clearTimeout(urlSyncTimer);
+        const write = () => {
+            try {
+                const url = new URL(location.href);
+                const compact = compactState();
+                if (Object.keys(compact).length) {
+                    url.searchParams.set(URL_STATE_PARAM, encodeFilterState(compact));
+                } else {
+                    url.searchParams.delete(URL_STATE_PARAM);
+                }
+                history.replaceState(null, '', url.toString());
+            } catch (e) { /* file:// or unsupported replaceState */ }
+        };
+        if (immediate) write();
+        else urlSyncTimer = setTimeout(write, 250);
+    }
+
+    function applyUrlState() {
+        const raw = new URLSearchParams(location.search).get(URL_STATE_PARAM);
+        if (!raw) return;
+        let saved = null;
+        try {
+            saved = decodeFilterState(raw);
+        } catch (e) {
+            saved = null;
+        }
+        if (!saved) return;
+
+        const str = (value) => (typeof value === 'string' ? value : '');
+        const arr = (value) => (Array.isArray(value) ? value.filter((x) => typeof x === 'string') : []);
+
+        state.q = str(saved.q);
+        state.pn = str(saved.pn);
+        refillSet(state.players, arr(saved.pl));
+        refillSet(state.playerAnd, arr(saved.plA));
+        refillSet(state.playerExclude, arr(saved.plE));
+        refillSet(state.chars, arr(saved.ch));
+        refillSet(state.versions, arr(saved.ver));
+        refillSet(state.diffs, arr(saved.df));
+        refillSet(state.levels, arr(saved.lv));
+        refillSet(state.results, arr(saved.rs));
+        refillSet(state.modInclude, arr(saved.mo));
+        refillSet(state.modAnd, arr(saved.moA));
+        refillSet(state.modExclude, arr(saved.moE));
+        refillSet(state.jbInclude, arr(saved.jb));
+        refillSet(state.jbAnd, arr(saved.jbA));
+        refillSet(state.jbExclude, arr(saved.jbE));
+        refillSet(state.packInclude, arr(saved.pk));
+        refillSet(state.packAnd, arr(saved.pkA));
+        refillSet(state.packExclude, arr(saved.pkE));
+        refillSet(state.reqInclude, arr(saved.rq));
+        refillSet(state.reqAnd, arr(saved.rqA));
+        refillSet(state.reqExclude, arr(saved.rqE));
+        state.gameMode = str(saved.gm);
+        state.bonus = str(saved.bn);
+        state.random = str(saved.rn);
+        state.autoseed = str(saved.as);
+        state.mapIrregular = saved.mi === 1 || saved.mi === true;
+        state.doubleBoss = saved.db === 1 || saved.db === true;
+        state.bossOver999 = saved.b9 === 1 || saved.b9 === true;
+        state.page = 1;
+
+        $('md-q').value = state.q;
+        $('md-pn').value = state.pn;
+        $('md-gamemode').value = state.gameMode;
+        $('md-flag-bonus').value = state.bonus;
+        $('md-flag-random').value = state.random;
+        $('md-flag-autoseed').value = state.autoseed;
+        $('md-map-irregular').checked = state.mapIrregular;
+        $('md-double-boss').checked = state.doubleBoss;
+        $('md-boss-over999').checked = state.bossOver999;
+        syncAllCheckboxes();
     }
 
     function savePreset() {
@@ -767,6 +911,7 @@
             buildFilterLists();
             bindEvents();
             renderPresets();
+            applyUrlState();
             applyFilters();
             $('md-loading').classList.add('hidden');
         } catch (error) {
@@ -1000,6 +1145,27 @@
             if (delBtn) deletePreset(delBtn.dataset.presetDel);
         });
 
+        $('md-url-copy').addEventListener('click', async () => {
+            syncUrl(true);
+            const button = $('md-url-copy');
+            let ok = false;
+            try {
+                await navigator.clipboard.writeText(location.href);
+                ok = true;
+            } catch (e) {
+                const area = document.createElement('textarea');
+                area.value = location.href;
+                area.style.position = 'fixed';
+                area.style.opacity = '0';
+                document.body.appendChild(area);
+                area.select();
+                try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+                area.remove();
+            }
+            button.textContent = ok ? t('url_copied') : t('url_copy_fail');
+            setTimeout(() => { button.textContent = t('url_copy'); }, 1600);
+        });
+
         $('md-q').addEventListener('input', (event) => {
             state.q = lower(event.target.value).trim();
             state.page = 1;
@@ -1202,6 +1368,7 @@
         renderRanking();
         renderJadeBox();
         renderImpact();
+        syncUrl(false);
     }
 
     function groupMatch(inc, and, exc, values) {
