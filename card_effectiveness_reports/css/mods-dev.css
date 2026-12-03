@@ -939,6 +939,17 @@ body {
     font-size: 10px;
 }
 
+.md-char-row .md-char-src {
+    margin-left: 6px;
+}
+
+/* let the faint source GUID wrap to a 2nd line instead of being cut off
+   (same break-all policy as the run-id column) */
+.md-char-row .md-rank-name {
+    white-space: normal;
+    word-break: break-all;
+}
+
 .md-rank-value .md-pct {
     color: var(--lbol-text-muted);
     font-size: 10px;

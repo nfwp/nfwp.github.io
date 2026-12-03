@@ -173,6 +173,7 @@
             'badge_vanilla': 'バニラ',
             'badge_mod': 'MOD',
             'char_rank_title': '{id}：{n}ラン・{p}プレイヤー（{type}）',
+            'char_src': '提供元MOD（推定）',
             'pager_prev': '前',
             'pager_next': '次',
             'pager_page': 'ページ',
@@ -356,6 +357,7 @@
             'badge_vanilla': 'Vanilla',
             'badge_mod': 'MOD',
             'char_rank_title': '{id}: {n} runs, {p} players ({type})',
+            'char_src': 'Source MOD (inferred)',
             'pager_prev': 'Prev',
             'pager_next': 'Next',
             'pager_page': 'Page',
@@ -1772,6 +1774,8 @@
             n: c.n || 0,
             players: charPlayerCount.get(c.id) || 0,
             vanilla: VANILLA_CHARS.has(c.id),
+            srcGuid: c.src_guid || '',
+            srcName: c.src_name || '',
         })).sort((a, b) => b.n - a.n || a.id.localeCompare(b.id, 'ja'));
 
         const sum = (list) => list.reduce((acc, r) => acc + r.n, 0);
@@ -1788,11 +1792,14 @@
             const title = t('char_rank_title', {
                 id: r.id, n: fmt(r.n), p: fmt(r.players), type: badge,
             });
+            const src = (!r.vanilla && r.srcGuid)
+                ? `<span class="md-rank-guid md-char-src" title="${esc(`${t('char_src')}: ${r.srcName} (${r.srcGuid})`)}">${esc(r.srcGuid)}</span>`
+                : '';
             return `
             <div class="md-rank-row md-char-row ${r.vanilla ? 'vanilla' : 'modchar'}" data-char="${esc(r.id)}" title="${esc(title)}">
                 <div class="md-rank-name">
                     <span class="md-rank-no">#${index + 1}</span>${esc(r.id)}
-                    <span class="md-char-badge ${r.vanilla ? 'vanilla' : 'modchar'}">${esc(badge)}</span>
+                    <span class="md-char-badge ${r.vanilla ? 'vanilla' : 'modchar'}">${esc(badge)}</span>${src}
                 </div>
                 <div class="md-rank-bar"><span style="width:${(r.n / max) * 100}%"></span></div>
                 <div class="md-rank-value">${fmt(r.n)} <span class="md-pct">(${fmtPct(r.n, total)})</span> <span class="md-char-players">👤${fmt(r.players)}</span></div>
