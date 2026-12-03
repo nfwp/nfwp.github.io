@@ -103,9 +103,9 @@
 <td style='text-align: right;'>43.2%</td>
 <td style='text-align: right;'>20.1%</td>
 <td style='text-align: right;'>368</td>
-<td style='text-align: right;'>57.3</td>
+<td style='text-align: right;'>56.7</td>
 <td style='text-align: right;'>53.6</td>
-<td style='text-align: right;'><strong><span style='color: red;'>111.0</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.3</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 元素放射</strong></td>
@@ -144,8 +144,8 @@
 <td style='text-align: right;'>21.5%</td>
 <td style='text-align: right;'>214</td>
 <td style='text-align: right;'>40.4</td>
-<td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'>91.9</td>
+<td style='text-align: right;'>51.7</td>
+<td style='text-align: right;'>92.1</td>
 </tr>
 <tr>
 <td>満月の咆哮</td>
@@ -164,8 +164,8 @@
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>174</td>
 <td style='text-align: right;'>36.9</td>
-<td style='text-align: right;'>49.1</td>
-<td style='text-align: right;'>86.0</td>
+<td style='text-align: right;'>48.8</td>
+<td style='text-align: right;'>85.7</td>
 </tr>
 <tr>
 <td>ひとり遊び</td>
@@ -193,9 +193,9 @@
 <td style='text-align: right;'>42.7%</td>
 <td style='text-align: right;'>22.0%</td>
 <td style='text-align: right;'>157</td>
-<td style='text-align: right;'>45.8</td>
+<td style='text-align: right;'>45.5</td>
 <td style='text-align: right;'>39.5</td>
-<td style='text-align: right;'>85.3</td>
+<td style='text-align: right;'>85.0</td>
 </tr>
 <tr>
 <td>スターダスト・シャワー</td>
@@ -203,9 +203,9 @@
 <td style='text-align: right;'>42.3%</td>
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>175</td>
-<td style='text-align: right;'>44.6</td>
+<td style='text-align: right;'>43.0</td>
 <td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'>98.0</td>
+<td style='text-align: right;'>96.4</td>
 </tr>
 <tr>
 <td>ダイレクティドレイザー</td>
@@ -244,8 +244,8 @@
 <td style='text-align: right;'>20.9%</td>
 <td style='text-align: right;'>313</td>
 <td style='text-align: right;'>52.5</td>
-<td style='text-align: right;'>51.7</td>
-<td style='text-align: right;'>104.3</td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>104.0</td>
 </tr>
 <tr>
 <td>魔女の大釜</td>
@@ -264,8 +264,8 @@
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>61</td>
 <td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'>45.8</td>
-<td style='text-align: right;'>100.3</td>
+<td style='text-align: right;'>46.1</td>
+<td style='text-align: right;'>100.6</td>
 </tr>
 <tr>
 <td>炉心融解</td>
@@ -274,8 +274,8 @@
 <td style='text-align: right;'>22.9%</td>
 <td style='text-align: right;'>37</td>
 <td style='text-align: right;'>53.1</td>
-<td style='text-align: right;'>48.0</td>
-<td style='text-align: right;'>101.1</td>
+<td style='text-align: right;'>47.7</td>
+<td style='text-align: right;'>100.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 咲いた心</strong></td>
@@ -283,9 +283,9 @@
 <td style='text-align: right;'>42.4%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>59</td>
-<td style='text-align: right;'>56.7</td>
+<td style='text-align: right;'>57.0</td>
 <td style='text-align: right;'>60.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>117.1</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.5</span></strong></td>
 </tr>
 <tr>
 <td>ダンマクノート</td>
@@ -294,8 +294,8 @@
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>192</td>
 <td style='text-align: right;'>35.5</td>
-<td style='text-align: right;'>55.4</td>
-<td style='text-align: right;'>90.9</td>
+<td style='text-align: right;'>55.1</td>
+<td style='text-align: right;'>90.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 ルナサ・ソロライブ</strong></td>
@@ -313,9 +313,9 @@
 <td style='text-align: right;'>40.1%</td>
 <td style='text-align: right;'>21.1%</td>
 <td style='text-align: right;'>304</td>
-<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>49.6</td>
 <td style='text-align: right;'>42.3</td>
-<td style='text-align: right;'>91.7</td>
+<td style='text-align: right;'>91.9</td>
 </tr>
 <tr>
 <td>蛍光の森</td>
@@ -374,8 +374,8 @@
 <td style='text-align: right;'>22.3%</td>
 <td style='text-align: right;'>150</td>
 <td style='text-align: right;'><strong><span style='color: red;'>62.0</span></strong></td>
-<td style='text-align: right;'>48.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.8</span></strong></td>
+<td style='text-align: right;'>49.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>111.0</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 レッドドワーフ・エクスプロージョン</strong></td>
@@ -413,9 +413,9 @@
 <td style='text-align: right;'>39.1%</td>
 <td style='text-align: right;'>22.8%</td>
 <td style='text-align: right;'>69</td>
-<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>46.9</td>
 <td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>90.0</td>
+<td style='text-align: right;'>90.3</td>
 </tr>
 <tr>
 <td>やり逃げ</td>
@@ -453,9 +453,9 @@
 <td style='text-align: right;'>38.4%</td>
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>99</td>
-<td style='text-align: right;'>46.1</td>
-<td style='text-align: right;'>56.7</td>
-<td style='text-align: right;'>102.7</td>
+<td style='text-align: right;'>46.4</td>
+<td style='text-align: right;'>56.0</td>
+<td style='text-align: right;'>102.4</td>
 </tr>
 </tbody>
 </table>
@@ -489,11 +489,11 @@
 <li><span class="text-purchase">🧰 缶詰</span>: 3回</li>
 <li><span class="text-purchase">无寿の夢</span>: 3回</li>
 <li><span class="text-purchase">アリオト</span>: 3回</li>
-<li><span class="text-purchase">マジックコンバーター</span>: 2回</li>
 <li><span class="text-purchase">借りてくぜ</span>: 2回</li>
 <li><span class="text-purchase">ロケットブルーム</span>: 2回</li>
 <li><span class="text-purchase">🧰 救急箱</span>: 2回</li>
 <li><span class="text-purchase">冬日和</span>: 2回</li>
+<li><span class="text-purchase">マジックコンバーター</span>: 2回</li>
 <li><span class="text-purchase">ナビゲーションスター</span>: 2回</li>
 <li><span class="text-purchase">ピッチダークサテライト</span>: 2回</li>
 <li><span class="text-purchase">チャージ</span>: 2回</li>

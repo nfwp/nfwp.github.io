@@ -318,14 +318,14 @@
 <td style='text-align: right;'>100.9</td>
 </tr>
 <tr>
-<td>夢の御札</td>
+<td>幻想辺境</td>
 <td style='text-align: right;'>+17.83</td>
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>41</td>
-<td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>32.6</td>
-<td style='text-align: right;'>86.8</td>
+<td style='text-align: right;'>29.5</td>
+<td style='text-align: right;'>47.4</td>
+<td style='text-align: right;'>77.0</td>
 </tr>
 <tr>
 <td>🌀 嫉妬</td>
@@ -338,14 +338,14 @@
 <td style='text-align: right;'>80.7</td>
 </tr>
 <tr>
-<td>幻想辺境</td>
+<td>夢の御札</td>
 <td style='text-align: right;'>+17.83</td>
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>41</td>
-<td style='text-align: right;'>29.5</td>
-<td style='text-align: right;'>47.4</td>
-<td style='text-align: right;'>77.0</td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'>32.6</td>
+<td style='text-align: right;'>86.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 静穏</strong></td>

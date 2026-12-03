@@ -427,16 +427,6 @@
 <td style='text-align: right;'><strong><span style='color: red;'>119.6</span></strong></td>
 </tr>
 <tr>
-<td>Tale of the Bamboo Cutter</td>
-<td style='text-align: right;'>+14.48</td>
-<td style='text-align: right;'>42.3%</td>
-<td style='text-align: right;'>22.2%</td>
-<td style='text-align: right;'>26</td>
-<td style='text-align: right;'>35.1</td>
-<td style='text-align: right;'>40.5</td>
-<td style='text-align: right;'>75.6</td>
-</tr>
-<tr>
 <td>🌀 Jealous</td>
 <td style='text-align: right;'>+14.48</td>
 <td style='text-align: right;'>42.3%</td>
@@ -445,6 +435,16 @@
 <td style='text-align: right;'>50.6</td>
 <td style='text-align: right;'>45.0</td>
 <td style='text-align: right;'>95.5</td>
+</tr>
+<tr>
+<td>Tale of the Bamboo Cutter</td>
+<td style='text-align: right;'>+14.48</td>
+<td style='text-align: right;'>42.3%</td>
+<td style='text-align: right;'>22.2%</td>
+<td style='text-align: right;'>26</td>
+<td style='text-align: right;'>35.1</td>
+<td style='text-align: right;'>40.5</td>
+<td style='text-align: right;'>75.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Garden Gathering</strong></td>

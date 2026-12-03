@@ -430,6 +430,81 @@ body {
     font-size: 10px;
 }
 
+/* --- tri-state (OR / AND / NOT) --- */
+.md-tristate-legend {
+    margin: 4px 0 6px;
+    color: var(--lbol-text-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.md-summary-cond,
+.md-section-cond {
+    display: inline-block;
+    max-width: 100%;
+    margin-left: 8px;
+    color: #7c3aed;
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: bottom;
+}
+
+.md-section-cond {
+    display: block;
+    margin: 2px 0 4px;
+}
+
+.md-summary-cond:empty,
+.md-section-cond:empty {
+    display: none;
+}
+
+.md-mode-btn {
+    flex: 0 0 auto;
+    min-width: 30px;
+    padding: 1px 4px;
+    border: 1px solid var(--lbol-line);
+    border-radius: 4px;
+    background: #fff;
+    color: var(--lbol-text-muted);
+    font-size: 10px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.md-mode-btn:hover {
+    border-color: var(--lbol-accent);
+    color: var(--lbol-accent);
+}
+
+.md-check[data-mode="and"] .md-mode-btn {
+    border-color: #d97706;
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.md-check[data-mode="not"] .md-mode-btn {
+    border-color: #dc2626;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.md-check[data-mode="and"] {
+    background: #fffbeb;
+}
+
+.md-check[data-mode="not"] {
+    background: #fef2f2;
+}
+
+.md-check[data-mode="not"] .md-check-label {
+    color: #991b1b;
+}
+
 .md-result-cell {
     display: flex;
     flex-direction: column;

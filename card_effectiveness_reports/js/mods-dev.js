@@ -85,7 +85,7 @@
             'rank_top_50': '上位50',
             'rank_top_100': '上位100',
             'rank_top_all': '全件',
-            'rank_note': '棒の長さは表示中の最大値に対する相対値です。ランモードの％は分母（全ランまたは現在のフィルター結果）に対する使用率、プレイヤーモードの％はそのMODを使ったことがあるプレイヤーの割合（全プレイヤー中・現在のフィルターとは独立）です。行をクリックすると、そのMODを「含むMOD」に追加してラン検索へ移動します。',
+            'rank_note': '棒の長さは表示中の最大値に対する相対値です。ランモードの％は分母（全ランまたは現在のフィルター結果）に対する使用率、プレイヤーモードの％はそのMODを使ったことがあるプレイヤーの割合（全プレイヤー中・現在のフィルターとは独立）です。行をクリックすると、そのMODを検索フィルター (OR) に追加してラン検索へ移動します。',
             'label_jb_select': '内訳を見るJadeBox',
             'opt_jb_all': 'すべて（JadeBox情報あり）',
             'btn_jb_filter': 'このJadeBoxで絞り込む',
@@ -107,22 +107,30 @@
             'ph_player_exc': '除外するプレイヤーを検索',
             'cond_player': 'プレイヤー',
             'cond_not_player': 'NOT プレイヤー',
-            'sub_impact': 'MOD影響検出',
+            'sub_impact': 'Active MOD 検出',
+            'sum_active_mod': 'Active MOD 検出',
+            'legend_tristate': 'チェックで選択。右端のボタンで OR（いずれか）→ 📌 AND（すべて）→ ✖ NOT（除外）を切替',
+            'sub_pack': 'Pack',
+            'sub_req': 'Request',
             'f_map_irregular': 'マップ非定型 (StsMap影響)',
+            'f_double_boss': 'Act3ボス2回 (Double Boss)',
             'f_boss_over': 'Act4ボスHP > 999 (LBOL MP影響)',
             'cond_map_irregular': 'マップ非定型',
+            'cond_double_boss': 'Act3ボス2回',
             'cond_boss_over': 'Act4ボスHP>999',
             'chip_map_irregular': 'マップ非定型 (StsMapがマップ構造を変更)',
+            'chip_double_boss': 'Act3にボスが2回 (Double Boss JadeBox)',
             'chip_boss_over': 'Act4ボスHP>999 (LBOL MPの影響)',
-            'impact_head': 'MOD影響チェック',
+            'impact_head': 'Active MOD 検出',
             'impact_select': '影響を見るMOD',
             'impact_pick': 'MODを選択',
             'impact_map': 'マップ非定型率',
+            'impact_double': 'Act3ボス2回率',
             'impact_boss': 'Act4ボスHP>999率',
             'impact_on': 'このMODあり',
             'impact_off': 'このMODなし',
             'impact_runs': 'ラン数',
-            'impact_none': 'MODを選択すると、マップ非定型率とAct4ボスHP>999率を比較します(全ラン基準)。バニラのマップ非定型率はほぼ0%、Act4ボスHP>999は0.3%程度です。',
+            'impact_none': 'MODを選択すると、マップ非定型率・Act3ボス2回率・Act4ボスHP>999率を比較します(全ラン基準)。バニラのマップ非定型率とAct3ボス2回率はほぼ0%、Act4ボスHP>999は0.3%程度です。',
             'impact_no_boss': 'データなし',
             'preset_head': 'フィルターの保存',
             'preset_name_ph': 'プリセット名を入力',
@@ -249,7 +257,7 @@
             'rank_top_50': 'Top 50',
             'rank_top_100': 'Top 100',
             'rank_top_all': 'All',
-            'rank_note': 'Bar length is relative to the largest value shown. In Runs mode the % is the share of the denominator (all runs or the current filter result); in Players mode it is the share of players who have ever used the MOD (out of all players — independent of the current filter). Clicking a row adds that MOD to "Include MODs" and switches to Run Search.',
+            'rank_note': 'Bar length is relative to the largest value shown. In Runs mode the % is the share of the denominator (all runs or the current filter result); in Players mode it is the share of players who have ever used the MOD (out of all players — independent of the current filter). Clicking a row adds that MOD to the search filter (OR) and switches to Run Search.',
             'label_jb_select': 'JadeBox to inspect',
             'opt_jb_all': 'All (runs with JadeBox info)',
             'btn_jb_filter': 'Filter by this JadeBox',
@@ -270,22 +278,30 @@
             'ph_player_exc': 'Search players to exclude',
             'cond_player': 'Player',
             'cond_not_player': 'NOT Player',
-            'sub_impact': 'MOD impact detection',
+            'sub_impact': 'Active mod detection',
+            'sum_active_mod': 'Active mod detection',
+            'legend_tristate': 'Check to select; the button on the right cycles OR (any) → 📌 AND (all) → ✖ NOT (exclude)',
+            'sub_pack': 'Pack',
+            'sub_req': 'Request',
             'f_map_irregular': 'Irregular map (StsMap effect)',
+            'f_double_boss': 'Act3 double boss (Double Boss)',
             'f_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
             'cond_map_irregular': 'Irregular map',
+            'cond_double_boss': 'Act3 double boss',
             'cond_boss_over': 'Act4 boss HP>999',
             'chip_map_irregular': 'Irregular map (StsMap changed the map structure)',
+            'chip_double_boss': 'Two boss battles in Act 3 (Double Boss JadeBox)',
             'chip_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
-            'impact_head': 'MOD Impact Check',
+            'impact_head': 'Active mod detection',
             'impact_select': 'MOD to inspect',
             'impact_pick': 'Pick a MOD',
             'impact_map': 'Irregular map rate',
+            'impact_double': 'Act3 double-boss rate',
             'impact_boss': 'Act4 boss HP > 999 rate',
             'impact_on': 'With MOD',
             'impact_off': 'Without MOD',
             'impact_runs': 'runs',
-            'impact_none': 'Pick a MOD to compare the irregular-map rate and the act4-boss-HP-over-999 rate (based on all runs). The vanilla irregular-map rate is ~0% and the vanilla boss-HP-over-999 rate is ~0.3%.',
+            'impact_none': 'Pick a MOD to compare the irregular-map rate, the Act3 double-boss rate and the act4-boss-HP-over-999 rate (based on all runs). The vanilla irregular-map and Act3 double-boss rates are ~0%, and the vanilla boss-HP-over-999 rate is ~0.3%.',
             'impact_no_boss': 'No data',
             'preset_head': 'Saved filters',
             'preset_name_ph': 'Preset name',
@@ -413,6 +429,7 @@
             q: state.q,
             pn: state.pn,
             players: [...state.players],
+            playerAnd: [...state.playerAnd],
             playerExclude: [...state.playerExclude],
             chars: [...state.chars],
             versions: [...state.versions],
@@ -420,21 +437,24 @@
             levels: [...state.levels],
             results: [...state.results],
             modInclude: [...state.modInclude],
+            modAnd: [...state.modAnd],
             modExclude: [...state.modExclude],
-            modMode: state.modMode,
             jbInclude: [...state.jbInclude],
+            jbAnd: [...state.jbAnd],
             jbExclude: [...state.jbExclude],
-            jbMode: state.jbMode,
             packInclude: [...state.packInclude],
+            packAnd: [...state.packAnd],
             packExclude: [...state.packExclude],
-            packMode: state.packMode,
             reqInclude: [...state.reqInclude],
+            reqAnd: [...state.reqAnd],
             reqExclude: [...state.reqExclude],
-            reqMode: state.reqMode,
             gameMode: state.gameMode,
             bonus: state.bonus,
             random: state.random,
             autoseed: state.autoseed,
+            mapIrregular: state.mapIrregular,
+            doubleBoss: state.doubleBoss,
+            bossOver999: state.bossOver999,
         };
     }
 
@@ -461,20 +481,50 @@
 
     function syncAllCheckboxes() {
         const groups = [
-            ['md-player-inc-list', state.players], ['md-player-exc-list', state.playerExclude],
             ['md-char-list', state.chars], ['md-version-list', state.versions],
             ['md-diff-list', state.diffs], ['md-level-list', state.levels],
             ['md-result-list', state.results],
-            ['md-mod-inc-list', state.modInclude], ['md-mod-exc-list', state.modExclude],
-            ['md-jb-inc-list', state.jbInclude], ['md-jb-exc-list', state.jbExclude],
-            ['md-pack-inc-list', state.packInclude], ['md-pack-exc-list', state.packExclude],
-            ['md-req-inc-list', state.reqInclude], ['md-req-exc-list', state.reqExclude],
         ];
         for (const [listId, set] of groups) {
             const container = $(listId);
             if (!container) continue;
             for (const checkbox of container.querySelectorAll('input[type="checkbox"]')) {
                 checkbox.checked = set.has(checkbox.value);
+            }
+        }
+        refreshTristateUI();
+    }
+
+    // --------------------------------------------------- tri-state (OR/AND/NOT)
+    function modeOf(id, entry) {
+        if (entry.and.has(id)) return 'and';
+        if (entry.exc.has(id)) return 'not';
+        return 'or';
+    }
+
+    function paintRowMode(label, id, entry) {
+        const mode = modeOf(id, entry);
+        label.dataset.mode = mode;
+        const button = label.querySelector('.md-mode-btn');
+        if (!button) return;
+        button.textContent = mode === 'and' ? '📌' : mode === 'not' ? '✖' : 'OR';
+        button.title = mode === 'and'
+            ? (lang === 'en' ? 'AND (all required) — click for NOT' : 'AND（すべて必要）— クリックで NOT')
+            : mode === 'not'
+                ? (lang === 'en' ? 'NOT (excluded) — click for OR' : 'NOT（除外）— クリックで OR')
+                : (lang === 'en' ? 'OR (any) — click for AND' : 'OR（いずれか）— クリックで AND');
+    }
+
+    function refreshTristateUI() {
+        for (const entry of tristateLists) {
+            const container = $(entry.containerId);
+            if (!container) continue;
+            for (const label of container.querySelectorAll('.md-check')) {
+                const checkbox = label.querySelector('input[type="checkbox"]');
+                if (!checkbox) continue;
+                const id = checkbox.value;
+                checkbox.checked = entry.inc.has(id) || entry.and.has(id) || entry.exc.has(id);
+                paintRowMode(label, id, entry);
             }
         }
     }
@@ -493,6 +543,7 @@
         state.q = saved.q || '';
         state.pn = saved.pn || '';
         refillSet(state.players, saved.players);
+        refillSet(state.playerAnd, saved.playerAnd);
         refillSet(state.playerExclude, saved.playerExclude);
         refillSet(state.chars, saved.chars);
         refillSet(state.versions, saved.versions);
@@ -500,32 +551,43 @@
         refillSet(state.levels, saved.levels);
         refillSet(state.results, saved.results);
         refillSet(state.modInclude, saved.modInclude);
+        refillSet(state.modAnd, saved.modAnd);
         refillSet(state.modExclude, saved.modExclude);
-        state.modMode = saved.modMode === 'and' ? 'and' : 'or';
         refillSet(state.jbInclude, saved.jbInclude);
+        refillSet(state.jbAnd, saved.jbAnd);
         refillSet(state.jbExclude, saved.jbExclude);
-        state.jbMode = saved.jbMode === 'and' ? 'and' : 'or';
         refillSet(state.packInclude, saved.packInclude);
+        refillSet(state.packAnd, saved.packAnd);
         refillSet(state.packExclude, saved.packExclude);
-        state.packMode = saved.packMode === 'and' ? 'and' : 'or';
         refillSet(state.reqInclude, saved.reqInclude);
+        refillSet(state.reqAnd, saved.reqAnd);
         refillSet(state.reqExclude, saved.reqExclude);
-        state.reqMode = saved.reqMode === 'and' ? 'and' : 'or';
+        // backward compat: old presets stored ALL items in Include + a global mode.
+        const migrateOldMode = (includeSet, andSet, mode) => {
+            if (mode !== 'and') return;
+            for (const id of [...includeSet]) { includeSet.delete(id); andSet.add(id); }
+        };
+        if (saved.modAnd === undefined) migrateOldMode(state.modInclude, state.modAnd, saved.modMode);
+        if (saved.jbAnd === undefined) migrateOldMode(state.jbInclude, state.jbAnd, saved.jbMode);
+        if (saved.packAnd === undefined) migrateOldMode(state.packInclude, state.packAnd, saved.packMode);
+        if (saved.reqAnd === undefined) migrateOldMode(state.reqInclude, state.reqAnd, saved.reqMode);
         state.gameMode = saved.gameMode || '';
         state.bonus = typeof saved.bonus === 'string' ? saved.bonus : '';
         state.random = typeof saved.random === 'string' ? saved.random : '';
         state.autoseed = typeof saved.autoseed === 'string' ? saved.autoseed : '';
+        state.mapIrregular = !!saved.mapIrregular;
+        state.doubleBoss = !!saved.doubleBoss;
+        state.bossOver999 = !!saved.bossOver999;
         state.page = 1;
         $('md-q').value = state.q;
         $('md-pn').value = state.pn;
-        $('md-mod-mode').value = state.modMode;
-        $('md-jb-mode').value = state.jbMode;
-        $('md-pack-mode').value = state.packMode;
-        $('md-req-mode').value = state.reqMode;
         $('md-gamemode').value = state.gameMode;
         $('md-flag-bonus').value = state.bonus;
         $('md-flag-random').value = state.random;
         $('md-flag-autoseed').value = state.autoseed;
+        $('md-map-irregular').checked = state.mapIrregular;
+        $('md-double-boss').checked = state.doubleBoss;
+        $('md-boss-over999').checked = state.bossOver999;
         syncAllCheckboxes();
         applyFilters();
     }
@@ -550,6 +612,7 @@
         q: '',
         pn: '',
         players: new Set(),
+        playerAnd: new Set(),
         playerExclude: new Set(),
         chars: new Set(),
         versions: new Set(),
@@ -557,22 +620,23 @@
         levels: new Set(),
         results: new Set(),
         modInclude: new Set(),
+        modAnd: new Set(),
         modExclude: new Set(),
-        modMode: 'or',
         jbInclude: new Set(),
+        jbAnd: new Set(),
         jbExclude: new Set(),
-        jbMode: 'or',
         packInclude: new Set(),
+        packAnd: new Set(),
         packExclude: new Set(),
-        packMode: 'or',
         reqInclude: new Set(),
+        reqAnd: new Set(),
         reqExclude: new Set(),
-        reqMode: 'or',
         gameMode: '',
         bonus: '',
         random: '',
         autoseed: '',
         mapIrregular: false,
+        doubleBoss: false,
         bossOver999: false,
         impactMod: '',
         sortKey: 'id',
@@ -597,6 +661,7 @@
     let reqNameMap = new Map();
     let charModSet = new Set();
     let debounceTimer = null;
+    const tristateLists = [];  // {containerId, inc, and, exc} for OR/AND/NOT checklists
 
     // MODs whose name / GUID mentions a character name (highlighted in the ranking tab)
     const CHAR_MOD_RE = new RegExp(
@@ -759,16 +824,9 @@
             onChange: applyFilters,
         });
 
-        buildCheckList('md-player-inc-list', playerList, state.players, (item) => item.id, {
-            searchId: 'md-player-inc-search',
-            otherSet: state.playerExclude,
-            otherListId: 'md-player-exc-list',
-            onChange: applyFilters,
-        });
-        buildCheckList('md-player-exc-list', playerList, state.playerExclude, (item) => item.id, {
-            searchId: 'md-player-exc-search',
-            otherSet: state.players,
-            otherListId: 'md-player-inc-list',
+        buildCheckList('md-player-list', playerList, state.players, (item) => item.id, {
+            searchId: 'md-player-search',
+            tristate: { and: state.playerAnd, exc: state.playerExclude },
             onChange: applyFilters,
         });
         buildCheckList('md-version-list', o.versions, state.versions, (item) => item.id, {
@@ -784,65 +842,31 @@
             onChange: applyFilters,
         });
 
-        buildCheckList('md-mod-inc-list', master.mods, state.modInclude, (item) => item.name, {
-            searchId: 'md-mod-inc-search',
-            otherSet: state.modExclude,
-            otherListId: 'md-mod-exc-list',
-            extra: (item) => shortGuid(item.guid),
-            meta: (item) => [item.name, item.guid, ...(item.aliases || [])].join(' '),
-            onChange: applyFilters,
-        });
-        buildCheckList('md-mod-exc-list', master.mods, state.modExclude, (item) => item.name, {
-            searchId: 'md-mod-exc-search',
-            otherSet: state.modInclude,
-            otherListId: 'md-mod-inc-list',
+        buildCheckList('md-mod-list', master.mods, state.modInclude, (item) => item.name, {
+            searchId: 'md-mod-search',
+            tristate: { and: state.modAnd, exc: state.modExclude },
             extra: (item) => shortGuid(item.guid),
             meta: (item) => [item.name, item.guid, ...(item.aliases || [])].join(' '),
             onChange: applyFilters,
         });
 
-        buildCheckList('md-jb-inc-list', master.jadeboxes, state.jbInclude, (item) => jbDisplayName(item), {
-            searchId: 'md-jb-inc-search',
-            otherSet: state.jbExclude,
-            otherListId: 'md-jb-exc-list',
-            extra: (item) => item.id,
-            meta: (item) => [item.name, item.name_en || '', item.id].join(' '),
-            onChange: applyFilters,
-        });
-        buildCheckList('md-jb-exc-list', master.jadeboxes, state.jbExclude, (item) => jbDisplayName(item), {
-            searchId: 'md-jb-exc-search',
-            otherSet: state.jbInclude,
-            otherListId: 'md-jb-inc-list',
+        buildCheckList('md-jb-list', master.jadeboxes, state.jbInclude, (item) => jbDisplayName(item), {
+            searchId: 'md-jb-search',
+            tristate: { and: state.jbAnd, exc: state.jbExclude },
             extra: (item) => item.id,
             meta: (item) => [item.name, item.name_en || '', item.id].join(' '),
             onChange: applyFilters,
         });
 
-        buildCheckList('md-pack-inc-list', o.packs, state.packInclude, (item) => item.id, {
-            searchId: 'md-pack-inc-search',
-            otherSet: state.packExclude,
-            otherListId: 'md-pack-exc-list',
-            onChange: applyFilters,
-        });
-        buildCheckList('md-pack-exc-list', o.packs, state.packExclude, (item) => item.id, {
-            searchId: 'md-pack-exc-search',
-            otherSet: state.packInclude,
-            otherListId: 'md-pack-inc-list',
+        buildCheckList('md-pack-list', o.packs, state.packInclude, (item) => item.id, {
+            searchId: 'md-pack-search',
+            tristate: { and: state.packAnd, exc: state.packExclude },
             onChange: applyFilters,
         });
 
-        buildCheckList('md-req-inc-list', o.requests, state.reqInclude, (item) => reqName(item.id), {
-            searchId: 'md-req-inc-search',
-            otherSet: state.reqExclude,
-            otherListId: 'md-req-exc-list',
-            extra: (item) => item.id,
-            meta: (item) => [item.name || '', item.name_en || '', item.id].join(' '),
-            onChange: applyFilters,
-        });
-        buildCheckList('md-req-exc-list', o.requests, state.reqExclude, (item) => reqName(item.id), {
-            searchId: 'md-req-exc-search',
-            otherSet: state.reqInclude,
-            otherListId: 'md-req-inc-list',
+        buildCheckList('md-req-list', o.requests, state.reqInclude, (item) => reqName(item.id), {
+            searchId: 'md-req-search',
+            tristate: { and: state.reqAnd, exc: state.reqExclude },
             extra: (item) => item.id,
             meta: (item) => [item.name || '', item.name_en || '', item.id].join(' '),
             onChange: applyFilters,
@@ -853,6 +877,11 @@
         const container = $(containerId);
         if (!container) return;
         const fragment = document.createDocumentFragment();
+        const tri = options.tristate || null;
+        const incSet = selectedSet;
+        const andSet = tri ? tri.and : null;
+        const excSet = tri ? tri.exc : null;
+        if (tri) tristateLists.push({ containerId, inc: incSet, and: andSet, exc: excSet });
 
         for (const item of items) {
             const id = String(item.id);
@@ -864,22 +893,18 @@
             const checkbox = document.createElement('input');
             checkbox.type = 'checkbox';
             checkbox.value = id;
-            checkbox.checked = selectedSet.has(id);
+            checkbox.checked = incSet.has(id) || (andSet && andSet.has(id)) || (excSet && excSet.has(id));
             checkbox.addEventListener('change', () => {
                 if (checkbox.checked) {
-                    selectedSet.add(id);
-                    if (options.otherSet) {
-                        options.otherSet.delete(id);
-                        const otherList = $(options.otherListId);
-                        if (otherList) {
-                            for (const other of otherList.querySelectorAll('input[type="checkbox"]')) {
-                                if (other.value === id) other.checked = false;
-                            }
-                        }
-                    }
+                    incSet.add(id);
+                    if (andSet) andSet.delete(id);
+                    if (excSet) excSet.delete(id);
                 } else {
-                    selectedSet.delete(id);
+                    incSet.delete(id);
+                    if (andSet) andSet.delete(id);
+                    if (excSet) excSet.delete(id);
                 }
+                if (tri) paintRowMode(label, id, { inc: incSet, and: andSet, exc: excSet });
                 options.onChange?.();
             });
 
@@ -901,6 +926,30 @@
                 extra.className = 'md-check-guid';
                 extra.textContent = options.extra(item);
                 label.append(extra);
+            }
+
+            if (tri) {
+                const modeBtn = document.createElement('button');
+                modeBtn.type = 'button';
+                modeBtn.className = 'md-mode-btn';
+                modeBtn.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    const entry = { inc: incSet, and: andSet, exc: excSet };
+                    const current = modeOf(id, entry);
+                    const next = current === 'or' ? 'and' : current === 'and' ? 'not' : 'or';
+                    incSet.delete(id);
+                    andSet.delete(id);
+                    excSet.delete(id);
+                    if (next === 'and') andSet.add(id);
+                    else if (next === 'not') excSet.add(id);
+                    else incSet.add(id);
+                    checkbox.checked = true;
+                    paintRowMode(label, id, entry);
+                    options.onChange?.();
+                });
+                label.append(modeBtn);
+                paintRowMode(label, id, { inc: incSet, and: andSet, exc: excSet });
             }
 
             fragment.append(label);
@@ -971,23 +1020,6 @@
             applyFilters();
         });
 
-        $('md-mod-mode').addEventListener('change', (event) => {
-            state.modMode = event.target.value;
-            applyFilters();
-        });
-        $('md-jb-mode').addEventListener('change', (event) => {
-            state.jbMode = event.target.value;
-            applyFilters();
-        });
-        $('md-pack-mode').addEventListener('change', (event) => {
-            state.packMode = event.target.value;
-            applyFilters();
-        });
-        $('md-req-mode').addEventListener('change', (event) => {
-            state.reqMode = event.target.value;
-            applyFilters();
-        });
-
         $('md-gamemode').addEventListener('change', (event) => {
             state.gameMode = event.target.value;
             state.page = 1;
@@ -1010,6 +1042,11 @@
         });
         $('md-map-irregular').addEventListener('change', (event) => {
             state.mapIrregular = event.target.checked;
+            state.page = 1;
+            applyFilters();
+        });
+        $('md-double-boss').addEventListener('change', (event) => {
+            state.doubleBoss = event.target.checked;
             state.page = 1;
             applyFilters();
         });
@@ -1119,42 +1156,37 @@
 
     function resetFilters() {
         for (const key of [
-            'players', 'playerExclude',
+            'players', 'playerAnd', 'playerExclude',
             'chars', 'versions', 'diffs', 'levels', 'results',
-            'modInclude', 'modExclude', 'jbInclude', 'jbExclude',
-            'packInclude', 'packExclude', 'reqInclude', 'reqExclude',
+            'modInclude', 'modAnd', 'modExclude', 'jbInclude', 'jbAnd', 'jbExclude',
+            'packInclude', 'packAnd', 'packExclude', 'reqInclude', 'reqAnd', 'reqExclude',
         ]) {
             state[key].clear();
         }
         state.q = '';
         state.pn = '';
-        state.modMode = 'or';
-        state.jbMode = 'or';
-        state.packMode = 'or';
-        state.reqMode = 'or';
         state.gameMode = '';
         state.bonus = '';
         state.random = '';
         state.autoseed = '';
         state.mapIrregular = false;
+        state.doubleBoss = false;
         state.bossOver999 = false;
         state.page = 1;
 
         $('md-q').value = '';
         $('md-pn').value = '';
-        $('md-mod-mode').value = 'or';
-        $('md-jb-mode').value = 'or';
-        $('md-pack-mode').value = 'or';
-        $('md-req-mode').value = 'or';
         $('md-gamemode').value = '';
         $('md-flag-bonus').value = '';
         $('md-flag-random').value = '';
         $('md-flag-autoseed').value = '';
         $('md-map-irregular').checked = false;
+        $('md-double-boss').checked = false;
         $('md-boss-over999').checked = false;
         document.querySelectorAll('.md-search').forEach((input) => { input.value = ''; });
         document.querySelectorAll('.md-check input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
         document.querySelectorAll('.md-check').forEach((label) => { label.style.display = ''; });
+        refreshTristateUI();
 
         applyFilters();
     }
@@ -1172,24 +1204,23 @@
         renderImpact();
     }
 
-    function includeMatch(selected, values, mode) {
-        if (!selected.size) return true;
-        if (mode === 'and') {
-            for (const value of selected) {
+    function groupMatch(inc, and, exc, values) {
+        if (exc.size) {
+            for (const value of exc) {
+                if (values.includes(value)) return false;
+            }
+        }
+        if (and.size) {
+            for (const value of and) {
                 if (!values.includes(value)) return false;
             }
-            return true;
         }
-        for (const value of selected) {
-            if (values.includes(value)) return true;
-        }
-        return false;
-    }
-
-    function excludeMatch(selected, values) {
-        if (!selected.size) return true;
-        for (const value of selected) {
-            if (values.includes(value)) return false;
+        if (inc.size) {
+            let hit = false;
+            for (const value of inc) {
+                if (values.includes(value)) { hit = true; break; }
+            }
+            if (!hit) return false;
         }
         return true;
     }
@@ -1205,9 +1236,9 @@
     function matches(run) {
         if (state.q && !lower(run.id).includes(state.q)) return false;
         if (state.pn && !lower(run.pn || '').includes(state.pn)) return false;
-        if (!anySelected(state.players, [run.pn || ''])) return false;
-        if (!excludeMatch(state.playerExclude, [run.pn || ''])) return false;
+        if (!groupMatch(state.players, state.playerAnd, state.playerExclude, [run.pn || ''])) return false;
         if (state.mapIrregular && !run.mi) return false;
+        if (state.doubleBoss && !run.db) return false;
         if (state.bossOver999 && !((run.b4 || 0) > 999)) return false;
         if (!anySelected(state.chars, [run.c])) return false;
         if (!anySelected(state.versions, [run.v])) return false;
@@ -1215,14 +1246,10 @@
         if (!anySelected(state.levels, [run.lv])) return false;
         if (!anySelected(state.results, [run.r])) return false;
 
-        if (!includeMatch(state.modInclude, run.m || [], state.modMode)) return false;
-        if (!excludeMatch(state.modExclude, run.m || [])) return false;
-        if (!includeMatch(state.jbInclude, run.j || [], state.jbMode)) return false;
-        if (!excludeMatch(state.jbExclude, run.j || [])) return false;
-        if (!includeMatch(state.packInclude, run.p || [], state.packMode)) return false;
-        if (!excludeMatch(state.packExclude, run.p || [])) return false;
-        if (!includeMatch(state.reqInclude, run.q || [], state.reqMode)) return false;
-        if (!excludeMatch(state.reqExclude, run.q || [])) return false;
+        if (!groupMatch(state.modInclude, state.modAnd, state.modExclude, run.m || [])) return false;
+        if (!groupMatch(state.jbInclude, state.jbAnd, state.jbExclude, run.j || [])) return false;
+        if (!groupMatch(state.packInclude, state.packAnd, state.packExclude, run.p || [])) return false;
+        if (!groupMatch(state.reqInclude, state.reqAnd, state.reqExclude, run.q || [])) return false;
 
         if (state.gameMode) {
             const gameMode = run.g || '(none)';
@@ -1242,49 +1269,61 @@
         $('md-count').innerHTML = `${fmt(filtered.length)} / ${fmt(runs.length)} ${esc(t('unit_runs'))} <span class="md-pct">(${fmtPct(filtered.length, runs.length)})</span>${suffix}`;
     }
 
+    function groupParts(label, inc, and, exc, nameFn) {
+        const parts = [];
+        if (inc.size) parts.push(`${label}: ${[...inc].map(nameFn).join(' OR ')}`);
+        if (and.size) parts.push(`${label} AND: ${[...and].map((v) => `📌 ${nameFn(v)}`).join(' AND ')}`);
+        if (exc.size) parts.push(`NOT ${label}: ${[...exc].map(nameFn).join(' OR ')}`);
+        return parts;
+    }
+
+    function setSectionCond(id, parts) {
+        const el = $(id);
+        if (!el) return;
+        el.textContent = parts.length ? parts.join(' AND ') : '';
+        el.title = el.textContent;
+    }
+
     function renderCondition() {
+        const charParts = state.chars.size ? [`${t('cond_char')}: ${[...state.chars].join(' OR ')}`] : [];
+        const versionParts = state.versions.size ? [`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`] : [];
+        const basicParts = [];
+        if (state.diffs.size) basicParts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
+        if (state.levels.size) basicParts.push(`${t('cond_level')}: ${[...state.levels].join(' OR ')}`);
+        if (state.results.size) basicParts.push(`${t('cond_result')}: ${[...state.results].join(' OR ')}`);
+        const playerParts = groupParts(t('cond_player'), state.players, state.playerAnd, state.playerExclude, (v) => v);
+        const modParts = groupParts(t('cond_mod'), state.modInclude, state.modAnd, state.modExclude, modName);
+        const jbParts = groupParts(t('cond_jb'), state.jbInclude, state.jbAnd, state.jbExclude, jbName);
+        const packParts = groupParts(t('cond_pack'), state.packInclude, state.packAnd, state.packExclude, (v) => v);
+        const reqParts = groupParts(t('cond_req'), state.reqInclude, state.reqAnd, state.reqExclude, reqName);
+        const optParts = [];
+        if (state.gameMode) optParts.push(`${t('cond_gm')}: ${state.gameMode}`);
+        if (state.bonus !== '') optParts.push(`${t('cond_bonus')}: ${state.bonus}`);
+        if (state.random !== '') optParts.push(`${t('cond_random')}: ${state.random}`);
+        if (state.autoseed !== '') optParts.push(`${t('cond_autoseed')}: ${state.autoseed}`);
+        const impactParts = [];
+        if (state.mapIrregular) impactParts.push(t('cond_map_irregular'));
+        if (state.doubleBoss) impactParts.push(t('cond_double_boss'));
+        if (state.bossOver999) impactParts.push(t('cond_boss_over'));
+
         const parts = [];
         if (state.q) parts.push(`${t('cond_q')}: "${state.q}"`);
         if (state.pn) parts.push(`${t('cond_pn')}: "${state.pn}"`);
-        if (state.players.size) parts.push(`${t('cond_player')}: ${[...state.players].join(' OR ')}`);
-        if (state.playerExclude.size) parts.push(`${t('cond_not_player')}: ${[...state.playerExclude].join(' OR ')}`);
-        if (state.chars.size) parts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
-        if (state.versions.size) parts.push(`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`);
-        if (state.diffs.size) parts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
-        if (state.levels.size) parts.push(`${t('cond_level')}: ${[...state.levels].join(' OR ')}`);
-        if (state.results.size) parts.push(`${t('cond_result')}: ${[...state.results].join(' OR ')}`);
-        if (state.modInclude.size) {
-            parts.push(`${t('cond_mod')}: ${[...state.modInclude].map(modName).join(` ${state.modMode.toUpperCase()} `)}`);
-        }
-        if (state.modExclude.size) {
-            parts.push(`${t('cond_not_mod')}: ${[...state.modExclude].map(modName).join(' OR ')}`);
-        }
-        if (state.jbInclude.size) {
-            parts.push(`${t('cond_jb')}: ${[...state.jbInclude].map(jbName).join(` ${state.jbMode.toUpperCase()} `)}`);
-        }
-        if (state.jbExclude.size) {
-            parts.push(`${t('cond_not_jb')}: ${[...state.jbExclude].map(jbName).join(' OR ')}`);
-        }
-        if (state.packInclude.size) {
-            parts.push(`${t('cond_pack')}: ${[...state.packInclude].join(` ${state.packMode.toUpperCase()} `)}`);
-        }
-        if (state.packExclude.size) {
-            parts.push(`${t('cond_not_pack')}: ${[...state.packExclude].join(' OR ')}`);
-        }
-        if (state.reqInclude.size) {
-            parts.push(`${t('cond_req')}: ${[...state.reqInclude].map(reqName).join(` ${state.reqMode.toUpperCase()} `)}`);
-        }
-        if (state.reqExclude.size) {
-            parts.push(`${t('cond_not_req')}: ${[...state.reqExclude].map(reqName).join(' OR ')}`);
-        }
-        if (state.gameMode) parts.push(`${t('cond_gm')}: ${state.gameMode}`);
-        if (state.bonus !== '') parts.push(`${t('cond_bonus')}: ${state.bonus}`);
-        if (state.random !== '') parts.push(`${t('cond_random')}: ${state.random}`);
-        if (state.autoseed !== '') parts.push(`${t('cond_autoseed')}: ${state.autoseed}`);
-        if (state.mapIrregular) parts.push(t('cond_map_irregular'));
-        if (state.bossOver999) parts.push(t('cond_boss_over'));
+        parts.push(...playerParts, ...charParts, ...versionParts, ...basicParts,
+                   ...modParts, ...jbParts, ...packParts, ...reqParts, ...optParts, ...impactParts);
 
         $('md-condition').textContent = parts.length ? parts.join(' AND ') : t('cond_none');
+
+        setSectionCond('md-cond-char', charParts);
+        setSectionCond('md-cond-version', versionParts);
+        setSectionCond('md-cond-player', playerParts);
+        setSectionCond('md-cond-basic', basicParts);
+        setSectionCond('md-cond-mod', modParts);
+        setSectionCond('md-cond-jb', jbParts);
+        setSectionCond('md-cond-pack', packParts);
+        setSectionCond('md-cond-req', reqParts);
+        setSectionCond('md-cond-opts', [...packParts, ...reqParts, ...optParts]);
+        setSectionCond('md-cond-impact', impactParts);
     }
 
     function sortFiltered() {
@@ -1367,7 +1406,7 @@
             ? `<span class="md-muted" title="${esc(requests.map(reqName).join(', '))}">${esc(t('req_short'))}: ${requests.length}</span>`
             : `<span class="md-muted">${esc(t('req_short'))}: 0</span>`;
         const modeText = run.g ? ` <span class="md-muted">${esc(run.g)}</span>` : '';
-        const impactFlags = `${run.mi ? `<span class="md-chip impact" title="${esc(t('chip_map_irregular'))}">✔STSMAP</span>` : ''}${((run.b4 || 0) > 999) ? `<span class="md-chip impact" title="${esc(t('chip_boss_over'))}">✔LBOLMP</span>` : ''}`;
+        const impactFlags = `${run.mi ? `<span class="md-chip impact" title="${esc(t('chip_map_irregular'))}">✔STSMAP</span>` : ''}${run.db ? `<span class="md-chip impact" title="${esc(t('chip_double_boss'))}">✔2BOSS</span>` : ''}${((run.b4 || 0) > 999) ? `<span class="md-chip impact" title="${esc(t('chip_boss_over'))}">✔LBOLMP</span>` : ''}`;
         const resultClass = lower(run.r).replace(/[^a-z0-9_-]/g, '');
 
         return `
@@ -1435,9 +1474,9 @@
     function addModFilter(id) {
         if (!id) return;
         state.modInclude.add(id);
+        state.modAnd.delete(id);
         state.modExclude.delete(id);
-        syncCheckbox('md-mod-inc-list', id, true);
-        syncCheckbox('md-mod-exc-list', id, false);
+        refreshTristateUI();
         state.page = 1;
         switchTab('search');
         applyFilters();
@@ -1446,20 +1485,12 @@
     function addJadeBoxFilter(id) {
         if (!id) return;
         state.jbInclude.add(id);
+        state.jbAnd.delete(id);
         state.jbExclude.delete(id);
-        syncCheckbox('md-jb-inc-list', id, true);
-        syncCheckbox('md-jb-exc-list', id, false);
+        refreshTristateUI();
         state.page = 1;
         switchTab('search');
         applyFilters();
-    }
-
-    function syncCheckbox(containerId, id, checked) {
-        const container = $(containerId);
-        if (!container) return;
-        for (const checkbox of container.querySelectorAll('input[type="checkbox"]')) {
-            if (checkbox.value === id) checkbox.checked = checked;
-        }
     }
 
     function renderRanking() {
@@ -1531,14 +1562,15 @@
             return;
         }
 
-        let onRuns = 0, onMi = 0, onB4 = 0, onB4Over = 0;
-        let offRuns = 0, offMi = 0, offB4 = 0, offB4Over = 0;
+        let onRuns = 0, onMi = 0, onDb = 0, onB4 = 0, onB4Over = 0;
+        let offRuns = 0, offMi = 0, offDb = 0, offB4 = 0, offB4Over = 0;
         for (const run of runs) {
             const isOn = (run.m || []).includes(state.impactMod);
             const b4 = run.b4;
             if (isOn) {
                 onRuns += 1;
                 if (run.mi) onMi += 1;
+                if (run.db) onDb += 1;
                 if (b4 !== null && b4 !== undefined) {
                     onB4 += 1;
                     if (b4 > 999) onB4Over += 1;
@@ -1546,6 +1578,7 @@
             } else {
                 offRuns += 1;
                 if (run.mi) offMi += 1;
+                if (run.db) offDb += 1;
                 if (b4 !== null && b4 !== undefined) {
                     offB4 += 1;
                     if (b4 > 999) offB4Over += 1;
@@ -1562,6 +1595,11 @@
                         <td>${esc(t('impact_map'))}</td>
                         <td class="md-num">${rate(onMi, onRuns)}</td>
                         <td class="md-num">${rate(offMi, offRuns)}</td>
+                    </tr>
+                    <tr>
+                        <td>${esc(t('impact_double'))}</td>
+                        <td class="md-num">${rate(onDb, onRuns)}</td>
+                        <td class="md-num">${rate(offDb, offRuns)}</td>
                     </tr>
                     <tr>
                         <td>${esc(t('impact_boss'))}</td>

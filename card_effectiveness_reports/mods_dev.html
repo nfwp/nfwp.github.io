@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=5">
+    <link rel="stylesheet" href="css/mods-dev.css?v=6">
 </head>
 <body>
     <header class="md-header">
@@ -71,34 +71,34 @@
                         </p>
                     </div>
 
-					<div class="md-filter-block">
-						<div class="md-subhead" data-i18n="sub_impact">MOD影響検出</div>
-						<label class="md-check-inline"><input type="checkbox" id="md-map-irregular"> <span data-i18n="f_map_irregular">マップ非定型 (StsMap影響)</span></label>
-						<label class="md-check-inline"><input type="checkbox" id="md-boss-over999"> <span data-i18n="f_boss_over">Act4ボスHP &gt; 999 (LBOL MP影響)</span></label>
-					</div>
+                    <div class="md-filter-block">
+                        <div class="md-subhead" data-i18n="sum_active_mod">Active MOD 検出</div>
+                        <div class="md-section-cond" id="md-cond-impact"></div>
+                        <label class="md-check-inline"><input type="checkbox" id="md-map-irregular"> <span data-i18n="f_map_irregular">マップ非定型 (StsMap影響)</span></label>
+                        <label class="md-check-inline"><input type="checkbox" id="md-double-boss"> <span data-i18n="f_double_boss">Act3ボス2回 (Double Boss)</span></label>
+                        <label class="md-check-inline"><input type="checkbox" id="md-boss-over999"> <span data-i18n="f_boss_over">Act4ボスHP &gt; 999 (LBOL MP影響)</span></label>
+                    </div>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span></summary>
+                        <summary><span data-i18n="sum_char">キャラクター</span> <span class="md-summary-hint" id="md-char-hint"></span><span class="md-summary-cond" id="md-cond-char"></span></summary>
                         <input id="md-char-search" class="md-input md-search" type="search" placeholder="キャラ名で検索" data-i18n-ph="ph_char_search">
                         <div id="md-char-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_player">プレイヤー</span> <span class="md-summary-hint" id="md-player-hint"></span></summary>
-                        <input id="md-player-inc-search" class="md-input md-search" type="search" placeholder="プレイヤー名で検索" data-i18n-ph="ph_player_inc">
-                        <div id="md-player-inc-list" class="md-check-list"></div>
-                        <div class="md-subhead" data-i18n="sub_exc_player">除外プレイヤー（NOT）</div>
-                        <input id="md-player-exc-search" class="md-input md-search" type="search" placeholder="除外するプレイヤーを検索" data-i18n-ph="ph_player_exc">
-                        <div id="md-player-exc-list" class="md-check-list"></div>
+                        <summary><span data-i18n="sum_player">プレイヤー</span> <span class="md-summary-hint" id="md-player-hint"></span><span class="md-summary-cond" id="md-cond-player"></span></summary>
+                        <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
+                        <input id="md-player-search" class="md-input md-search" type="search" placeholder="プレイヤー名で検索" data-i18n-ph="ph_player_inc">
+                        <div id="md-player-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span></summary>
+                        <summary><span data-i18n="sum_version">バージョン</span> <span class="md-summary-hint" id="md-version-hint"></span><span class="md-summary-cond" id="md-cond-version"></span></summary>
                         <div id="md-version-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span></summary>
+                        <summary><span data-i18n="sum_basic">難易度・レベル・結果</span> <span class="md-summary-hint" id="md-basic-hint"></span><span class="md-summary-cond" id="md-cond-basic"></span></summary>
                         <div class="md-subhead" data-i18n="sub_diff">難易度</div>
                         <div id="md-diff-list" class="md-check-list"></div>
                         <div class="md-subhead" data-i18n="sub_level">レベル</div>
@@ -108,68 +108,32 @@
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span></summary>
-                        <div class="md-mode-row">
-                            <label for="md-mod-mode" data-i18n="label_mode">含む条件</label>
-                            <select id="md-mod-mode" class="md-select">
-                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
-                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
-                            </select>
-                        </div>
-                        <div class="md-subhead" data-i18n="sub_inc_mod">含むMOD</div>
-                        <input id="md-mod-inc-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID / 別名で検索" data-i18n-ph="ph_mod_inc">
-                        <div id="md-mod-inc-list" class="md-check-list md-scroll"></div>
-                        <div class="md-subhead" data-i18n="sub_exc_mod">除外MOD（NOT）</div>
-                        <input id="md-mod-exc-search" class="md-input md-search" type="search" placeholder="除外するMODを検索" data-i18n-ph="ph_mod_exc">
-                        <div id="md-mod-exc-list" class="md-check-list md-scroll"></div>
+                        <summary><span data-i18n="sum_mod">MOD</span> <span class="md-summary-hint" id="md-mod-hint"></span><span class="md-summary-cond" id="md-cond-mod"></span></summary>
+                        <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
+                        <input id="md-mod-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID / 別名で検索" data-i18n-ph="ph_mod_inc">
+                        <div id="md-mod-list" class="md-check-list md-scroll"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_jb">JadeBox</span> <span class="md-summary-hint" id="md-jb-hint"></span></summary>
-                        <div class="md-mode-row">
-                            <label for="md-jb-mode" data-i18n="label_mode">含む条件</label>
-                            <select id="md-jb-mode" class="md-select">
-                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
-                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
-                            </select>
-                        </div>
-                        <div class="md-subhead" data-i18n="sub_inc_jb">含むJadeBox</div>
-                        <input id="md-jb-inc-search" class="md-input md-search" type="search" placeholder="JadeBox名 / IDで検索" data-i18n-ph="ph_jb_inc">
-                        <div id="md-jb-inc-list" class="md-check-list"></div>
-                        <div class="md-subhead" data-i18n="sub_exc_jb">除外JadeBox（NOT）</div>
-                        <input id="md-jb-exc-search" class="md-input md-search" type="search" placeholder="除外するJadeBoxを検索" data-i18n-ph="ph_jb_exc">
-                        <div id="md-jb-exc-list" class="md-check-list"></div>
+                        <summary><span data-i18n="sum_jb">JadeBox</span> <span class="md-summary-hint" id="md-jb-hint"></span><span class="md-summary-cond" id="md-cond-jb"></span></summary>
+                        <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
+                        <input id="md-jb-search" class="md-input md-search" type="search" placeholder="JadeBox名 / IDで検索" data-i18n-ph="ph_jb_inc">
+                        <div id="md-jb-list" class="md-check-list"></div>
                     </details>
 
                     <details class="md-filter-block">
-                        <summary><span data-i18n="sum_opts">ゲーム内オプション</span> <span class="md-summary-hint" data-i18n="hint_opts">Packs / Requests / フラグ</span></summary>
-                        <div class="md-mode-row">
-                            <label for="md-pack-mode" data-i18n="label_mode_pack">Packの含む条件</label>
-                            <select id="md-pack-mode" class="md-select">
-                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
-                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
-                            </select>
-                        </div>
-                        <div class="md-subhead" data-i18n="sub_inc_pack">含むPack</div>
-                        <input id="md-pack-inc-search" class="md-input md-search" type="search" placeholder="Pack IDで検索" data-i18n-ph="ph_pack_inc">
-                        <div id="md-pack-inc-list" class="md-check-list"></div>
-                        <div class="md-subhead" data-i18n="sub_exc_pack">除外Pack（NOT）</div>
-                        <input id="md-pack-exc-search" class="md-input md-search" type="search" placeholder="除外するPackを検索" data-i18n-ph="ph_pack_exc">
-                        <div id="md-pack-exc-list" class="md-check-list"></div>
+                        <summary><span data-i18n="sum_opts">ゲーム内オプション</span> <span class="md-summary-hint" data-i18n="hint_opts">Packs / Requests / フラグ</span><span class="md-summary-cond" id="md-cond-opts"></span></summary>
+                        <div class="md-subhead" data-i18n="sub_pack">Pack</div>
+                        <div class="md-section-cond" id="md-cond-pack"></div>
+                        <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
+                        <input id="md-pack-search" class="md-input md-search" type="search" placeholder="Pack IDで検索" data-i18n-ph="ph_pack_inc">
+                        <div id="md-pack-list" class="md-check-list"></div>
 
-                        <div class="md-mode-row">
-                            <label for="md-req-mode" data-i18n="label_mode_req">Requestの含む条件</label>
-                            <select id="md-req-mode" class="md-select">
-                                <option value="or" data-i18n="opt_or">OR（いずれか）</option>
-                                <option value="and" data-i18n="opt_and">AND（すべて）</option>
-                            </select>
-                        </div>
-                        <div class="md-subhead" data-i18n="sub_inc_req">含むRequest</div>
-                        <input id="md-req-inc-search" class="md-input md-search" type="search" placeholder="Request名で検索" data-i18n-ph="ph_req_inc">
-                        <div id="md-req-inc-list" class="md-check-list"></div>
-                        <div class="md-subhead" data-i18n="sub_exc_req">除外Request（NOT）</div>
-                        <input id="md-req-exc-search" class="md-input md-search" type="search" placeholder="除外するRequestを検索" data-i18n-ph="ph_req_exc">
-                        <div id="md-req-exc-list" class="md-check-list"></div>
+                        <div class="md-subhead" data-i18n="sub_req">Request</div>
+                        <div class="md-section-cond" id="md-cond-req"></div>
+                        <div class="md-tristate-legend" data-i18n="legend_tristate">チェックで選択。右端のボタンで OR → 📌 AND → ✖ NOT を切替</div>
+                        <input id="md-req-search" class="md-input md-search" type="search" placeholder="Request名で検索" data-i18n-ph="ph_req_inc">
+                        <div id="md-req-list" class="md-check-list"></div>
 
                         <div class="md-subhead" data-i18n="sub_other">その他</div>
                         <label class="md-label" for="md-gamemode">GameMode</label>
@@ -277,6 +241,14 @@
                 古いランは「JadeBox不明」として扱われ、JadeBox使用率の分母から除外されます。
                 JadeBoxごとの個別設定値はログに存在しないため、ゲーム内オプションは Packs / Requests / GameMode / Difficulty で表示します。
             </p>
+            <div class="md-card md-impact-card">
+                <h3 data-i18n="impact_head">Active MOD 検出</h3>
+                <div class="md-toolbar-actions">
+                    <label for="md-impact-select" class="md-muted" data-i18n="impact_select">影響を見るMOD</label>
+                    <select id="md-impact-select" class="md-select" style="width:auto;min-width:240px"></select>
+                </div>
+                <div id="md-impact-body"></div>
+            </div>
             <div class="md-grid-2">
                 <div class="md-card">
                     <h3 data-i18n="h_jb_rank">JadeBox使用率</h3>
@@ -287,14 +259,6 @@
                     <div id="md-jb-detail"></div>
                 </div>
             </div>
-            <div class="md-card md-impact-card">
-                <h3 data-i18n="impact_head">MOD影響チェック</h3>
-                <div class="md-toolbar-actions">
-                    <label for="md-impact-select" class="md-muted" data-i18n="impact_select">影響を見るMOD</label>
-                    <select id="md-impact-select" class="md-select" style="width:auto;min-width:240px"></select>
-                </div>
-                <div id="md-impact-body"></div>
-            </div>
         </section>
     </main>
 
@@ -304,6 +268,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=12"></script>
+    <script src="js/mods-dev.js?v=14"></script>
 </body>
 </html>
