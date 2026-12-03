@@ -115,8 +115,10 @@
             'f_map_irregular': 'マップ非定型 (StsMap影響)',
             'f_double_boss': 'Act3ボス2回 (Double Boss)',
             'f_boss_over': 'Act4ボスHP > 999 (LBOL MP影響)',
-            'f_vanilla_only': 'バニラキャラのみ',
-            'f_mod_only': 'MODキャラのみ',
+            'f_vanilla_all': 'バニラキャラ全てを含める',
+            'f_mod_all': 'MODキャラ全てを含める',
+            'cond_vanilla_all': 'バニラキャラ全て',
+            'cond_mod_all': 'MODキャラ全て',
             'clear_section': 'このセクションの条件をクリア',
             'cond_map_irregular': 'マップ非定型',
             'cond_double_boss': 'Act3ボス2回',
@@ -302,8 +304,10 @@
             'f_map_irregular': 'Irregular map (StsMap effect)',
             'f_double_boss': 'Act3 double boss (Double Boss)',
             'f_boss_over': 'Act4 boss HP > 999 (LBOL MP effect)',
-            'f_vanilla_only': 'Vanilla characters only',
-            'f_mod_only': 'MOD characters only',
+            'f_vanilla_all': 'Include all vanilla characters',
+            'f_mod_all': 'Include all MOD characters',
+            'cond_vanilla_all': 'all vanilla chars',
+            'cond_mod_all': 'all MOD chars',
             'clear_section': "Clear this section's filters",
             'cond_map_irregular': 'Irregular map',
             'cond_double_boss': 'Act3 double boss',
@@ -636,8 +640,8 @@
         $('md-map-irregular').checked = state.mapIrregular;
         $('md-double-boss').checked = state.doubleBoss;
         $('md-boss-over999').checked = state.bossOver999;
-        $('md-vanilla-only').checked = state.vanillaOnly;
-        $('md-mod-only').checked = state.modOnly;
+        $('md-vanilla-all').checked = state.vanillaOnly;
+        $('md-mod-all').checked = state.modOnly;
         syncAllCheckboxes();
     }
 
@@ -759,7 +763,6 @@
         state.bossOver999 = !!saved.bossOver999;
         state.vanillaOnly = !!saved.vanillaOnly;
         state.modOnly = !!saved.modOnly;
-        if (state.vanillaOnly && state.modOnly) state.modOnly = false;
         state.page = 1;
         $('md-q').value = state.q;
         $('md-pn').value = state.pn;
@@ -770,8 +773,8 @@
         $('md-map-irregular').checked = state.mapIrregular;
         $('md-double-boss').checked = state.doubleBoss;
         $('md-boss-over999').checked = state.bossOver999;
-        $('md-vanilla-only').checked = state.vanillaOnly;
-        $('md-mod-only').checked = state.modOnly;
+        $('md-vanilla-all').checked = state.vanillaOnly;
+        $('md-mod-all').checked = state.modOnly;
         syncAllCheckboxes();
         applyFilters();
     }
@@ -822,6 +825,8 @@
         mapIrregular: false,
         doubleBoss: false,
         bossOver999: false,
+        // quick toggles: "include all vanilla / MOD characters" — OR-ed with the
+        // character checklist (not an exclusive "only" condition)
         vanillaOnly: false,
         modOnly: false,
         impactMod: '',
@@ -849,6 +854,10 @@
         'CirnoA', 'CirnoB', 'KoishiA', 'KoishiB',
     ]);
     let charPlayerCount = new Map(); // character id -> number of players who ever played it
+    // Effective character filter for the current applyFilters() pass: the
+    // character checklist plus the quick toggles, all OR-ed together.
+    // null = no character restriction.
+    let activeCharFilter = null;
     let modMap = new Map();
     let jbMap = new Map();
     let reqNameMap = new Map();
@@ -1283,22 +1292,14 @@
             state.page = 1;
             applyFilters();
         });
-        // vanilla-only / mod-only quick toggles (mutually exclusive)
-        $('md-vanilla-only').addEventListener('change', (event) => {
+        // "include all vanilla / MOD characters" quick toggles (OR with checklist)
+        $('md-vanilla-all').addEventListener('change', (event) => {
             state.vanillaOnly = event.target.checked;
-            if (state.vanillaOnly && state.modOnly) {
-                state.modOnly = false;
-                $('md-mod-only').checked = false;
-            }
             state.page = 1;
             applyFilters();
         });
-        $('md-mod-only').addEventListener('change', (event) => {
+        $('md-mod-all').addEventListener('change', (event) => {
             state.modOnly = event.target.checked;
-            if (state.modOnly && state.vanillaOnly) {
-                state.vanillaOnly = false;
-                $('md-vanilla-only').checked = false;
-            }
             state.page = 1;
             applyFilters();
         });
@@ -1311,7 +1312,7 @@
             char() {
                 state.chars.clear();
                 state.vanillaOnly = false; state.modOnly = false;
-                $('md-vanilla-only').checked = false; $('md-mod-only').checked = false;
+                $('md-vanilla-all').checked = false; $('md-mod-all').checked = false;
             },
             player() {
                 state.players.clear(); state.playerAnd.clear(); state.playerExclude.clear();
@@ -1487,8 +1488,8 @@
         $('md-map-irregular').checked = false;
         $('md-double-boss').checked = false;
         $('md-boss-over999').checked = false;
-        $('md-vanilla-only').checked = false;
-        $('md-mod-only').checked = false;
+        $('md-vanilla-all').checked = false;
+        $('md-mod-all').checked = false;
         document.querySelectorAll('.md-search').forEach((input) => { input.value = ''; });
         document.querySelectorAll('.md-check input[type="checkbox"]').forEach((checkbox) => { checkbox.checked = false; });
         document.querySelectorAll('.md-check').forEach((label) => { label.style.display = ''; });
@@ -1497,7 +1498,20 @@
         applyFilters();
     }
 
+    function buildCharFilter() {
+        if (!state.chars.size && !state.vanillaOnly && !state.modOnly) return null;
+        const set = new Set(state.chars);
+        if (state.vanillaOnly) for (const id of VANILLA_CHARS) set.add(id);
+        if (state.modOnly) {
+            for (const c of (master ? master.options.characters : [])) {
+                if (!VANILLA_CHARS.has(c.id)) set.add(c.id);
+            }
+        }
+        return set;
+    }
+
     function applyFilters() {
+        activeCharFilter = buildCharFilter();
         filtered = runs.filter(matches);
         const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
         state.page = Math.min(Math.max(1, state.page), totalPages);
@@ -1548,9 +1562,7 @@
         if (state.mapIrregular && !run.mi) return false;
         if (state.doubleBoss && !run.db) return false;
         if (state.bossOver999 && !((run.b4 || 0) > 999)) return false;
-        if (!anySelected(state.chars, [run.c])) return false;
-        if (state.vanillaOnly && !VANILLA_CHARS.has(run.c)) return false;
-        if (state.modOnly && VANILLA_CHARS.has(run.c)) return false;
+        if (activeCharFilter && !activeCharFilter.has(run.c)) return false;
         if (!anySelected(state.versions, [run.v])) return false;
         if (!anySelected(state.diffs, [run.d])) return false;
         if (!anySelected(state.levels, [run.lv])) return false;
@@ -1595,10 +1607,12 @@
     }
 
     function renderCondition() {
-        const charParts = [];
-        if (state.chars.size) charParts.push(`${t('cond_char')}: ${[...state.chars].join(' OR ')}`);
-        if (state.vanillaOnly) charParts.push(t('f_vanilla_only'));
-        if (state.modOnly) charParts.push(t('f_mod_only'));
+        // checklist + quick toggles are one OR-ed character condition
+        const charSel = [];
+        if (state.chars.size) charSel.push([...state.chars].join(' OR '));
+        if (state.vanillaOnly) charSel.push(t('cond_vanilla_all'));
+        if (state.modOnly) charSel.push(t('cond_mod_all'));
+        const charParts = charSel.length ? [`${t('cond_char')}: ${charSel.join(' + ')}`] : [];
         const versionParts = state.versions.size ? [`${t('cond_ver')}: ${[...state.versions].join(' OR ')}`] : [];
         const basicParts = [];
         if (state.diffs.size) basicParts.push(`${t('cond_diff')}: ${[...state.diffs].join(' OR ')}`);
