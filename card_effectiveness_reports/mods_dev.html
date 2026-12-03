@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=6">
+    <link rel="stylesheet" href="css/mods-dev.css?v=7">
 </head>
 <body>
     <header class="md-header">
@@ -221,6 +221,17 @@
                 <span data-i18n="char_mod_legend">キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）</span>
             </p>
             <div id="md-rank-list" class="md-rank-list"></div>
+
+            <div class="md-subhead md-char-rank-head" data-i18n="char_rank_head">キャラクター使用内訳</div>
+            <p class="md-note" data-i18n="char_rank_note">全ラン対象（フィルター非連動）。行クリックでそのキャラをキャラクターフィルター (OR) に追加してラン検索へ移動します。👤はそのキャラで遊んだプレイヤー数です。</p>
+            <p class="md-legend-row">
+                <span class="md-legend-swatch md-swatch-vanilla"></span>
+                <span data-i18n="char_rank_legend_vanilla">バニラキャラ (10種)</span>
+                <span class="md-legend-swatch md-swatch-mod"></span>
+                <span data-i18n="char_rank_legend_mod">MODキャラ</span>
+                <span id="md-char-rank-denom" class="md-muted"></span>
+            </p>
+            <div id="md-char-rank-list" class="md-rank-list"></div>
         </section>
 
         <section id="md-tab-jadebox" class="md-panel">
@@ -270,6 +281,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=15"></script>
+    <script src="js/mods-dev.js?v=16"></script>
 </body>
 </html>

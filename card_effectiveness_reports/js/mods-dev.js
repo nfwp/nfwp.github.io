@@ -165,6 +165,14 @@
             'th_player': 'プレイヤー',
             'ph_char_search': 'キャラ名で検索',
             'char_mod_legend': 'キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）',
+            'char_rank_head': 'キャラクター使用内訳',
+            'char_rank_note': '全ラン対象（フィルター非連動）。行クリックでそのキャラをキャラクターフィルター (OR) に追加してラン検索へ移動します。👤はそのキャラで遊んだプレイヤー数です。',
+            'char_rank_legend_vanilla': 'バニラキャラ (10種)',
+            'char_rank_legend_mod': 'MODキャラ',
+            'char_rank_summary': 'バニラ {vt}種 {vn}ラン ({vp}) ／ MOD {mt}種 {mn}ラン ({mp})',
+            'badge_vanilla': 'バニラ',
+            'badge_mod': 'MOD',
+            'char_rank_title': '{id}：{n}ラン・{p}プレイヤー（{type}）',
             'pager_prev': '前',
             'pager_next': '次',
             'pager_page': 'ページ',
@@ -340,6 +348,14 @@
             'th_player': 'Player',
             'ph_char_search': 'Search character',
             'char_mod_legend': 'Character-related MODs (name / GUID contains a character name)',
+            'char_rank_head': 'Character Usage',
+            'char_rank_note': 'All runs (independent of filters). Clicking a row adds the character to the Character filter (OR) and switches to Run Search. 👤 = players who have played that character.',
+            'char_rank_legend_vanilla': 'Vanilla characters (10)',
+            'char_rank_legend_mod': 'MOD characters',
+            'char_rank_summary': 'Vanilla {vt} chars, {vn} runs ({vp}) / MOD {mt} chars, {mn} runs ({mp})',
+            'badge_vanilla': 'Vanilla',
+            'badge_mod': 'MOD',
+            'char_rank_title': '{id}: {n} runs, {p} players ({type})',
             'pager_prev': 'Prev',
             'pager_next': 'Next',
             'pager_page': 'Page',
@@ -800,6 +816,13 @@
     let filtered = [];
     let playerList = [];
     let modPlayerCount = new Map();  // modId -> number of players who ever used it
+    // Vanilla playable characters (user-confirmed list). Everything else in the
+    // character vocabulary is a mod-provided character.
+    const VANILLA_CHARS = new Set([
+        'ReimuA', 'ReimuB', 'MarisaA', 'MarisaB', 'SakuyaA', 'SakuyaB',
+        'CirnoA', 'CirnoB', 'KoishiA', 'KoishiB',
+    ]);
+    let charPlayerCount = new Map(); // character id -> number of players who ever played it
     let modMap = new Map();
     let jbMap = new Map();
     let reqNameMap = new Map();
@@ -902,6 +925,19 @@
                 }
             }
             modPlayerCount = new Map([...modPlayers.entries()].map(([id, set]) => [id, set.size]));
+
+            // distinct players per character (for the character usage table)
+            const charPlayers = new Map();
+            for (const run of runs) {
+                const p = run.pn || '';
+                if (!p) continue;
+                const c = run.c || '';
+                if (!c) continue;
+                let set = charPlayers.get(c);
+                if (!set) { set = new Set(); charPlayers.set(c, set); }
+                set.add(p);
+            }
+            charPlayerCount = new Map([...charPlayers.entries()].map(([id, set]) => [id, set.size]));
             charModSet = new Set(master.mods
                 .filter((mod) => CHAR_MOD_RE.test(`${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`))
                 .map((mod) => mod.id));
@@ -1288,6 +1324,16 @@
             if (row) addModFilter(row.dataset.mod);
         });
 
+        $('md-char-rank-list').addEventListener('click', (event) => {
+            const row = event.target.closest('.md-rank-row[data-char]');
+            if (!row) return;
+            if (!state.chars.has(row.dataset.char)) state.chars.add(row.dataset.char);
+            syncAllCheckboxes();
+            state.page = 1;
+            switchTab('search');
+            applyFilters();
+        });
+
         document.querySelectorAll('input[name="md-jb-scope"]').forEach((radio) => {
             radio.addEventListener('change', (event) => {
                 state.jbScope = event.target.value;
@@ -1316,7 +1362,7 @@
         document.querySelectorAll('.md-panel').forEach((panel) => {
             panel.classList.toggle('active', panel.id === `md-tab-${name}`);
         });
-        if (name === 'ranking') { renderRanking(); renderImpact(); }
+        if (name === 'ranking') { renderRanking(); renderCharRanking(); renderImpact(); }
         if (name === 'jadebox') renderJadeBox();
     }
 
@@ -1366,6 +1412,7 @@
         renderTable();
         renderPager();
         renderRanking();
+        renderCharRanking();
         renderJadeBox();
         renderImpact();
         syncUrl(false);
@@ -1712,6 +1759,46 @@
                 <div class="md-rank-value">${fmt(mod.count)} <span class="md-pct">(${fmtPct(mod.count, denominator)})</span></div>
             </div>
         `).join('');
+    }
+
+    // Character usage table (separate from the MOD ranking): every character in
+    // the vocabulary, ranked by run count, color-coded vanilla vs mod.
+    function renderCharRanking() {
+        if (!master) return;
+        const options = master.options.characters || [];
+        const total = runs.length || 1;
+        const rows = options.map((c) => ({
+            id: c.id,
+            n: c.n || 0,
+            players: charPlayerCount.get(c.id) || 0,
+            vanilla: VANILLA_CHARS.has(c.id),
+        })).sort((a, b) => b.n - a.n || a.id.localeCompare(b.id, 'ja'));
+
+        const sum = (list) => list.reduce((acc, r) => acc + r.n, 0);
+        const vanillaRows = rows.filter((r) => r.vanilla);
+        const modRows = rows.filter((r) => !r.vanilla);
+        $('md-char-rank-denom').textContent = t('char_rank_summary', {
+            vt: fmt(vanillaRows.length), vn: fmt(sum(vanillaRows)), vp: fmtPct(sum(vanillaRows), total),
+            mt: fmt(modRows.length), mn: fmt(sum(modRows)), mp: fmtPct(sum(modRows), total),
+        });
+
+        const max = Math.max(1, ...rows.map((r) => r.n));
+        $('md-char-rank-list').innerHTML = rows.map((r, index) => {
+            const badge = t(r.vanilla ? 'badge_vanilla' : 'badge_mod');
+            const title = t('char_rank_title', {
+                id: r.id, n: fmt(r.n), p: fmt(r.players), type: badge,
+            });
+            return `
+            <div class="md-rank-row md-char-row ${r.vanilla ? 'vanilla' : 'modchar'}" data-char="${esc(r.id)}" title="${esc(title)}">
+                <div class="md-rank-name">
+                    <span class="md-rank-no">#${index + 1}</span>${esc(r.id)}
+                    <span class="md-char-badge ${r.vanilla ? 'vanilla' : 'modchar'}">${esc(badge)}</span>
+                </div>
+                <div class="md-rank-bar"><span style="width:${(r.n / max) * 100}%"></span></div>
+                <div class="md-rank-value">${fmt(r.n)} <span class="md-pct">(${fmtPct(r.n, total)})</span> <span class="md-char-players">👤${fmt(r.players)}</span></div>
+            </div>
+        `;
+        }).join('');
     }
 
     function renderImpact() {

@@ -880,6 +880,65 @@ body {
     background: #fdeeb8;
 }
 
+/* --- character usage table (vanilla vs mod color coding) ---------------- */
+.md-char-rank-head {
+    margin-top: 26px;
+}
+
+.md-swatch-vanilla {
+    background: #dbeafe;
+    border-color: #93c5fd;
+}
+
+.md-swatch-mod {
+    background: #fef3c7;
+    border-color: #fcd34d;
+}
+
+.md-rank-row.md-char-row.vanilla {
+    background: #eaf2fe;
+    box-shadow: inset 3px 0 0 #93c5fd;
+}
+
+.md-rank-row.md-char-row.vanilla:hover {
+    background: #dcebfd;
+}
+
+.md-rank-row.md-char-row.modchar {
+    background: #fef8e0;
+    box-shadow: inset 3px 0 0 #fcd34d;
+}
+
+.md-rank-row.md-char-row.modchar:hover {
+    background: #fdeeb8;
+}
+
+.md-char-badge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-size: 9px;
+    line-height: 1.4;
+    vertical-align: 1px;
+    white-space: nowrap;
+}
+
+.md-char-badge.vanilla {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.md-char-badge.modchar {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.md-char-players {
+    color: var(--lbol-text-muted);
+    font-size: 10px;
+}
+
 .md-rank-value .md-pct {
     color: var(--lbol-text-muted);
     font-size: 10px;
