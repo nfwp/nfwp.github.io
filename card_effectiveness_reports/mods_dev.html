@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
-    <link rel="stylesheet" href="css/mods-dev.css?v=9">
+    <script defer src="https://cdn.plot.ly/plotly-2.29.1.min.js" integrity="sha384-2Awn9xf60yat/9WEC0yqxTXZqM0JxXnaCOtaiZe7Ni/pRgbf6LqjX77nxupwylby" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="css/mods-dev.css?v=10">
 </head>
 <body>
     <header class="md-header">
@@ -29,6 +30,7 @@
         <button type="button" class="md-tab active" data-tab="search" data-i18n="tab_search">ラン検索</button>
         <button type="button" class="md-tab" data-tab="ranking" data-i18n="tab_ranking">MOD使用内訳</button>
         <button type="button" class="md-tab" data-tab="jadebox" data-i18n="tab_jadebox">JadeBox / オプション</button>
+        <button type="button" class="md-tab" data-tab="trend" data-i18n="tab_trend">推移 (テスト)</button>
     </nav>
 
     <main class="md-main">
@@ -283,6 +285,49 @@
                 </div>
             </div>
         </section>
+
+        <section id="md-tab-trend" class="md-panel">
+            <div class="md-toolbar">
+                <div class="md-toolbar-actions">
+                    <label><input type="radio" name="md-trend-metric" value="runs" checked> <span data-i18n="trend_metric_runs">ラン数</span></label>
+                    <label><input type="radio" name="md-trend-metric" value="players"> <span data-i18n="trend_metric_players">プレイヤー数</span></label>
+                    <span id="md-trend-scope-wrap">
+                        <label><input type="radio" name="md-trend-scope" value="all" checked> <span data-i18n="scope_all">全ラン</span></label>
+                        <label><input type="radio" name="md-trend-scope" value="filtered"> <span data-i18n="scope_filtered">現在のフィルター</span></label>
+                    </span>
+                </div>
+                <div class="md-toolbar-actions">
+                    <label class="md-muted" for="md-trend-bucket" data-i18n="trend_bucket">区切り</label>
+                    <select id="md-trend-bucket" class="md-select" style="width:auto">
+                        <option value="week" selected data-i18n="bucket_week">週</option>
+                        <option value="month" data-i18n="bucket_month">月</option>
+                    </select>
+                    <label class="md-muted" for="md-trend-from" data-i18n="trend_from">開始</label>
+                    <input id="md-trend-from" class="md-input" type="date" style="width:auto">
+                    <label class="md-muted" for="md-trend-to" data-i18n="trend_to">終了</label>
+                    <input id="md-trend-to" class="md-input" type="date" style="width:auto">
+                </div>
+            </div>
+            <p class="md-note" data-i18n="trend_note">テスト実装: ランID先頭のタイムスタンプを集計した推移グラフです。縦軸はラン数（またはその期間に 1 ラン以上遊んだプレイヤー数）。未来の日付 (時計ずれ) のランは除外します。</p>
+            <div id="md-trend-summary" class="md-muted"></div>
+            <div id="md-trend-chart" style="height:440px"></div>
+
+            <div class="md-subhead" data-i18n="trend_mod_head">MOD別累計推移 (テスト)</div>
+            <p class="md-note" data-i18n="trend_mod_note">MODを選ぶと、その MOD の累計ラン数 / 累計プレイヤー数の推移を 1 本の線で表示します (期間内の累計)。複数選択で比較できます。</p>
+            <div class="md-toolbar">
+                <div class="md-toolbar-actions">
+                    <label><input type="radio" name="md-trend-cmetric" value="players" checked> <span data-i18n="trend_cmetric_players">累計プレイヤー</span></label>
+                    <label><input type="radio" name="md-trend-cmetric" value="runs"> <span data-i18n="trend_cmetric_runs">累計ラン</span></label>
+                </div>
+            </div>
+            <input id="md-trend-mod-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID / 別名で検索" data-i18n-ph="ph_mod_inc">
+            <div id="md-trend-mod-list" class="md-check-list md-scroll" style="max-height:190px"></div>
+            <p class="md-legend-row">
+                <span class="md-legend-swatch"></span>
+                <span data-i18n="char_mod_legend">キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）</span>
+            </p>
+            <div id="md-trend-mod-chart" style="height:420px"></div>
+        </section>
     </main>
 
     <div id="md-loading" class="md-loading">
@@ -291,6 +336,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=19"></script>
+    <script src="js/mods-dev.js?v=24"></script>
 </body>
 </html>

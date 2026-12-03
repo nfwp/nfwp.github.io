@@ -403,6 +403,16 @@ body {
     background: var(--lbol-accent-soft);
 }
 
+/* character-related MOD rows (same coding as the MOD usage breakdown) */
+.md-check.char-mod {
+    background: #fef8e0;
+    box-shadow: inset 3px 0 0 #fcd34d;
+}
+
+.md-check.char-mod:hover {
+    background: #fdeeb8;
+}
+
 .md-check input {
     flex: 0 0 auto;
     margin: 0;

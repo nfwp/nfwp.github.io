@@ -32,6 +32,23 @@
             'tab_search': 'ラン検索',
             'tab_ranking': 'MOD使用内訳',
             'tab_jadebox': 'JadeBox / オプション',
+            'tab_trend': '推移 (テスト)',
+            'trend_metric_runs': 'ラン数',
+            'trend_metric_players': 'プレイヤー数',
+            'trend_bucket': '区切り',
+            'bucket_week': '週',
+            'bucket_month': '月',
+            'trend_note': 'テスト実装: ランID先頭のタイムスタンプを集計した推移グラフです。縦軸はラン数（またはその期間に 1 ラン以上遊んだプレイヤー数）。未来の日付 (時計ずれ) のランは除外します。',
+            'trend_wait': 'Plotly を読み込み中...',
+            'trend_excluded': '除外した未来日付ラン',
+            'trend_summary': '{den} ラン集計・期間 {from} 〜 {to}・{buckets} 区間・除外 {ex} 件',
+            'trend_mod_head': 'MOD別累計推移 (テスト)',
+            'trend_mod_note': 'MODを選ぶと、その MOD の累計ラン数 / 累計プレイヤー数の推移を 1 本の線で表示します (期間内の累計)。複数選択で比較できます。',
+            'trend_cmetric_players': '累計プレイヤー',
+            'trend_cmetric_runs': '累計ラン',
+            'trend_from': '開始',
+            'trend_to': '終了',
+            'trend_mod_none': 'MODを選択すると累計推移を表示します',
             'label_page_size': '表示件数',
             'btn_reset': '条件をクリア',
             'cond_none': '条件なし（全ラン）',
@@ -222,6 +239,23 @@
             'tab_search': 'Run Search',
             'tab_ranking': 'MOD Usage Breakdown',
             'tab_jadebox': 'JadeBox / Options',
+            'tab_trend': 'Trend (test)',
+            'trend_metric_runs': 'Runs',
+            'trend_metric_players': 'Players',
+            'trend_bucket': 'Bucket',
+            'bucket_week': 'Week',
+            'bucket_month': 'Month',
+            'trend_note': 'Test implementation: trend graph aggregated from the timestamp at the start of each run ID. Y axis = run count (or players who played at least 1 run in the bucket). Runs with future dates (clock skew) are excluded.',
+            'trend_wait': 'Loading Plotly...',
+            'trend_excluded': 'future-dated runs excluded',
+            'trend_summary': '{den} runs, {from} to {to}, {buckets} buckets, {ex} excluded',
+            'trend_mod_head': 'Cumulative trend per MOD (test)',
+            'trend_mod_note': 'Select MODs to plot their cumulative run / player count over time (cumulative within the selected period). Multiple MODs can be compared.',
+            'trend_cmetric_players': 'Cumulative players',
+            'trend_cmetric_runs': 'Cumulative runs',
+            'trend_from': 'From',
+            'trend_to': 'To',
+            'trend_mod_none': 'Select MODs to see their cumulative trend',
             'label_page_size': 'Rows',
             'btn_reset': 'Clear filters',
             'cond_none': 'No filters (all runs)',
@@ -840,6 +874,13 @@
         rankSearch: '',
         jbScope: 'all',
         jbSelected: '',
+        trendMetric: 'runs',
+        trendBucket: 'week',
+        trendScope: 'all',
+        trendCMetric: 'players',
+        trendFrom: '',
+        trendTo: '',
+        trendMods: new Set(),
     };
 
     let master = null;
@@ -980,6 +1021,7 @@
             setMeta();
             buildStaticControls();
             buildFilterLists();
+            buildTrendModList();
             bindEvents();
             renderPresets();
             applyUrlState();
@@ -1292,6 +1334,41 @@
             state.page = 1;
             applyFilters();
         });
+        // trend (test) tab controls
+        document.querySelectorAll('input[name="md-trend-metric"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.trendMetric = event.target.value;
+                renderTrend();
+            });
+        });
+        document.querySelectorAll('input[name="md-trend-scope"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.trendScope = event.target.value;
+                renderTrend();
+            });
+        });
+        document.querySelectorAll('input[name="md-trend-cmetric"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.trendCMetric = event.target.value;
+                renderTrend();
+            });
+        });
+        $('md-trend-bucket').addEventListener('change', (event) => {
+            state.trendBucket = event.target.value;
+            renderTrend();
+        });
+        $('md-trend-from').addEventListener('change', (event) => {
+            state.trendFrom = event.target.value || '';
+            renderTrend();
+        });
+        $('md-trend-to').addEventListener('change', (event) => {
+            state.trendTo = event.target.value || '';
+            renderTrend();
+        });
+        $('md-trend-mod-search').addEventListener('input', (event) => {
+            filterCheckList($('md-trend-mod-list'), event.target.value);
+        });
+
         // "include all vanilla / MOD characters" quick toggles (OR with checklist)
         $('md-vanilla-all').addEventListener('change', (event) => {
             state.vanillaOnly = event.target.checked;
@@ -1455,6 +1532,7 @@
         });
         if (name === 'ranking') { renderRanking(); renderCharRanking(); renderImpact(); }
         if (name === 'jadebox') renderJadeBox();
+        if (name === 'trend') renderTrend();
     }
 
     function resetFilters() {
@@ -1523,6 +1601,7 @@
         renderCharRanking();
         renderJadeBox();
         renderImpact();
+        if (document.getElementById('md-tab-trend').classList.contains('active')) renderTrend();
         syncUrl(false);
     }
 
@@ -1933,6 +2012,149 @@
             </div>
         `;
         }).join('');
+    }
+
+    // ---------------------------------------------------- trend chart (test)
+    function runDate(runId) {
+        // run ids start with a UTC timestamp like 2026-12-02T23-35-39Z_...
+        if (!/^\d{4}-\d{2}-\d{2}T/.test(runId || '')) return null;
+        return runId.slice(0, 10);
+    }
+
+    function bucketKey(date, bucket) {
+        if (bucket === 'month') return date.slice(0, 7);
+        const d = new Date(date + 'T00:00:00Z');
+        d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); // Monday of the ISO week
+        return d.toISOString().slice(0, 10);
+    }
+
+    function ensurePlotDiv(el) {
+        // Plotly.react keeps pre-existing child nodes; drop placeholder text
+        // (waiting / empty messages) before the first plot is created.
+        if (!el.querySelector('.main-svg')) el.innerHTML = '';
+    }
+
+    function buildTrendModList() {
+        if (!master) return;
+        buildCheckList('md-trend-mod-list', master.mods, state.trendMods, (mod) => mod.name, {
+            meta: (mod) => `${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`,
+            searchId: 'md-trend-mod-search',
+            onChange: () => renderTrend(),
+        });
+        // highlight character-related mods like the MOD usage breakdown
+        for (const label of $('md-trend-mod-list').querySelectorAll('.md-check')) {
+            if (charModSet.has(label.querySelector('input').value)) label.classList.add('char-mod');
+        }
+    }
+
+    function renderTrend() {
+        if (!master) return;
+        const totalEl = $('md-trend-chart');
+        const modEl = $('md-trend-mod-chart');
+        if (typeof Plotly === 'undefined') {
+            const waiting = `<div class="md-empty">${esc(t('trend_wait'))}</div>`;
+            totalEl.innerHTML = waiting;
+            modEl.innerHTML = waiting;
+            return;
+        }
+        const scope = state.trendScope === 'filtered' ? filtered : runs;
+        // future dates (clock skew, e.g. year 2569) are excluded from the chart
+        const now = new Date();
+        const cutoff = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 2))
+            .toISOString().slice(0, 10);
+        const from = state.trendFrom || '';
+        const to = state.trendTo || '';
+        const stats = new Map();
+        const modStats = new Map(); // modKey -> Map(bucketKey -> {runs, players:Set})
+        let counted = 0;
+        let excluded = 0;
+        for (const run of scope) {
+            const date = runDate(run.id);
+            if (!date || date > cutoff) { excluded++; continue; }
+            if ((from && date < from) || (to && date > to)) continue;
+            const key = bucketKey(date, state.trendBucket);
+            let entry = stats.get(key);
+            if (!entry) { entry = { runs: 0, players: new Set() }; stats.set(key, entry); }
+            entry.runs++;
+            if (run.pn) entry.players.add(run.pn);
+            counted++;
+            for (const modKey of (run.m || [])) {
+                if (!state.trendMods.has(modKey)) continue;
+                let perMod = modStats.get(modKey);
+                if (!perMod) { perMod = new Map(); modStats.set(modKey, perMod); }
+                let me = perMod.get(key);
+                if (!me) { me = { runs: 0, players: new Set() }; perMod.set(key, me); }
+                me.runs++;
+                if (run.pn) me.players.add(run.pn);
+            }
+        }
+        const keys = [...stats.keys()].sort();
+        $('md-trend-summary').textContent = t('trend_summary', {
+            den: fmt(counted),
+            from: keys[0] || '-',
+            to: keys[keys.length - 1] || '-',
+            buckets: fmt(keys.length),
+            ex: fmt(excluded),
+        });
+
+        const baseLayout = {
+            margin: { l: 60, r: 20, t: 12, b: 40 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            font: { family: 'inherit', size: 11 },
+            xaxis: { type: 'date', gridcolor: '#eef2f7' },
+        };
+        const plotConfig = { responsive: true, displayModeBar: false };
+
+        // chart 1: overall runs / players per bucket
+        const yName = state.trendMetric === 'players' ? t('trend_metric_players') : t('trend_metric_runs');
+        const ys = keys.map((k) => (state.trendMetric === 'players'
+            ? stats.get(k).players.size
+            : stats.get(k).runs));
+        const trace = state.trendMetric === 'players'
+            ? { x: keys, y: ys, type: 'scatter', mode: 'lines+markers', name: yName,
+                line: { color: '#7c3aed', width: 2 }, marker: { size: 4 } }
+            : { x: keys, y: ys, type: 'bar', name: yName, marker: { color: '#2563eb' } };
+        ensurePlotDiv(totalEl);
+        Plotly.react(totalEl, [trace], {
+            ...baseLayout,
+            showlegend: false,
+            yaxis: { title: { text: yName }, gridcolor: '#eef2f7', rangefont: { size: 10 } },
+            bargap: 0,
+        }, plotConfig);
+
+        // chart 2: cumulative runs / players per selected MOD
+        if (!state.trendMods.size) {
+            // drop the plot's internal state, otherwise Plotly.react takes the
+            // "update existing plot" path on a DOM we just replaced and draws
+            // nothing after the user re-checks a MOD
+            try { Plotly.purge(modEl); } catch (e) { /* not plotted yet */ }
+            modEl.innerHTML = `<div class="md-empty">${esc(t('trend_mod_none'))}</div>`;
+            return;
+        }
+        const cName = state.trendCMetric === 'players' ? t('trend_cmetric_players') : t('trend_cmetric_runs');
+        const traces = [];
+        for (const modKey of state.trendMods) {
+            const perMod = modStats.get(modKey) || new Map();
+            let cumRuns = 0;
+            const players = new Set();
+            const y = keys.map((k) => {
+                const me = perMod.get(k);
+                if (me) {
+                    cumRuns += me.runs;
+                    for (const p of me.players) players.add(p);
+                }
+                return state.trendCMetric === 'players' ? players.size : cumRuns;
+            });
+            traces.push({ x: keys, y, type: 'scatter', mode: 'lines', name: modName(modKey) });
+        }
+        ensurePlotDiv(modEl);
+        Plotly.react(modEl, traces, {
+            ...baseLayout,
+            showlegend: true,
+            legend: { orientation: 'h', y: -0.25, font: { size: 10 } },
+            yaxis: { title: { text: cName }, gridcolor: '#eef2f7', rangefont: { size: 10 } },
+        }, plotConfig);
     }
 
     function renderImpact() {
