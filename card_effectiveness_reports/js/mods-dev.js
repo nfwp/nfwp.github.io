@@ -49,6 +49,9 @@
             'trend_from': '開始',
             'trend_to': '終了',
             'trend_mod_none': 'MODを選択すると累計推移を表示します',
+            'trend_char_head': 'キャラMOD別累計推移 (テスト)',
+            'trend_char_note': 'キャラクターを提供している MOD を選ぶと、その MOD のキャラで遊んだランの推移を 1 本の線で表示します (累計 = 期間内の累積 / 区間 = その週・月の値)。複数選択で比較できます。A/B などの別プレイヤータイプは、推定された提供元 MOD 単位でまとめられます。選択肢と凡例は MOD の GUID 表記です (ホバーで MOD 名)。※提供元 MOD が推定できなかったキャラのランは集計対象外です。',
+            'trend_char_none': 'キャラMODを選択すると累計推移を表示します',
             'label_page_size': '表示件数',
             'btn_reset': '条件をクリア',
             'cond_none': '条件なし（全ラン）',
@@ -256,6 +259,9 @@
             'trend_from': 'From',
             'trend_to': 'To',
             'trend_mod_none': 'Select MODs to see their cumulative trend',
+            'trend_char_head': 'Cumulative trend per character MOD (test)',
+            'trend_char_note': 'Select MODs that provide playable characters to plot the runs / players played with their characters (cumulative = running total within the period / per bucket = value of that week or month). Multiple MODs can be compared. A/B variants are grouped by their inferred source MOD. Checklist entries and legends show the MOD GUID (hover for the MOD name). Runs with characters whose source MOD could not be inferred are excluded.',
+            'trend_char_none': 'Select character MODs to see their cumulative trend',
             'label_page_size': 'Rows',
             'btn_reset': 'Clear filters',
             'cond_none': 'No filters (all runs)',
@@ -881,6 +887,8 @@
         trendFrom: '',
         trendTo: '',
         trendMods: new Set(),
+        trendCharMods: new Set(),
+        trendCharCMetric: 'players',
     };
 
     let master = null;
@@ -895,6 +903,11 @@
         'CirnoA', 'CirnoB', 'KoishiA', 'KoishiB',
     ]);
     let charPlayerCount = new Map(); // character id -> number of players who ever played it
+    // Character -> inferred source MOD (pipeline: options.characters[].src_guid).
+    // Used by the per-character-MOD cumulative trend chart: A/B variants of the
+    // same character MOD are grouped under one source MOD GUID.
+    let charSrcMap = new Map();      // character id -> source MOD GUID
+    let charModItems = [];           // [{id: guid, name: srcName, n: total runs}] sorted by n desc
     // Effective character filter for the current applyFilters() pass: the
     // character checklist plus the quick toggles, all OR-ed together.
     // null = no character restriction.
@@ -1018,10 +1031,30 @@
                 .filter((mod) => CHAR_MOD_RE.test(`${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`))
                 .map((mod) => mod.id));
 
+            // group mod characters by their inferred source MOD (vanilla chars
+            // and chars without a source are not selectable in the trend chart)
+            charSrcMap = new Map();
+            const charByGuid = new Map(); // guid -> {name, n}
+            for (const c of (master.options.characters || [])) {
+                if (VANILLA_CHARS.has(c.id) || !c.src_guid) continue;
+                charSrcMap.set(c.id, c.src_guid);
+                const entry = charByGuid.get(c.src_guid);
+                if (entry) {
+                    entry.n += c.n || 0;
+                    if (!entry.name && c.src_name) entry.name = c.src_name;
+                } else {
+                    charByGuid.set(c.src_guid, { name: c.src_name || c.src_guid, n: c.n || 0 });
+                }
+            }
+            charModItems = [...charByGuid.entries()]
+                .map(([guid, e]) => ({ id: guid, name: e.name, n: e.n }))
+                .sort((a, b) => b.n - a.n || a.id.localeCompare(b.id, 'ja'));
+
             setMeta();
             buildStaticControls();
             buildFilterLists();
             buildTrendModList();
+            buildTrendCharList();
             bindEvents();
             renderPresets();
             applyUrlState();
@@ -1367,6 +1400,15 @@
         });
         $('md-trend-mod-search').addEventListener('input', (event) => {
             filterCheckList($('md-trend-mod-list'), event.target.value);
+        });
+        document.querySelectorAll('input[name="md-trend-char-cmetric"]').forEach((radio) => {
+            radio.addEventListener('change', (event) => {
+                state.trendCharCMetric = event.target.value;
+                renderTrend();
+            });
+        });
+        $('md-trend-char-search').addEventListener('input', (event) => {
+            filterCheckList($('md-trend-char-list'), event.target.value);
         });
 
         // "include all vanilla / MOD characters" quick toggles (OR with checklist)
@@ -2034,9 +2076,16 @@
         if (!el.querySelector('.main-svg')) el.innerHTML = '';
     }
 
+    // line colors for the per-MOD / per-character-MOD trend charts (Plotly's
+    // default palette). Assigned explicitly so the HTML legend below the chart
+    // can use the same colors; cycles if more than 10 MODs are selected.
+    const TREND_PALETTE = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2', '#7f7f7f', '#bcbd22', '#17becf'];
+
     function buildTrendModList() {
         if (!master) return;
-        buildCheckList('md-trend-mod-list', master.mods, state.trendMods, (mod) => mod.name, {
+        // visible label is the full GUID (user preference); the human-readable
+        // MOD name stays in the search meta / tooltip
+        buildCheckList('md-trend-mod-list', master.mods, state.trendMods, (mod) => mod.guid || mod.name, {
             meta: (mod) => `${mod.name} ${mod.guid} ${(mod.aliases || []).join(' ')}`,
             searchId: 'md-trend-mod-search',
             onChange: () => renderTrend(),
@@ -2047,14 +2096,27 @@
         }
     }
 
+    function buildTrendCharList() {
+        if (!master) return;
+        // visible label is the full GUID (user preference); the human-readable
+        // MOD name stays in the search meta / tooltip
+        buildCheckList('md-trend-char-list', charModItems, state.trendCharMods, (item) => item.id, {
+            meta: (item) => `${item.name} ${item.id}`,
+            searchId: 'md-trend-char-search',
+            onChange: () => renderTrend(),
+        });
+    }
+
     function renderTrend() {
         if (!master) return;
         const totalEl = $('md-trend-chart');
         const modEl = $('md-trend-mod-chart');
+        const charEl = $('md-trend-char-chart');
         if (typeof Plotly === 'undefined') {
             const waiting = `<div class="md-empty">${esc(t('trend_wait'))}</div>`;
             totalEl.innerHTML = waiting;
             modEl.innerHTML = waiting;
+            charEl.innerHTML = waiting;
             return;
         }
         const scope = state.trendScope === 'filtered' ? filtered : runs;
@@ -2066,6 +2128,7 @@
         const to = state.trendTo || '';
         const stats = new Map();
         const modStats = new Map(); // modKey -> Map(bucketKey -> {runs, players:Set})
+        const charStats = new Map(); // srcGuid -> Map(bucketKey -> {runs, players:Set})
         let counted = 0;
         let excluded = 0;
         for (const run of scope) {
@@ -2086,6 +2149,15 @@
                 if (!me) { me = { runs: 0, players: new Set() }; perMod.set(key, me); }
                 me.runs++;
                 if (run.pn) me.players.add(run.pn);
+            }
+            const srcGuid = charSrcMap.get(run.c);
+            if (srcGuid && state.trendCharMods.has(srcGuid)) {
+                let perChar = charStats.get(srcGuid);
+                if (!perChar) { perChar = new Map(); charStats.set(srcGuid, perChar); }
+                let ce = perChar.get(key);
+                if (!ce) { ce = { runs: 0, players: new Set() }; perChar.set(key, ce); }
+                ce.runs++;
+                if (run.pn) ce.players.add(run.pn);
             }
         }
         const keys = [...stats.keys()].sort();
@@ -2129,31 +2201,87 @@
             // "update existing plot" path on a DOM we just replaced and draws
             // nothing after the user re-checks a MOD
             try { Plotly.purge(modEl); } catch (e) { /* not plotted yet */ }
+            $('md-trend-mod-legend').innerHTML = '';
             modEl.innerHTML = `<div class="md-empty">${esc(t('trend_mod_none'))}</div>`;
+        } else {
+            const cName = state.trendCMetric === 'players' ? t('trend_cmetric_players') : t('trend_cmetric_runs');
+            const traces = [];
+            let idx = 0;
+            for (const modKey of state.trendMods) {
+                const perMod = modStats.get(modKey) || new Map();
+                let cumRuns = 0;
+                const players = new Set();
+                const y = keys.map((k) => {
+                    const me = perMod.get(k);
+                    if (me) {
+                        cumRuns += me.runs;
+                        for (const p of me.players) players.add(p);
+                    }
+                    return state.trendCMetric === 'players' ? players.size : cumRuns;
+                });
+                const color = TREND_PALETTE[idx % TREND_PALETTE.length];
+                traces.push({ x: keys, y, type: 'scatter', mode: 'lines', name: modMap.get(modKey)?.guid || modName(modKey), line: { color, width: 2 } });
+                idx++;
+            }
+            // HTML legend (flex-wrap) instead of the Plotly legend, which
+            // overlaps when several long GUIDs are selected
+            $('md-trend-mod-legend').innerHTML = traces.map((tr) => `
+                <span class="md-leg-item"><span class="md-leg-swatch" style="background:${tr.line.color}"></span>${esc(tr.name)}</span>`).join('');
+            ensurePlotDiv(modEl);
+            Plotly.react(modEl, traces, {
+                ...baseLayout,
+                showlegend: false,
+                yaxis: { title: { text: cName }, gridcolor: '#eef2f7', rangefont: { size: 10 } },
+            }, plotConfig);
+        }
+
+        // chart 3: runs / players per selected character MOD, cumulative or
+        // per bucket (runs are grouped by the character's inferred source MOD)
+        if (!state.trendCharMods.size) {
+            try { Plotly.purge(charEl); } catch (e) { /* not plotted yet */ }
+            $('md-trend-char-legend').innerHTML = '';
+            charEl.innerHTML = `<div class="md-empty">${esc(t('trend_char_none'))}</div>`;
             return;
         }
-        const cName = state.trendCMetric === 'players' ? t('trend_cmetric_players') : t('trend_cmetric_runs');
-        const traces = [];
-        for (const modKey of state.trendMods) {
-            const perMod = modStats.get(modKey) || new Map();
+        const cMetric = state.trendCharCMetric;
+        const charCName = cMetric === 'players' ? t('trend_cmetric_players')
+            : cMetric === 'runs' ? t('trend_cmetric_runs')
+            : cMetric === 'bucket_players' ? t('trend_metric_players')
+            : t('trend_metric_runs');
+        const charTraces = [];
+        let cIdx = 0;
+        for (const guid of state.trendCharMods) {
+            const perChar = charStats.get(guid) || new Map();
             let cumRuns = 0;
             const players = new Set();
             const y = keys.map((k) => {
-                const me = perMod.get(k);
-                if (me) {
-                    cumRuns += me.runs;
-                    for (const p of me.players) players.add(p);
+                const ce = perChar.get(k);
+                if (cMetric === 'bucket_runs') return ce ? ce.runs : 0;
+                if (cMetric === 'bucket_players') return ce ? ce.players.size : 0;
+                if (ce) {
+                    cumRuns += ce.runs;
+                    for (const p of ce.players) players.add(p);
                 }
-                return state.trendCMetric === 'players' ? players.size : cumRuns;
+                return cMetric === 'players' ? players.size : cumRuns;
             });
-            traces.push({ x: keys, y, type: 'scatter', mode: 'lines', name: modName(modKey) });
+            const color = TREND_PALETTE[cIdx % TREND_PALETTE.length];
+            charTraces.push({
+                x: keys, y, type: 'scatter',
+                mode: cMetric.startsWith('bucket_') ? 'lines+markers' : 'lines',
+                name: guid, // full GUID as the trace label (user preference)
+                line: { color, width: 2 },
+            });
+            cIdx++;
         }
-        ensurePlotDiv(modEl);
-        Plotly.react(modEl, traces, {
+        // HTML legend (flex-wrap) instead of the Plotly legend, which
+        // overlaps when several long GUIDs are selected
+        $('md-trend-char-legend').innerHTML = charTraces.map((tr) => `
+            <span class="md-leg-item"><span class="md-leg-swatch" style="background:${tr.line.color}"></span>${esc(tr.name)}</span>`).join('');
+        ensurePlotDiv(charEl);
+        Plotly.react(charEl, charTraces, {
             ...baseLayout,
-            showlegend: true,
-            legend: { orientation: 'h', y: -0.25, font: { size: 10 } },
-            yaxis: { title: { text: cName }, gridcolor: '#eef2f7', rangefont: { size: 10 } },
+            showlegend: false,
+            yaxis: { title: { text: charCName }, gridcolor: '#eef2f7', rangefont: { size: 10 } },
         }, plotConfig);
     }
 

@@ -4,7 +4,7 @@
 <div class="tendency-text">
 <ul>
 <li><strong>休憩（回復）を選択した時の平均HP</strong>: 40.6 (中央値: 41.0, N=171)</li>
-<li><strong>カード強化を選択した時の平均HP</strong>: 58.9 (中央値: 62.0, N=1627)</li>
+<li><strong>カード強化を選択した時の平均HP</strong>: 58.9 (中央値: 62.0, N=1630)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -19,15 +19,15 @@
 <li>昇天脚: 149回</li>
 <li>弾幕対決: 118回</li>
 <li>聖地巡礼: 82回</li>
+<li>陰陽宝玉: 69回</li>
 <li>住吉三神: 68回</li>
-<li>陰陽宝玉: 68回</li>
 <li>満月の咆哮: 64回</li>
 <li>紅内勁: 61回</li>
 <li>浄化活動: 43回</li>
 </ul></div>
 <div class="column"><ul>
 <li>自由自在: 41回</li>
-<li>護身の霊符: 37回</li>
+<li>護身の霊符: 38回</li>
 <li>龍殺陣: 36回</li>
 <li>ホーミングアミュレット: 29回</li>
 <li>常置陣: 28回</li>
@@ -40,8 +40,8 @@
 </div>
 <h3>2. エリートマスへの挑戦傾向</h3>
 <ul>
-<li><strong>エリート挑戦時の平均HP</strong>: 56.3 (中央値: 59.0, N=1054)</li>
-<li><strong>通常戦闘選択時の平均HP</strong>: 62.9 (中央値: 69.0, N=2894)</li>
+<li><strong>エリート挑戦時の平均HP</strong>: 56.3 (中央値: 59.0, N=1056)</li>
+<li><strong>通常戦闘選択時の平均HP</strong>: 62.9 (中央値: 69.0, N=2900)</li>
 </ul>
 <h4>2.1 Act 1 エリート挑戦・影響度カード分析 (Top 40)</h4>
 <p>カードの所持・非所持がエリートマスへの挑戦率に与える影響をスコア化しました。スコアが高いほど、そのカードがエリート挑戦を後押ししていることを示します。サンプル数が少ないカードの影響度は補正されています。<br>また、Act1エリート戦でのパフォーマンスにおいて、<strong>攻撃偏差値が60以上<strong>、または<strong>合計値が110以上<strong>のカードは、<strong>背景色と🔥アイコン<strong>で強調表示されます。</p>
@@ -79,7 +79,7 @@
 </tr>
 <tr>
 <td>厄祓い</td>
-<td style='text-align: right;'>+23.83</td>
+<td style='text-align: right;'>+23.84</td>
 <td style='text-align: right;'>49.4%</td>
 <td style='text-align: right;'>25.6%</td>
 <td style='text-align: right;'>180</td>
@@ -99,7 +99,7 @@
 </tr>
 <tr>
 <td>明珠暗投</td>
-<td style='text-align: right;'>+22.91</td>
+<td style='text-align: right;'>+22.92</td>
 <td style='text-align: right;'>49.0%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>102</td>
@@ -117,16 +117,6 @@
 <td style='text-align: right;'>44.1</td>
 <td style='text-align: right;'>98.3</td>
 </tr>
-<tr>
-<td>陰陽宝玉</td>
-<td style='text-align: right;'>+21.85</td>
-<td style='text-align: right;'>46.2%</td>
-<td style='text-align: right;'>24.4%</td>
-<td style='text-align: right;'>422</td>
-<td style='text-align: right;'>42.5</td>
-<td style='text-align: right;'>62.3</td>
-<td style='text-align: right;'>104.9</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 🌀 嫉妬</strong></td>
 <td style='text-align: right;'>+21.82</td>
@@ -143,19 +133,9 @@
 <td style='text-align: right;'>47.7%</td>
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>151</td>
-<td style='text-align: right;'>38.7</td>
+<td style='text-align: right;'>38.2</td>
 <td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'>92.6</td>
-</tr>
-<tr>
-<td>護身の霊符</td>
-<td style='text-align: right;'>+21.80</td>
-<td style='text-align: right;'>46.9%</td>
-<td style='text-align: right;'>25.1%</td>
-<td style='text-align: right;'>290</td>
-<td style='text-align: right;'>40.4</td>
-<td style='text-align: right;'>61.8</td>
-<td style='text-align: right;'>102.2</td>
+<td style='text-align: right;'>92.1</td>
 </tr>
 <tr>
 <td>桜の舞</td>
@@ -176,6 +156,16 @@
 <td style='text-align: right;'>50.1</td>
 <td style='text-align: right;'>37.7</td>
 <td style='text-align: right;'>87.8</td>
+</tr>
+<tr>
+<td>護身の霊符</td>
+<td style='text-align: right;'>+21.67</td>
+<td style='text-align: right;'>46.8%</td>
+<td style='text-align: right;'>25.1%</td>
+<td style='text-align: right;'>293</td>
+<td style='text-align: right;'>40.0</td>
+<td style='text-align: right;'>61.8</td>
+<td style='text-align: right;'>101.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 均衡の玉</strong></td>
@@ -198,8 +188,18 @@
 <td style='text-align: right;'>90.2</td>
 </tr>
 <tr>
+<td>陰陽宝玉</td>
+<td style='text-align: right;'>+21.57</td>
+<td style='text-align: right;'>45.9%</td>
+<td style='text-align: right;'>24.4%</td>
+<td style='text-align: right;'>429</td>
+<td style='text-align: right;'>43.2</td>
+<td style='text-align: right;'>62.3</td>
+<td style='text-align: right;'>105.5</td>
+</tr>
+<tr>
 <td>鬼気怒濤</td>
-<td style='text-align: right;'>+21.50</td>
+<td style='text-align: right;'>+21.51</td>
 <td style='text-align: right;'>47.8%</td>
 <td style='text-align: right;'>26.3%</td>
 <td style='text-align: right;'>69</td>
@@ -224,8 +224,8 @@
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>55</td>
 <td style='text-align: right;'>48.6</td>
-<td style='text-align: right;'>47.6</td>
-<td style='text-align: right;'>96.3</td>
+<td style='text-align: right;'>47.4</td>
+<td style='text-align: right;'>96.0</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 龍殺陣</strong></td>
@@ -253,9 +253,9 @@
 <td style='text-align: right;'>51.5%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>33</td>
-<td style='text-align: right;'>46.3</td>
 <td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>92.9</td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>93.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 博麗縁日</strong></td>
@@ -269,7 +269,7 @@
 </tr>
 <tr>
 <td>紅内勁</td>
-<td style='text-align: right;'>+19.77</td>
+<td style='text-align: right;'>+19.78</td>
 <td style='text-align: right;'>45.3%</td>
 <td style='text-align: right;'>25.5%</td>
 <td style='text-align: right;'>234</td>
@@ -303,13 +303,13 @@
 <td style='text-align: right;'>45.1%</td>
 <td style='text-align: right;'>25.5%</td>
 <td style='text-align: right;'>237</td>
-<td style='text-align: right;'>40.0</td>
+<td style='text-align: right;'>39.6</td>
 <td style='text-align: right;'>60.4</td>
-<td style='text-align: right;'>100.4</td>
+<td style='text-align: right;'>100.0</td>
 </tr>
 <tr>
 <td>開運御札</td>
-<td style='text-align: right;'>+19.08</td>
+<td style='text-align: right;'>+19.09</td>
 <td style='text-align: right;'>44.6%</td>
 <td style='text-align: right;'>25.5%</td>
 <td style='text-align: right;'>249</td>
@@ -349,10 +349,10 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 作戦姿勢</strong></td>
-<td style='text-align: right;'>+18.72</td>
-<td style='text-align: right;'>44.2%</td>
+<td style='text-align: right;'>+18.83</td>
+<td style='text-align: right;'>44.3%</td>
 <td style='text-align: right;'>25.5%</td>
-<td style='text-align: right;'>251</td>
+<td style='text-align: right;'>255</td>
 <td style='text-align: right;'>52.9</td>
 <td style='text-align: right;'>58.1</td>
 <td style='text-align: right;'><strong><span style='color: red;'>111.0</span></strong></td>
@@ -449,7 +449,7 @@
 </tr>
 <tr>
 <td>埴輪の造形</td>
-<td style='text-align: right;'>+18.20</td>
+<td style='text-align: right;'>+18.21</td>
 <td style='text-align: right;'>44.6%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>56</td>
@@ -463,7 +463,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>ショップ訪問時の平均所持金</strong>: 170.6 (中央値: 154.0, N=445)</li>
+<li><strong>ショップ訪問時の平均所持金</strong>: 170.3 (中央値: 154.0, N=446)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -473,7 +473,7 @@
 
 <div class="shop-tendency-container">
 <div class="shop-tendency-column">
-<h4>所持金 0～150円 の場合 (N=210)</h4>
+<h4>所持金 0～150円 の場合 (N=211)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> よく購入されるカード Top 20
@@ -491,13 +491,13 @@
 <li><span class="text-purchase">紅内勁</span>: 4回</li>
 <li><span class="text-purchase">住吉三神</span>: 4回</li>
 <li><span class="text-purchase">二重大結界</span>: 4回</li>
+<li><span class="text-purchase">作戦姿勢</span>: 3回</li>
 <li><span class="text-purchase">🧰 缶詰</span>: 2回</li>
 <li><span class="text-purchase">境界遊行</span>: 2回</li>
 <li><span class="text-purchase">厄祓い</span>: 2回</li>
 <li><span class="text-purchase">開運御札</span>: 2回</li>
 <li><span class="text-purchase">護身の霊符</span>: 2回</li>
 <li><span class="text-purchase">魔浄閃結</span>: 2回</li>
-<li><span class="text-purchase">亜空点穴</span>: 2回</li>
 </ul>
 </div>
 <div class="shop-item-sub-column">

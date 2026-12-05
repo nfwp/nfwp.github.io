@@ -4,7 +4,7 @@
 <div class="tendency-text">
 <ul>
 <li><strong>Average HP when Resting</strong>: 35.1 (Median: 32.0, N=109)</li>
-<li><strong>Average HP when Upgrading</strong>: 53.1 (Median: 54.0, N=757)</li>
+<li><strong>Average HP when Upgrading</strong>: 53.1 (Median: 54.0, N=756)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -15,9 +15,9 @@
 <div class="two-column-container">
 <div class="column"><ul>
 <li>Blizzard: 84</li>
-<li>Tiny Glacier: 74</li>
+<li>Tiny Glacier: 73</li>
 <li>Careful Deliberation: 44</li>
-<li>Fairy On Ice: 40</li>
+<li>Fairy On Ice: 41</li>
 <li>Call on Friends: 39</li>
 <li>Frozen Specimen: 37</li>
 <li>Ice Barrier: 31</li>
@@ -33,8 +33,8 @@
 <li>Letty, Winter Embodied: 18</li>
 <li>Riptide: 17</li>
 <li>Ice Lance: 17</li>
-<li>On Thin Ice: 14</li>
 <li>Sakura-Colored Sea: 14</li>
+<li>On Thin Ice: 13</li>
 <li>Refreshing Breeze: 13</li>
 </ul></div>
 </div>
@@ -88,13 +88,13 @@
 </tr>
 <tr>
 <td>Fairy On Ice</td>
-<td style='text-align: right;'>+23.42</td>
-<td style='text-align: right;'>48.6%</td>
+<td style='text-align: right;'>+23.49</td>
+<td style='text-align: right;'>48.7%</td>
 <td style='text-align: right;'>25.2%</td>
-<td style='text-align: right;'>185</td>
-<td style='text-align: right;'>37.4</td>
+<td style='text-align: right;'>189</td>
+<td style='text-align: right;'>36.7</td>
 <td style='text-align: right;'>59.4</td>
-<td style='text-align: right;'>96.8</td>
+<td style='text-align: right;'>96.2</td>
 </tr>
 <tr>
 <td>Cool Entrance</td>
@@ -103,8 +103,8 @@
 <td style='text-align: right;'>25.9%</td>
 <td style='text-align: right;'>121</td>
 <td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'>43.7</td>
-<td style='text-align: right;'>97.4</td>
+<td style='text-align: right;'>44.0</td>
+<td style='text-align: right;'>97.7</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Ballistic Shield</strong></td>
@@ -116,25 +116,45 @@
 <td style='text-align: right;'>61.4</td>
 <td style='text-align: right;'><strong><span style='color: red;'>131.4</span></strong></td>
 </tr>
-<tr>
-<td>Careful Deliberation</td>
-<td style='text-align: right;'>+22.46</td>
-<td style='text-align: right;'>47.2%</td>
-<td style='text-align: right;'>24.7%</td>
-<td style='text-align: right;'>246</td>
-<td style='text-align: right;'>47.5</td>
-<td style='text-align: right;'>49.3</td>
-<td style='text-align: right;'>96.8</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Sweet Sweet Potato</strong></td>
 <td style='text-align: right;'>+22.35</td>
 <td style='text-align: right;'>49.0%</td>
 <td style='text-align: right;'>26.7%</td>
 <td style='text-align: right;'>51</td>
-<td style='text-align: right;'>43.7</td>
+<td style='text-align: right;'>44.0</td>
 <td style='text-align: right;'>66.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.9</span></strong></td>
+</tr>
+<tr>
+<td>Careful Deliberation</td>
+<td style='text-align: right;'>+21.85</td>
+<td style='text-align: right;'>46.6%</td>
+<td style='text-align: right;'>24.7%</td>
+<td style='text-align: right;'>249</td>
+<td style='text-align: right;'>47.5</td>
+<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>96.8</td>
+</tr>
+<tr>
+<td>Frozen Specimen</td>
+<td style='text-align: right;'>+21.64</td>
+<td style='text-align: right;'>46.8%</td>
+<td style='text-align: right;'>25.2%</td>
+<td style='text-align: right;'>205</td>
+<td style='text-align: right;'>51.0</td>
+<td style='text-align: right;'>43.3</td>
+<td style='text-align: right;'>94.4</td>
+</tr>
+<tr>
+<td>Daiyousei, Lively Assistant</td>
+<td style='text-align: right;'>+21.34</td>
+<td style='text-align: right;'>47.3%</td>
+<td style='text-align: right;'>25.9%</td>
+<td style='text-align: right;'>129</td>
+<td style='text-align: right;'>40.1</td>
+<td style='text-align: right;'>51.6</td>
+<td style='text-align: right;'>91.7</td>
 </tr>
 <tr>
 <td>Panoramic Shot</td>
@@ -142,29 +162,19 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>26.7%</td>
 <td style='text-align: right;'>42</td>
-<td style='text-align: right;'>36.7</td>
+<td style='text-align: right;'>37.4</td>
 <td style='text-align: right;'>42.6</td>
-<td style='text-align: right;'>79.3</td>
+<td style='text-align: right;'>80.0</td>
 </tr>
-<tr>
-<td>Frozen Specimen</td>
-<td style='text-align: right;'>+21.29</td>
-<td style='text-align: right;'>46.5%</td>
-<td style='text-align: right;'>25.2%</td>
-<td style='text-align: right;'>202</td>
-<td style='text-align: right;'>51.6</td>
-<td style='text-align: right;'>43.0</td>
-<td style='text-align: right;'>94.6</td>
-</tr>
-<tr>
-<td>Daiyousei, Lively Assistant</td>
-<td style='text-align: right;'>+21.21</td>
-<td style='text-align: right;'>47.2%</td>
-<td style='text-align: right;'>26.0%</td>
-<td style='text-align: right;'>125</td>
-<td style='text-align: right;'>40.6</td>
-<td style='text-align: right;'>50.4</td>
-<td style='text-align: right;'>91.0</td>
+<tr class="specialist-row">
+<td><strong>🔥 Tiny Glacier</strong></td>
+<td style='text-align: right;'>+20.82</td>
+<td style='text-align: right;'>44.5%</td>
+<td style='text-align: right;'>23.7%</td>
+<td style='text-align: right;'>373</td>
+<td style='text-align: right;'><strong><span style='color: red;'>60.9</span></strong></td>
+<td style='text-align: right;'>53.7</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.6</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Daiyousei, Snowcone Assistant</strong></td>
@@ -176,15 +186,15 @@
 <td style='text-align: right;'>46.0</td>
 <td style='text-align: right;'>109.3</td>
 </tr>
-<tr class="specialist-row">
-<td><strong>🔥 Tiny Glacier</strong></td>
-<td style='text-align: right;'>+20.55</td>
-<td style='text-align: right;'>44.3%</td>
-<td style='text-align: right;'>23.7%</td>
-<td style='text-align: right;'>375</td>
-<td style='text-align: right;'><strong><span style='color: red;'>60.9</span></strong></td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.6</span></strong></td>
+<tr>
+<td>On Thin Ice</td>
+<td style='text-align: right;'>+20.09</td>
+<td style='text-align: right;'>46.3%</td>
+<td style='text-align: right;'>26.2%</td>
+<td style='text-align: right;'>108</td>
+<td style='text-align: right;'>57.0</td>
+<td style='text-align: right;'>39.6</td>
+<td style='text-align: right;'>96.6</td>
 </tr>
 <tr>
 <td>Refreshing Breeze</td>
@@ -213,18 +223,8 @@
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>273</td>
 <td style='text-align: right;'>41.8</td>
-<td style='text-align: right;'>52.2</td>
-<td style='text-align: right;'>94.0</td>
-</tr>
-<tr>
-<td>On Thin Ice</td>
-<td style='text-align: right;'>+19.84</td>
-<td style='text-align: right;'>46.0%</td>
-<td style='text-align: right;'>26.2%</td>
-<td style='text-align: right;'>113</td>
-<td style='text-align: right;'>57.0</td>
-<td style='text-align: right;'>42.2</td>
-<td style='text-align: right;'>99.2</td>
+<td style='text-align: right;'>51.9</td>
+<td style='text-align: right;'>93.7</td>
 </tr>
 <tr>
 <td>The Reclusive Sage</td>
@@ -232,19 +232,19 @@
 <td style='text-align: right;'>57.1%</td>
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>21</td>
-<td style='text-align: right;'>48.4</td>
+<td style='text-align: right;'>48.1</td>
 <td style='text-align: right;'>60.9</td>
-<td style='text-align: right;'>109.3</td>
+<td style='text-align: right;'>109.0</td>
 </tr>
 <tr>
 <td>Larva, God of Evernight</td>
-<td style='text-align: right;'>+19.47</td>
-<td style='text-align: right;'>44.3%</td>
+<td style='text-align: right;'>+19.51</td>
+<td style='text-align: right;'>44.4%</td>
 <td style='text-align: right;'>24.8%</td>
-<td style='text-align: right;'>271</td>
+<td style='text-align: right;'>266</td>
 <td style='text-align: right;'>42.2</td>
-<td style='text-align: right;'>39.6</td>
-<td style='text-align: right;'>81.8</td>
+<td style='text-align: right;'>38.0</td>
+<td style='text-align: right;'>80.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Flashlight</strong></td>
@@ -263,8 +263,8 @@
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>74</td>
 <td style='text-align: right;'>41.4</td>
-<td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>84.8</td>
+<td style='text-align: right;'>43.7</td>
+<td style='text-align: right;'>85.1</td>
 </tr>
 <tr>
 <td>In Plain Sight</td>
@@ -272,9 +272,9 @@
 <td style='text-align: right;'>45.7%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>94</td>
-<td style='text-align: right;'>49.0</td>
+<td style='text-align: right;'>48.7</td>
 <td style='text-align: right;'>48.4</td>
-<td style='text-align: right;'>97.4</td>
+<td style='text-align: right;'>97.1</td>
 </tr>
 <tr>
 <td>Call on Friends</td>
@@ -292,9 +292,9 @@
 <td style='text-align: right;'>45.0%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>131</td>
-<td style='text-align: right;'>45.1</td>
+<td style='text-align: right;'>45.4</td>
 <td style='text-align: right;'>47.5</td>
-<td style='text-align: right;'>92.6</td>
+<td style='text-align: right;'>92.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Fairy Intellect</strong></td>
@@ -302,9 +302,9 @@
 <td style='text-align: right;'>45.2%</td>
 <td style='text-align: right;'>26.6%</td>
 <td style='text-align: right;'>73</td>
-<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>55.3</td>
 <td style='text-align: right;'>57.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.3</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>112.7</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Blizzard</strong></td>
@@ -337,24 +337,14 @@
 <td style='text-align: right;'>109.3</td>
 </tr>
 <tr>
-<td>Frozen Matrix</td>
-<td style='text-align: right;'>+18.51</td>
-<td style='text-align: right;'>47.5%</td>
-<td style='text-align: right;'>26.8%</td>
-<td style='text-align: right;'>40</td>
-<td style='text-align: right;'>34.2</td>
-<td style='text-align: right;'>44.0</td>
-<td style='text-align: right;'>78.3</td>
-</tr>
-<tr>
 <td>Kasumi, Mansion Maid</td>
 <td style='text-align: right;'>+18.31</td>
 <td style='text-align: right;'>43.4%</td>
 <td style='text-align: right;'>25.1%</td>
 <td style='text-align: right;'>251</td>
-<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>49.0</td>
 <td style='text-align: right;'>45.4</td>
-<td style='text-align: right;'>94.7</td>
+<td style='text-align: right;'>94.4</td>
 </tr>
 <tr>
 <td>Clean Energy</td>
@@ -372,9 +362,9 @@
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>26.9%</td>
 <td style='text-align: right;'>30</td>
-<td style='text-align: right;'>42.6</td>
-<td style='text-align: right;'>54.9</td>
-<td style='text-align: right;'>97.6</td>
+<td style='text-align: right;'>43.0</td>
+<td style='text-align: right;'>55.3</td>
+<td style='text-align: right;'>98.3</td>
 </tr>
 <tr>
 <td>Summer Ice</td>
@@ -382,18 +372,28 @@
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>26.8%</td>
 <td style='text-align: right;'>38</td>
-<td style='text-align: right;'>43.0</td>
+<td style='text-align: right;'>43.7</td>
 <td style='text-align: right;'>49.0</td>
-<td style='text-align: right;'>92.0</td>
+<td style='text-align: right;'>92.7</td>
+</tr>
+<tr>
+<td>Frozen Matrix</td>
+<td style='text-align: right;'>+17.28</td>
+<td style='text-align: right;'>47.2%</td>
+<td style='text-align: right;'>26.9%</td>
+<td style='text-align: right;'>36</td>
+<td style='text-align: right;'>34.2</td>
+<td style='text-align: right;'>41.4</td>
+<td style='text-align: right;'>75.7</td>
 </tr>
 <tr>
 <td>Exteeending Aaaarm</td>
-<td style='text-align: right;'>+15.87</td>
-<td style='text-align: right;'>42.4%</td>
+<td style='text-align: right;'>+16.48</td>
+<td style='text-align: right;'>43.0%</td>
 <td style='text-align: right;'>26.5%</td>
-<td style='text-align: right;'>92</td>
-<td style='text-align: right;'>48.1</td>
-<td style='text-align: right;'>34.2</td>
+<td style='text-align: right;'>86</td>
+<td style='text-align: right;'>49.3</td>
+<td style='text-align: right;'>33.1</td>
 <td style='text-align: right;'>82.4</td>
 </tr>
 <tr>
@@ -412,9 +412,9 @@
 <td style='text-align: right;'>41.3%</td>
 <td style='text-align: right;'>25.7%</td>
 <td style='text-align: right;'>206</td>
-<td style='text-align: right;'>51.0</td>
+<td style='text-align: right;'>51.3</td>
 <td style='text-align: right;'>37.4</td>
-<td style='text-align: right;'>88.4</td>
+<td style='text-align: right;'>88.7</td>
 </tr>
 <tr>
 <td>Lily White, Herald of Spring</td>
@@ -433,8 +433,8 @@
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>96</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.4</span></strong></td>
-<td style='text-align: right;'>51.6</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.0</span></strong></td>
+<td style='text-align: right;'>51.3</td>
+<td style='text-align: right;'><strong><span style='color: red;'>111.7</span></strong></td>
 </tr>
 <tr>
 <td>Swift Cool</td>
@@ -452,9 +452,9 @@
 <td style='text-align: right;'>41.3%</td>
 <td style='text-align: right;'>26.8%</td>
 <td style='text-align: right;'>63</td>
-<td style='text-align: right;'>40.1</td>
+<td style='text-align: right;'>40.6</td>
 <td style='text-align: right;'>30.0</td>
-<td style='text-align: right;'>70.1</td>
+<td style='text-align: right;'>70.6</td>
 </tr>
 </tbody>
 </table>
@@ -462,7 +462,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average money when visiting shops</strong>: 180.8 (Median: 166.0, N=356)</li>
+<li><strong>Average money when visiting shops</strong>: 180.8 (Median: 167.0, N=357)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -516,13 +516,13 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>With money in range: 151～300 Gold (N=203)</h4>
+<h4>With money in range: 151～300 Gold (N=204)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
 <ul>
-<li><span class="text-purchase">🧰 Canned Food</span>: 17</li>
 <li><span class="text-purchase">Tiny Glacier</span>: 17</li>
+<li><span class="text-purchase">🧰 Canned Food</span>: 17</li>
 <li><span class="text-purchase">Absolute Zero</span>: 17</li>
 <li><span class="text-purchase">Clean Energy</span>: 14</li>
 <li><span class="text-purchase">🧰 Ballistic Shield</span>: 13</li>
@@ -532,10 +532,10 @@
 <li><span class="text-purchase">🧰 Water Gun</span>: 8</li>
 <li><span class="text-purchase">🧰 Flashlight</span>: 8</li>
 <li><span class="text-purchase">Ice Barrier</span>: 8</li>
+<li><span class="text-purchase">Autumnal Harvest</span>: 7</li>
 <li><span class="text-purchase">Princess Undine</span>: 7</li>
 <li><span class="text-purchase">Kasumi, Mansion Maid</span>: 7</li>
 <li><span class="text-purchase">Frozen Specimen</span>: 7</li>
-<li><span class="text-purchase">Autumnal Harvest</span>: 6</li>
 <li><span class="text-purchase">Call on Friends</span>: 6</li>
 <li><span class="text-purchase">Daiyousei, Snowcone Assistant</span>: 6</li>
 <li><span class="text-purchase">Letty, Winter Embodied</span>: 5</li>
@@ -562,7 +562,7 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Removed Cards
 <ul>
-<li><span class="text-remove">Ice Shot</span>: 115</li>
+<li><span class="text-remove">Ice Shot</span>: 116</li>
 <li><span class="text-remove">Shoot</span>: 20</li>
 <li><span class="text-remove">🌀 Creeping Hunger</span>: 9</li>
 <li><span class="text-remove">Leafy Protection</span>: 7</li>

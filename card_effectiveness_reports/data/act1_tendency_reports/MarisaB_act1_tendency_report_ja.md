@@ -237,16 +237,6 @@
 <td style='text-align: right;'>61.3</td>
 <td style='text-align: right;'><strong><span style='color: red;'>114.8</span></strong></td>
 </tr>
-<tr class="specialist-row">
-<td><strong>🔥 🧰 電子ドラム</strong></td>
-<td style='text-align: right;'>+16.47</td>
-<td style='text-align: right;'>44.4%</td>
-<td style='text-align: right;'>22.0%</td>
-<td style='text-align: right;'>27</td>
-<td style='text-align: right;'>54.9</td>
-<td style='text-align: right;'>55.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
-</tr>
 <tr>
 <td>蛍光の森</td>
 <td style='text-align: right;'>+16.47</td>
@@ -256,6 +246,16 @@
 <td style='text-align: right;'>47.9</td>
 <td style='text-align: right;'>45.1</td>
 <td style='text-align: right;'>93.0</td>
+</tr>
+<tr class="specialist-row">
+<td><strong>🔥 🧰 電子ドラム</strong></td>
+<td style='text-align: right;'>+16.47</td>
+<td style='text-align: right;'>44.4%</td>
+<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>27</td>
+<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>55.7</td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
 </tr>
 <tr>
 <td>逆張り</td>
@@ -407,16 +407,6 @@
 <td style='text-align: right;'>34.9</td>
 <td style='text-align: right;'>62.6</td>
 </tr>
-<tr>
-<td>遮光</td>
-<td style='text-align: right;'>+11.74</td>
-<td style='text-align: right;'>38.5%</td>
-<td style='text-align: right;'>22.2%</td>
-<td style='text-align: right;'>26</td>
-<td style='text-align: right;'>44.3</td>
-<td style='text-align: right;'>53.5</td>
-<td style='text-align: right;'>97.8</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 レインボースターインパクト</strong></td>
 <td style='text-align: right;'>+11.74</td>
@@ -426,6 +416,16 @@
 <td style='text-align: right;'><strong><span style='color: red;'>62.6</span></strong></td>
 <td style='text-align: right;'>52.8</td>
 <td style='text-align: right;'><strong><span style='color: red;'>115.4</span></strong></td>
+</tr>
+<tr>
+<td>遮光</td>
+<td style='text-align: right;'>+11.74</td>
+<td style='text-align: right;'>38.5%</td>
+<td style='text-align: right;'>22.2%</td>
+<td style='text-align: right;'>26</td>
+<td style='text-align: right;'>44.3</td>
+<td style='text-align: right;'>53.5</td>
+<td style='text-align: right;'>97.8</td>
 </tr>
 <tr>
 <td>鳳翼天翔</td>

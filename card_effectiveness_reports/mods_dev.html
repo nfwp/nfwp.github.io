@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex,nofollow">
     <title>MOD / JadeBox 調査 (Dev)</title>
     <script defer src="https://cdn.plot.ly/plotly-2.29.1.min.js" integrity="sha384-2Awn9xf60yat/9WEC0yqxTXZqM0JxXnaCOtaiZe7Ni/pRgbf6LqjX77nxupwylby" crossorigin="anonymous"></script>
-    <link rel="stylesheet" href="css/mods-dev.css?v=10">
+    <link rel="stylesheet" href="css/mods-dev.css?v=11">
 </head>
 <body>
     <header class="md-header">
@@ -327,6 +327,22 @@
                 <span data-i18n="char_mod_legend">キャラクター関連MOD（MOD名 / GUID にキャラ名を含む）</span>
             </p>
             <div id="md-trend-mod-chart" style="height:420px"></div>
+            <div id="md-trend-mod-legend" class="md-trend-legend"></div>
+
+            <div class="md-subhead" data-i18n="trend_char_head">キャラMOD別累計推移 (テスト)</div>
+            <p class="md-note" data-i18n="trend_char_note">キャラクターを提供している MOD を選ぶと、その MOD のキャラで遊んだランの推移を 1 本の線で表示します (累計 = 期間内の累積 / 区間 = その週・月の値)。複数選択で比較できます。A/B などの別プレイヤータイプは、推定された提供元 MOD 単位でまとめられます。選択肢と凡例は MOD の GUID 表記です (ホバーで MOD 名)。※提供元 MOD が推定できなかったキャラのランは集計対象外です。</p>
+            <div class="md-toolbar">
+                <div class="md-toolbar-actions">
+                    <label><input type="radio" name="md-trend-char-cmetric" value="players" checked> <span data-i18n="trend_cmetric_players">累計プレイヤー</span></label>
+                    <label><input type="radio" name="md-trend-char-cmetric" value="runs"> <span data-i18n="trend_cmetric_runs">累計ラン</span></label>
+                    <label><input type="radio" name="md-trend-char-cmetric" value="bucket_players"> <span data-i18n="trend_metric_players">プレイヤー数</span></label>
+                    <label><input type="radio" name="md-trend-char-cmetric" value="bucket_runs"> <span data-i18n="trend_metric_runs">ラン数</span></label>
+                </div>
+            </div>
+            <input id="md-trend-char-search" class="md-input md-search" type="search" placeholder="MOD名 / GUID で検索" data-i18n-ph="ph_mod_inc">
+            <div id="md-trend-char-list" class="md-check-list md-scroll" style="max-height:190px"></div>
+            <div id="md-trend-char-chart" style="height:420px"></div>
+            <div id="md-trend-char-legend" class="md-trend-legend"></div>
         </section>
     </main>
 
@@ -336,6 +352,6 @@
         <div id="md-loading-error" class="md-error"></div>
     </div>
 
-    <script src="js/mods-dev.js?v=24"></script>
+    <script src="js/mods-dev.js?v=28"></script>
 </body>
 </html>

@@ -35,10 +35,35 @@ function renderCardPerformanceTab(char, lang) {
             updateRankingExtras();
         });
     }
+    // 攻撃δ/防御δ (P-57) データを先読みし、揃い次第 δ ランキング (旧傾向値 Top40) を再描画
+    ensureCardDeltaData().then(() => {
+        updateRankingExtras();
+    });
 }
 
 // --- 初回ピック率 / 採用ギャップ用データ (card-list.js の pick_details_{char}.json と共用) ---
 let CP_pickDetailsCache = null;   // 読み込み済み: object / 失敗: false / 未ロード: null
+
+// --- 攻撃δ / 防御δ (P-57) データ (data/card_delta_data.json・全キャラ 1 本) ---
+// build_card_delta_data.py (Step 8.5) が生成。参戦 50 以上・初期カード除外済みのカードにのみ値がある。
+// tn/td = 攻撃 (ターン) 参戦数 / 攻撃δ、hn/hd = 防御 (被弾) 参戦数 / 防御δ。
+let CP_deltaCache = null;   // 読み込み済み: { キャラ: { cardId: { tn, td, hn, hd } } } / 失敗: false / 未ロード: null
+
+function ensureCardDeltaData() {
+    if (CP_deltaCache !== null) return Promise.resolve(CP_deltaCache);
+    const vParam = (typeof DATA_VERSION !== 'undefined' && DATA_VERSION) ? `?v=${DATA_VERSION}` : `?_=${new Date().getTime()}`;
+    return fetch(`data/card_delta_data.json${vParam}`)
+        .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+        .then(j => { CP_deltaCache = j.chars || {}; return CP_deltaCache; })
+        .catch(() => { CP_deltaCache = false; return false; });
+}
+
+// 現行キャラのカード δ 行。データ未ロード / 該当なし (初期カード・参戦不足) は null
+function _getCardDelta(cardId) {
+    if (!CP_deltaCache || !CURRENT_CHAR || !cardId) return null;
+    return (CP_deltaCache[CURRENT_CHAR] || {})[cardId] || null;
+}
+
 
 function ensureCardPickDetails() {
     if (CP_pickDetailsCache !== null) return Promise.resolve(CP_pickDetailsCache);
@@ -597,14 +622,20 @@ function createHoverText(d, lang) {
 
     const safeToFixed = (val, digits) => (val != null ? val.toFixed(digits) : 'N/A');
     const safeToPercent = (val, digits) => (val != null ? (val * 100).toFixed(digits) : 'N/A');
-    const formatTendency = (val, pos, neg) => {
-        const numVal = val != null ? val : 0;
-        const color = numVal > pos ? "#2ca02c" : numVal < neg ? "#d62728" : "#333";
-        return `<span style='color:${color};font-weight:bold;'>${safeToFixed(val, 2)}</span>`;
+    // 攻撃δ/防御δ (P-57) 表示: 符号付き小数 1 桁。色は対称閾値 (既定 ±30)。値なしは N/A
+    const formatTendency = (val, pos = 30, neg = -30) => {
+        if (val == null) return '<span style="color:#64748b;">N/A</span>';
+        const color = val > pos ? "#2ca02c" : val < neg ? "#d62728" : "#333";
+        return `<span style='color:${color};font-weight:bold;'>${(val > 0 ? '+' : '') + val.toFixed(1)}</span>`;
     };
-    const star = val => {
-        const numVal = val != null ? val : 0;
-        return numVal > 0.75 ? ' ⭐' : numVal > 0.5 ? ' ☆' : '';
+    // ☆/⭐ は δ 基準の新閾値 (P-57)。分布に合わせ side 別:
+    // 攻撃 |δ| ≥ 30 = ☆ / ≥ 50 = ⭐ (57 枚 / 2 枚)、防御 |δ| ≥ 20 = ☆ / ≥ 35 = ⭐ (57 枚 / 2 枚)
+    // → 両 side とも上位 ~3.1% が ☆・~0.1% が ⭐ で対称
+    const star = (val, side) => {
+        if (val == null) return '';
+        const a = Math.abs(val);
+        const [thStar, thStar2] = (side === 'h') ? [20, 35] : [30, 50];
+        return a >= thStar2 ? ' ⭐' : a >= thStar ? ' ☆' : '';
     }
     // Pレート / 合成Pスコア (カード総選挙データ・実験的機能)。データなしは N/A
     const electionScores = (typeof ceCardScores === 'function') ? ceCardScores(d.Card_ID) : null;
@@ -618,6 +649,10 @@ function createHoverText(d, lang) {
     let turnHighlight, hpHighlight;
 
     const M = UI_TEXT.card_perf.metrics;
+    const cpDelta = _getCardDelta(sourceData.Card_ID);   // 攻撃δ/防御δ (P-57・未ロード/対象外は null)
+    // v2 では t/h オブジェクト {n, q, sh, ..., idx} に統一 (δ = t.idx / h.idx)
+    const cpDeltaTd = (cpDelta && cpDelta.t) ? cpDelta.t.idx : null;
+    const cpDeltaHd = (cpDelta && cpDelta.h) ? cpDelta.h.idx : null;
 
     if (isAggView) {
         turnPlotData = sourceData.Turn_Deviation_Situational_Values || [];
@@ -635,8 +670,8 @@ function createHoverText(d, lang) {
             <hr style='margin:5px 0;'>
             <div class="tooltip-row">
                 <span>${M.atk_tendency}:</span>
-                <span>${formatTendency(sourceData.Turn_Tendency, 0.25, -0.8)}${star(sourceData.Turn_Tendency)}
-                ${M.def_tendency}: ${formatTendency(sourceData.HP_Tendency, 0.25, -1.0)}${star(sourceData.HP_Tendency)}</span>
+                <span>${formatTendency(cpDeltaTd)}${star(cpDeltaTd, 't')}${window.MI ? MI.icon('atkd', { v: cpDeltaTd }) : ''}
+                ${M.def_tendency}: ${formatTendency(cpDeltaHd)}${star(cpDeltaHd, 'h')}${window.MI ? MI.icon('defd', { v: cpDeltaHd }) : ''}</span>
             </div>
         `;    } else {
         const S = UI_TEXT.card_perf.situation;
@@ -929,7 +964,10 @@ function updateVisuals(hoveredCardName, synergyPartners) {
 
 function createAnalysisReportsHtml(lang) {
     const cardNameCol = (lang === 'ja') ? 'Card_Name' : 'Card_Name_EN';
-    const rankableAggData = ALL_DATA.agg_data_full.filter(d => d.Turn_Tendency !== null && d.HP_Tendency !== null);
+    // P-57: 旧傾向値フィルタ (Turn_Tendency/HP_Tendency が非 null) を廃止。
+    // δ ランキングは card_delta_data.json 側のガード (参戦 50・初期カード除外) で決まる。
+    // Act4 ランキングは Turn_Act_4/HP_Act_4 のフィルタで決まるため集合を広げても影響なし。
+    const rankableAggData = ALL_DATA.agg_data_full.filter(d => d[cardNameCol]);
 
     if (!rankableAggData || rankableAggData.length === 0) {
         return `<div id='analysis-reports'><p>${UI_TEXT.common.no_data}</p></div>`;
@@ -1086,55 +1124,136 @@ function updatePrateRankings(lang) {
         tableHtml(scoreTop, UI_TEXT.card_perf.filters.pscore_label, (e) => e.score.toFixed(2), 'score') + `</div>`;
 }
 
+// --- 攻撃δ/防御δ (P-57) 補助: 分布バー / 詳細モーダル (プロトタイプ shine_demo2 準拠) ---
+
+// 分布 Q0→Q4 バー (v2.1: Q2 を中央線に固定・左 = 緑 (上振れ) 右 = 赤 (下振れ)・同縮尺)
+function _cpQbar(q, small) {
+    const SCALE = 0.85;            // 半バー幅が表す片側の質量 (これ以上は行内で縮小)
+    const HALF = 50 / SCALE;       // 質量 1.0 あたりの幅 (%)
+    let c2 = q[2] * HALF / 2;
+    let l1 = q[1] * HALF, l0 = q[0] * HALF;
+    let r3 = q[3] * HALF, r4 = q[4] * HALF;
+    const over = Math.max((c2 + l1 + l0) / 50, (c2 + r3 + r4) / 50, 1);
+    c2 /= over; l1 /= over; l0 /= over; r3 /= over; r4 /= over;
+    const parts = [
+        [0, 50 - c2 - l1 - l0, l0],
+        [1, 50 - c2 - l1, l1],
+        [2, 50 - c2, 2 * c2],
+        [3, 50 + c2, r3],
+        [4, 50 + c2 + r3, r4],
+    ];
+    const segs = parts.map(p => (p[2] <= 0 ? '' :
+        `<span class="seg cp-q${p[0]}" style="left:${p[1].toFixed(2)}%;width:${p[2].toFixed(2)}%" title="Q${p[0]}: ${(q[p[0]] * 100).toFixed(1)}%"></span>`)).join('');
+    return `<span class="cp-dist2${small ? ' sm' : ''}"><span class="track">${segs}<span class="mid"></span></span></span>`;
+}
+
+const _cpDeltaFmt = (v, digits = 1) => (v == null ? '—' : ((v > 0 ? '+' : '') + v.toFixed(digits)));
+const _cpDeltaPct = v => (v == null ? '—' : (v * 100).toFixed(1) + '%');
+
+// 詳細行 (アコーディオン展開) の hstats — P-57 v3 (ユーザー指定の 11 項目)
+function _cpDeltaStats(side, row) {
+    const L = UI_TEXT.card_list;
+    const s = row[side];
+    if (!s) return '';
+    const skew = (s.mimp != null && s.mdimp != null) ? s.mimp - s.mdimp : null;
+    return `<div class="cp-dstats">` +
+        `${L.delta_lb_shine} <b>${_cpDeltaPct(s.sh)}</b> ｜ ${L.delta_lb_idx} <b class="${s.idx > 0 ? 'up' : (s.idx < 0 ? 'dn' : '')}">${_cpDeltaFmt(s.idx)}</b>` +
+        ` ｜ ${L.delta_lb_exu} <b class="up">${_cpDeltaPct(s.exu)}</b> ｜ ${L.delta_lb_exd} <b class="dn">${_cpDeltaPct(s.exd)}</b>` +
+        ` ｜ ${L.delta_lb_pos} <b>${_cpDeltaFmt(s.pos)}</b> ｜ ${L.delta_lb_neg} <b>${s.neg == null ? '—' : _cpDeltaFmt(-s.neg)}</b>` +
+        ` ｜ ${L.delta_lb_mimp} <b class="${s.mimp > 0 ? 'up' : (s.mimp < 0 ? 'dn' : '')}">${_cpDeltaFmt(s.mimp, 2)}</b>` +
+        ` ｜ ${L.delta_lb_skew} <b class="${skew > 0 ? 'up' : (skew < 0 ? 'dn' : '')}">${_cpDeltaFmt(skew, 2)}</b>` +
+        ` ｜ ${L.delta_lb_sds} ${s.sds == null ? '—' : s.sds.toFixed(1)}pt` +
+        ` ｜ ${L.delta_lb_zero} ${(s.zero * 100).toFixed(1)}% ｜ ${L.delta_lb_n} ${s.n}</div>`;
+}
+// Top40 のカード名クリック → アコーディオン展開 (直後に詳細行を挿入/削除・委譲)
+document.addEventListener('click', e => {
+    const link = e.target.closest('.cp-delta-link');
+    if (!link || !link.dataset.cardId) return;
+    const tr = link.closest('tr');
+    if (!tr) return;
+    // 開閉トグル (直後の行が展開行 = 開いている)
+    const next = tr.nextElementSibling;
+    if (next && next.classList.contains('cp-delta-expand')) {
+        next.remove();
+        link.classList.remove('open');
+        return;
+    }
+    const tbl = tr.closest('table');
+    const side = (tbl && tbl.dataset.cpSide) || 't';
+    const dl = _getCardDelta(link.dataset.cardId);
+    if (!dl) return;
+    const ex = document.createElement('tr');
+    ex.className = 'cp-delta-expand';
+    ex.innerHTML = `<td colspan="6">${_cpDeltaStats(side, dl)}</td>`;
+    tr.after(ex);
+    link.classList.add('open');
+});
+
 function createTendencyRankingHtml(aggData, cardNameCol, lang) {
+    const L = UI_TEXT.card_list;
+    const H = cpAdoptHeaders(lang);
+    const headHtml = `<div id="tendency-ranking-report" class="analysis-section"><h3>${L.tendency_top_performers_title}</h3><p>${L.tendency_ranking_desc}</p>`;
+
+    // 攻撃δ/防御δ (P-57) データ未ロード: Loading を出し、ロード後に updateRankingExtras で再描画
+    if (!CP_deltaCache) return headHtml + `<p class="ce-ranking-loading" style="color:#64748b;">Loading...</p></div>`;
+    if (CP_deltaCache === false) return headHtml + `<p>${UI_TEXT.common.no_data}</p></div>`;
+
     const ADOPTION_RATE_THRESHOLD = 0.05;
     const baseTendencyData = aggData.filter(d => d[cardNameCol] && d.Adoption_Rate >= ADOPTION_RATE_THRESHOLD);
 
-    const attackTendencyTop20 = baseTendencyData.filter(d => d.Turn_Tendency != null).sort((a, b) => b.Turn_Tendency - a.Turn_Tendency).slice(0, 20);
-    const defenseTendencyTop20 = baseTendencyData.filter(d => d.HP_Tendency != null).sort((a, b) => b.HP_Tendency - a.HP_Tendency).slice(0, 20);
-
-    const L = UI_TEXT.card_list;
-    const M = UI_TEXT.card_perf.metrics;
-    const H = cpAdoptHeaders(lang);
-
-    // 傾向値ランキングも表形式で (# | カード名 | 傾向値 | 実質採用率 | 最終採用率)
-    const mkTable = (list, valueHeader) => {
-        const rows = list.map((d, i) => {
+    // δ データの取得: build_card_delta_data.py 側で参戦 50 以上・初期カード除外済み
+    const withDelta = baseTendencyData.map(d => ({ d, dl: _getCardDelta(d.Card_ID) })).filter(x => x.dl);
+    const fmtDelta = v => (v == null) ? 'N/A' : ((v > 0 ? '+' : '') + v.toFixed(1));
+    const tdStyle = 'padding:2px 8px; border:1px solid #e2e8f0;';
+    // 1 表 = 1 side。列: # | カード名 | 活躍率 | 指数 (δ) | 分布 Q0→Q4 | 最終採用率
+    const mkTable = (side) => {
+        const list = withDelta.filter(x => x.dl[side] != null)
+            .sort((a, b) => b.dl[side].idx - a.dl[side].idx).slice(0, 20);
+        const rows = list.map((x, i) => {
+            const d = x.d, s = x.dl[side];
             const cardName = d[cardNameCol];
             const cells = cpAdoptCells(d.Card_ID, d.Adoption_Rate);
+            const shineHint = (L.tendency_shine_hint || '')
+                .replace('{zero}', (s.zero * 100).toFixed(1))
+                .replace('{n}', s.n)
+                .replace('{sd}', s.sd == null ? '—' : s.sd.toFixed(2));
+            const qtxt = s.q.map(q => Math.round(q * 100)).join(' / ');
+            const idxColor = s.idx > 0 ? '#1a7f37' : (s.idx < 0 ? '#c0392b' : '#333');
+            const miIcon = window.MI ? MI.icon(side === 't' ? 'atkd' : 'defd') : '';
             return `<tr>` +
-                `<td style="padding:2px 8px; border:1px solid #e2e8f0; text-align:right; color:#64748b;">${i + 1}</td>` +
-                `<td style="padding:2px 8px; border:1px solid #e2e8f0; text-align:left;"><strong class="spotlight-card" data-card-name="${cardName}" style="cursor:pointer; background:none; padding:0; display:inline;">${cardName}</strong></td>` +
-                `<td style="padding:2px 8px; border:1px solid #e2e8f0; text-align:right; font-weight:bold;">${d.valueKeyVal.toFixed(2)}</td>` +
-                `<td style="padding:2px 8px; border:1px solid #e2e8f0; text-align:right;">${cells.adoptStr}</td>` +
-                `<td style="padding:2px 8px; border:1px solid #e2e8f0; text-align:right;">${cells.finalStr}</td>` +
+                `<td style="${tdStyle} text-align:right; color:#64748b;">${i + 1}</td>` +
+                `<td class="cp-delta-name-cell" style="${tdStyle} text-align:left;"><strong class="cp-delta-link" data-card-id="${d.Card_ID}" title="${(L.tendency_click_hint || '').replace(/"/g, '&quot;')}">${cardName}</strong></td>` +
+                `<td style="${tdStyle} text-align:right;" title="${shineHint}"><b>${_cpDeltaPct(s.sh)}</b></td>` +
+                `<td style="${tdStyle} text-align:right; font-weight:bold; color:${idxColor};">${fmtDelta(s.idx)}${miIcon}</td>` +
+                `<td style="${tdStyle} text-align:center;">${_cpQbar(s.q)}<div class="cp-qtext">${qtxt}</div></td>` +
+                `<td style="${tdStyle} text-align:right;">${cells.finalStr}</td>` +
                 `</tr>`;
         }).join('');
-        return `<table style="border-collapse:collapse; font-size:0.88em; background:#fff;">` +
+        return `<table data-cp-side="${side}" style="border-collapse:collapse; font-size:0.88em; background:#fff; min-width:520px;">` +
             `<tr>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">#</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9; text-align:left;">${(lang === 'ja') ? 'カード名' : 'Card'}</th>` +
-            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${valueHeader}</th>` +
-            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${H.adopt}${window.MI ? MI.icon('adopt') : ''}</th>` +
+            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_shine}</th>` +
+            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_idx}</th>` +
+            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_dist}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${H.final}${window.MI ? MI.icon('final') : ''}</th>` +
             `</tr>${rows}</table>`;
     };
-    const attackRows = attackTendencyTop20.map(d => ({ ...d, valueKeyVal: d.Turn_Tendency }));
-    const defenseRows = defenseTendencyTop20.map(d => ({ ...d, valueKeyVal: d.HP_Tendency }));
-    const attackTable = mkTable(attackRows, M.atk_tendency);
-    const defenseTable = mkTable(defenseRows, M.def_tendency);
+    const attackTable = mkTable('t');
+    const defenseTable = mkTable('h');
 
     return `
-        <div id="tendency-ranking-report" class="analysis-section">
-            <h3>${L.tendency_top_performers_title}</h3>
-            <p>${L.tendency_ranking_desc}</p>
+        ${headHtml}
+            <div style="font-size:11.5px; color:#64748b; margin:0 0 6px;">
+                ${L.tendency_dist_note} ｜ <b>${L.tendency_click_hint}</b>
+            </div>
             <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
                 <div style="flex: 1; min-width: 300px;">
-                    <h4>${L.attack_tendency_top_10_title}</h4>
+                    <h4>${L.attack_tendency_top_10_title}${window.MI ? MI.icon('atkd') : ''}</h4>
                     ${attackTable}
                 </div>
                 <div style="flex: 1; min-width: 300px;">
-                    <h4>${L.defense_tendency_top_10_title}</h4>
+                    <h4>${L.defense_tendency_top_10_title}${window.MI ? MI.icon('defd') : ''}</h4>
                     ${defenseTable}
                 </div>
             </div>

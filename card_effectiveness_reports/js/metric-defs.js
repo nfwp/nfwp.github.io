@@ -29,6 +29,8 @@ window.METRIC_DEFS = {
     atk:      { anchor: 'sec-hover' },          // 攻撃性能
     defperf:  { anchor: 'sec-hover' },          // 防御性能
     perf:     { anchor: 'sec-filters' },        // 性能 (攻撃性能 + 防御性能)
+    atkd:     { anchor: 'sec-hover' },          // 攻撃δ (Cliff's δ・ターン短縮)
+    defd:     { anchor: 'sec-hover' },          // 防御δ (Cliff's δ・被弾削減)
     stab:     { anchor: 'sec-hover' },          // 安定度
     gap:      { anchor: 'sec-hover' },          // 採用ギャップ係数
     sample:   { anchor: 'sec-cardlist' },       // サンプルラン

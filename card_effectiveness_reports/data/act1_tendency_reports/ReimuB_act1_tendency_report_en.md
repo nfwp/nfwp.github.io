@@ -237,16 +237,6 @@
 <td style='text-align: right;'>99.4</td>
 </tr>
 <tr>
-<td>Hakurei Illusion</td>
-<td style='text-align: right;'>+19.61</td>
-<td style='text-align: right;'>52.0%</td>
-<td style='text-align: right;'>24.3%</td>
-<td style='text-align: right;'>25</td>
-<td style='text-align: right;'>53.1</td>
-<td style='text-align: right;'>46.3</td>
-<td style='text-align: right;'>99.5</td>
-</tr>
-<tr>
 <td>🧰 Water Gun</td>
 <td style='text-align: right;'>+19.61</td>
 <td style='text-align: right;'>52.0%</td>
@@ -255,6 +245,16 @@
 <td style='text-align: right;'>38.4</td>
 <td style='text-align: right;'>64.7</td>
 <td style='text-align: right;'>103.0</td>
+</tr>
+<tr>
+<td>Hakurei Illusion</td>
+<td style='text-align: right;'>+19.61</td>
+<td style='text-align: right;'>52.0%</td>
+<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>25</td>
+<td style='text-align: right;'>53.1</td>
+<td style='text-align: right;'>46.3</td>
+<td style='text-align: right;'>99.5</td>
 </tr>
 <tr>
 <td>Fleeting Fantasy</td>
@@ -336,16 +336,6 @@
 <td style='text-align: right;'>41.4</td>
 <td style='text-align: right;'>80.7</td>
 </tr>
-<tr>
-<td>Talisman of Dreams</td>
-<td style='text-align: right;'>+17.83</td>
-<td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>41</td>
-<td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>32.6</td>
-<td style='text-align: right;'>86.8</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Tranquility</strong></td>
 <td style='text-align: right;'>+17.83</td>
@@ -355,6 +345,16 @@
 <td style='text-align: right;'>49.5</td>
 <td style='text-align: right;'>63.9</td>
 <td style='text-align: right;'><strong><span style='color: red;'>113.4</span></strong></td>
+</tr>
+<tr>
+<td>Talisman of Dreams</td>
+<td style='text-align: right;'>+17.83</td>
+<td style='text-align: right;'>43.9%</td>
+<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>41</td>
+<td style='text-align: right;'>54.2</td>
+<td style='text-align: right;'>32.6</td>
+<td style='text-align: right;'>86.8</td>
 </tr>
 <tr>
 <td>Crimson Energy Release</td>

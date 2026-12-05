@@ -940,6 +940,33 @@ body {
     border: 1px solid #fcd34d;
 }
 
+/* wrapped HTML legend for the trend charts (the Plotly horizontal legend
+   overlaps when several long GUIDs are selected) */
+.md-trend-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 4px 0 8px;
+    font-size: 11px;
+    color: var(--lbol-text-muted, #64748b);
+}
+
+.md-trend-legend .md-leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+.md-trend-legend .md-leg-swatch {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+}
+
 .md-rank-row.char-mod {
     background: #fef8e0;
     box-shadow: inset 3px 0 0 #fcd34d;
