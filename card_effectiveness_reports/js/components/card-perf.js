@@ -1265,7 +1265,7 @@ function createTendencyRankingHtml(aggData, cardNameCol, lang) {
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_shine}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${idxHeaderFor(side)}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_dist}</th>` +
-            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${H.final}${window.MI ? MI.icon('final') : ''}</th>` +
+            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_final}${window.MI ? MI.icon('final') : ''}</th>` +
             `</tr>${rows}</table>`;
     };
     const attackTable = mkTable('t');

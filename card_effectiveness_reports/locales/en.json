@@ -160,6 +160,7 @@
         "tendency_sup_hint": "Upswing strength E[Δ⁺] = likelihood × upswing size. Average upswing per battle (downswings count as 0, tie share subtracted). Different from \"upswing size\", which ignores frequency",
         "tendency_mimp_hint": "Mean gain per battle including downswings (unit: turns / damage HP)",
         "tendency_col_shine": "Shine rate",
+        "tendency_col_final": "Adopt",
         "tendency_col_idx_t": "Attack (δ)",
         "tendency_col_idx_h": "Defense (δ)",
         "tendency_col_dist": "Distribution",

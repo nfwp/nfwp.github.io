@@ -160,6 +160,7 @@
         "tendency_sup_hint": "上振れの強さ E[Δ⁺] = 発生のしやすさ × 上振れ幅。1 戦あたりの平均的な上振れ量 (下振れは 0 扱い・同点分は差し引き)。「上振れ幅」は大きさだけなので、頻度込みのこちらと別物",
         "tendency_mimp_hint": "下振れ込みの 1 戦あたり平均改善 (単位: ターン / 被弾 HP)",
         "tendency_col_shine": "活躍率",
+        "tendency_col_final": "採用率",
         "tendency_col_idx_t": "攻撃 (δ)",
         "tendency_col_idx_h": "防御 (δ)",
         "tendency_col_dist": "分布",

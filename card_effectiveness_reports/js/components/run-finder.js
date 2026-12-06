@@ -2744,30 +2744,40 @@ async function performAdvancedSearch() {
                 if (stationIndicesToSearch.length === 0 && (actFilter || levelFilter)) continue;
 
                 let matched = false;
-                for (const stationIndex of stationIndicesToSearch) {
-                    const { cards, exhibits } = reconstructDeckAtStation(runTimeline, stationIndex);
+                if (!timelineItemSearch && (deckSizeOperator === 'any' || isNaN(deckSizeValue))) {
+                    // P-52 OFF + デッキサイズ条件なし (2026-12-07 修正): アイテム判定 (含む/含まない) は
+                    // 2653 行で最終デッキに対して実行済み。ここで道中のマスを確認すると
+                    // matchingStationIndex が道中のマスになり、ランID ホバーが「道中のデッキ」を
+                    // 表示してしまう (最終デッキ判定なのに最終デッキを見せない)。→ 最終デッキを指す。
+                    runWithDisplayData.displayDeckSize = run.cards ? run.cards.length : 0;
+                    runWithDisplayData.matchingStationIndex = "final";
+                    matched = true;
+                } else {
+                    for (const stationIndex of stationIndicesToSearch) {
+                        const { cards, exhibits } = reconstructDeckAtStation(runTimeline, stationIndex);
 
-                    if (deckSizeOperator !== 'any' && !isNaN(deckSizeValue)) {
-                        const deckSize = cards.length;
-                        if ((deckSizeOperator === 'lte' && deckSize > deckSizeValue) || (deckSizeOperator === 'gte' && deckSize < deckSizeValue)) {
-                            continue; // このステーションは条件に合わない
+                        if (deckSizeOperator !== 'any' && !isNaN(deckSizeValue)) {
+                            const deckSize = cards.length;
+                            if ((deckSizeOperator === 'lte' && deckSize > deckSizeValue) || (deckSizeOperator === 'gte' && deckSize < deckSizeValue)) {
+                                continue; // このステーションは条件に合わない
+                            }
                         }
-                    }
 
-                    if (timelineItemSearch) {
-                        const allItemIds = [...cards, ...Array.from(exhibits)];
-                        if (applyIdFilters(allItemIds, includeIds, excludeIds, includeLogic)) {
+                        if (timelineItemSearch) {
+                            const allItemIds = [...cards, ...Array.from(exhibits)];
+                            if (applyIdFilters(allItemIds, includeIds, excludeIds, includeLogic)) {
+                                runWithDisplayData.displayDeckSize = cards.length;
+                                runWithDisplayData.matchingStationIndex = stationIndex; // 合れたインデックスを保存
+                                matched = true;
+                                break; // 一致が見つかったのでループを抜ける
+                            }
+                        } else {
+                            // 最終デッキ判定済み + デッキサイズ条件あり: 初めてサイズを満たしたマスを指す (従来挙動)
                             runWithDisplayData.displayDeckSize = cards.length;
-                            runWithDisplayData.matchingStationIndex = stationIndex; // 合れたインデックスを保存
+                            runWithDisplayData.matchingStationIndex = stationIndex;
                             matched = true;
-                            break; // 一致が見つかったのでループを抜ける
+                            break;
                         }
-                    } else {
-                        // 最終デッキ判定済み — このステーションに到達したことのみ確認
-                        runWithDisplayData.displayDeckSize = cards.length;
-                        runWithDisplayData.matchingStationIndex = stationIndex;
-                        matched = true;
-                        break;
                     }
                 }
                 if (matched) filteredRuns.push(runWithDisplayData);
