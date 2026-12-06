@@ -3,8 +3,8 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average HP when Resting</strong>: 40.6 (Median: 41.0, N=171)</li>
-<li><strong>Average HP when Upgrading</strong>: 58.9 (Median: 62.0, N=1630)</li>
+<li><strong>Average HP when Resting</strong>: 40.6 (Median: 41.0, N=172)</li>
+<li><strong>Average HP when Upgrading</strong>: 58.9 (Median: 61.0, N=1639)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -15,18 +15,18 @@
 <div class="two-column-container">
 <div class="column"><ul>
 <li>Youkai Buster: 213</li>
-<li>Maiden's Waltz: 152</li>
+<li>Maiden's Waltz: 154</li>
 <li>Ascension Kick: 149</li>
-<li>Spell Card Duel: 118</li>
+<li>Spell Card Duel: 120</li>
 <li>Wandering Heaven: 82</li>
+<li>Three Gods of Sumiyoshi: 69</li>
 <li>Orb of Duality: 69</li>
-<li>Three Gods of Sumiyoshi: 68</li>
 <li>Full Moon Howl: 64</li>
 <li>Crimson Energy Release: 61</li>
 <li>Purify the Land: 43</li>
 </ul></div>
 <div class="column"><ul>
-<li>Freefly: 41</li>
+<li>Freefly: 42</li>
 <li>Talisman Protection: 38</li>
 <li>Dragon-Slaying Circle: 36</li>
 <li>Homing Amulet: 29</li>
@@ -40,8 +40,8 @@
 </div>
 <h3>2. Tendencies towards Elite Encounters</h3>
 <ul>
-<li><strong>Average HP when challenging Elites</strong>: 56.3 (Median: 59.0, N=1056)</li>
-<li><strong>Average HP when choosing normal combats</strong>: 62.9 (Median: 69.0, N=2900)</li>
+<li><strong>Average HP when challenging Elites</strong>: 56.3 (Median: 59.0, N=1061)</li>
+<li><strong>Average HP when choosing normal combats</strong>: 62.9 (Median: 69.0, N=2915)</li>
 </ul>
 <h4>2.1 Act 1 Elite Challenge Influence Card Analysis (Top 40)</h4>
 <p>This score measures the influence of owning a card on the decision to challenge an elite. A higher score indicates that owning the card encourages challenging elites. The influence of cards with fewer samples is adjusted.<br>Cards with a performance score in Act 1 elite battles meeting the criteria (<strong>Attack ≥ 60<strong> or <strong>Total ≥ 110<strong>) are highlighted with a <strong>background color and a 🔥 icon<strong>.</p>
@@ -58,7 +58,7 @@
 <tbody>
 <tr>
 <td>🧰 Ballistic Shield</td>
-<td style='text-align: right;'>+34.89</td>
+<td style='text-align: right;'>+34.90</td>
 <td style='text-align: right;'>61.1%</td>
 <td style='text-align: right;'>26.2%</td>
 <td style='text-align: right;'>54</td>
@@ -68,7 +68,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Canned Food</strong></td>
-<td style='text-align: right;'>+24.64</td>
+<td style='text-align: right;'>+24.65</td>
 <td style='text-align: right;'>63.6%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>22</td>
@@ -88,7 +88,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Water Gun</strong></td>
-<td style='text-align: right;'>+23.31</td>
+<td style='text-align: right;'>+23.32</td>
 <td style='text-align: right;'>60.9%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>23</td>
@@ -108,7 +108,7 @@
 </tr>
 <tr>
 <td>Pagoda's Glare</td>
-<td style='text-align: right;'>+21.96</td>
+<td style='text-align: right;'>+21.97</td>
 <td style='text-align: right;'>48.1%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>104</td>
@@ -116,9 +116,19 @@
 <td style='text-align: right;'>44.1</td>
 <td style='text-align: right;'>98.3</td>
 </tr>
+<tr>
+<td>Talisman Protection</td>
+<td style='text-align: right;'>+21.94</td>
+<td style='text-align: right;'>47.0%</td>
+<td style='text-align: right;'>25.0%</td>
+<td style='text-align: right;'>298</td>
+<td style='text-align: right;'>40.0</td>
+<td style='text-align: right;'>61.8</td>
+<td style='text-align: right;'>101.8</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 🌀 Jealous</strong></td>
-<td style='text-align: right;'>+21.82</td>
+<td style='text-align: right;'>+21.83</td>
 <td style='text-align: right;'>48.9%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>47</td>
@@ -127,28 +137,18 @@
 <td style='text-align: right;'><strong><span style='color: red;'>122.6</span></strong></td>
 </tr>
 <tr>
-<td>Freefly</td>
-<td style='text-align: right;'>+21.82</td>
-<td style='text-align: right;'>47.7%</td>
-<td style='text-align: right;'>25.9%</td>
-<td style='text-align: right;'>151</td>
-<td style='text-align: right;'>38.2</td>
-<td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'>92.1</td>
-</tr>
-<tr>
 <td>Dance of Sacred Sakura</td>
-<td style='text-align: right;'>+21.76</td>
+<td style='text-align: right;'>+21.80</td>
 <td style='text-align: right;'>47.4%</td>
 <td style='text-align: right;'>25.6%</td>
-<td style='text-align: right;'>192</td>
+<td style='text-align: right;'>194</td>
 <td style='text-align: right;'>58.5</td>
 <td style='text-align: right;'>41.2</td>
 <td style='text-align: right;'>99.6</td>
 </tr>
 <tr>
 <td>Binding Border</td>
-<td style='text-align: right;'>+21.71</td>
+<td style='text-align: right;'>+21.72</td>
 <td style='text-align: right;'>47.8%</td>
 <td style='text-align: right;'>26.1%</td>
 <td style='text-align: right;'>113</td>
@@ -157,18 +157,18 @@
 <td style='text-align: right;'>87.8</td>
 </tr>
 <tr>
-<td>Talisman Protection</td>
-<td style='text-align: right;'>+21.67</td>
-<td style='text-align: right;'>46.8%</td>
-<td style='text-align: right;'>25.1%</td>
-<td style='text-align: right;'>293</td>
-<td style='text-align: right;'>40.0</td>
-<td style='text-align: right;'>61.8</td>
-<td style='text-align: right;'>101.8</td>
+<td>Reverse Boundary</td>
+<td style='text-align: right;'>+21.68</td>
+<td style='text-align: right;'>48.1%</td>
+<td style='text-align: right;'>26.4%</td>
+<td style='text-align: right;'>52</td>
+<td style='text-align: right;'>45.8</td>
+<td style='text-align: right;'>44.4</td>
+<td style='text-align: right;'>90.2</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Balanced Orbs</strong></td>
-<td style='text-align: right;'>+21.59</td>
+<td style='text-align: right;'>+21.60</td>
 <td style='text-align: right;'>47.3%</td>
 <td style='text-align: right;'>25.7%</td>
 <td style='text-align: right;'>184</td>
@@ -177,24 +177,24 @@
 <td style='text-align: right;'><strong><span style='color: red;'>112.8</span></strong></td>
 </tr>
 <tr>
-<td>Reverse Boundary</td>
-<td style='text-align: right;'>+21.58</td>
-<td style='text-align: right;'>48.0%</td>
-<td style='text-align: right;'>26.4%</td>
-<td style='text-align: right;'>50</td>
-<td style='text-align: right;'>45.8</td>
-<td style='text-align: right;'>44.4</td>
-<td style='text-align: right;'>90.2</td>
-</tr>
-<tr>
 <td>Orb of Duality</td>
-<td style='text-align: right;'>+21.57</td>
+<td style='text-align: right;'>+21.56</td>
 <td style='text-align: right;'>45.9%</td>
 <td style='text-align: right;'>24.4%</td>
 <td style='text-align: right;'>429</td>
 <td style='text-align: right;'>43.2</td>
 <td style='text-align: right;'>62.3</td>
 <td style='text-align: right;'>105.5</td>
+</tr>
+<tr>
+<td>Permanent Border</td>
+<td style='text-align: right;'>+21.54</td>
+<td style='text-align: right;'>46.6%</td>
+<td style='text-align: right;'>25.1%</td>
+<td style='text-align: right;'>296</td>
+<td style='text-align: right;'>47.9</td>
+<td style='text-align: right;'>55.0</td>
+<td style='text-align: right;'>102.9</td>
 </tr>
 <tr>
 <td>Dreadful Raging Waves</td>
@@ -207,18 +207,18 @@
 <td style='text-align: right;'>103.4</td>
 </tr>
 <tr>
-<td>Permanent Border</td>
-<td style='text-align: right;'>+21.47</td>
-<td style='text-align: right;'>46.6%</td>
-<td style='text-align: right;'>25.1%</td>
-<td style='text-align: right;'>292</td>
-<td style='text-align: right;'>47.9</td>
-<td style='text-align: right;'>55.0</td>
-<td style='text-align: right;'>102.9</td>
+<td>Freefly</td>
+<td style='text-align: right;'>+20.93</td>
+<td style='text-align: right;'>46.8%</td>
+<td style='text-align: right;'>25.9%</td>
+<td style='text-align: right;'>156</td>
+<td style='text-align: right;'>38.2</td>
+<td style='text-align: right;'>53.9</td>
+<td style='text-align: right;'>92.1</td>
 </tr>
 <tr>
 <td>The Birth of Yin-Yang</td>
-<td style='text-align: right;'>+20.87</td>
+<td style='text-align: right;'>+20.88</td>
 <td style='text-align: right;'>47.3%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>55</td>
@@ -228,7 +228,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Dragon-Slaying Circle</strong></td>
-<td style='text-align: right;'>+20.66</td>
+<td style='text-align: right;'>+20.67</td>
 <td style='text-align: right;'>46.5%</td>
 <td style='text-align: right;'>25.8%</td>
 <td style='text-align: right;'>170</td>
@@ -248,7 +248,7 @@
 </tr>
 <tr>
 <td>Slice of Life</td>
-<td style='text-align: right;'>+20.33</td>
+<td style='text-align: right;'>+20.34</td>
 <td style='text-align: right;'>51.5%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>33</td>
@@ -278,9 +278,9 @@
 </tr>
 <tr>
 <td>Yin-Yang Rune</td>
-<td style='text-align: right;'>+19.68</td>
+<td style='text-align: right;'>+19.69</td>
 <td style='text-align: right;'>45.7%</td>
-<td style='text-align: right;'>26.1%</td>
+<td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>129</td>
 <td style='text-align: right;'>49.1</td>
 <td style='text-align: right;'>43.8</td>
@@ -288,7 +288,7 @@
 </tr>
 <tr>
 <td>Fist of the Hakurei</td>
-<td style='text-align: right;'>+19.65</td>
+<td style='text-align: right;'>+19.66</td>
 <td style='text-align: right;'>46.0%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>63</td>
@@ -318,7 +318,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Meditation</strong></td>
-<td style='text-align: right;'>+18.98</td>
+<td style='text-align: right;'>+18.99</td>
 <td style='text-align: right;'>45.8%</td>
 <td style='text-align: right;'>26.5%</td>
 <td style='text-align: right;'>48</td>
@@ -338,7 +338,7 @@
 </tr>
 <tr>
 <td>Summon Take-Minakata</td>
-<td style='text-align: right;'>+18.84</td>
+<td style='text-align: right;'>+18.85</td>
 <td style='text-align: right;'>45.3%</td>
 <td style='text-align: right;'>26.4%</td>
 <td style='text-align: right;'>53</td>
@@ -348,10 +348,10 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Battle Stance</strong></td>
-<td style='text-align: right;'>+18.83</td>
-<td style='text-align: right;'>44.3%</td>
+<td style='text-align: right;'>+18.72</td>
+<td style='text-align: right;'>44.2%</td>
 <td style='text-align: right;'>25.5%</td>
-<td style='text-align: right;'>255</td>
+<td style='text-align: right;'>258</td>
 <td style='text-align: right;'>52.9</td>
 <td style='text-align: right;'>58.1</td>
 <td style='text-align: right;'><strong><span style='color: red;'>111.0</span></strong></td>
@@ -377,6 +377,16 @@
 <td style='text-align: right;'>87.2</td>
 </tr>
 <tr>
+<td>Dimensional Point Rift</td>
+<td style='text-align: right;'>+18.54</td>
+<td style='text-align: right;'>43.7%</td>
+<td style='text-align: right;'>25.1%</td>
+<td style='text-align: right;'>332</td>
+<td style='text-align: right;'>53.4</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>107.9</td>
+</tr>
+<tr>
 <td>Servant Lightning Strike</td>
 <td style='text-align: right;'>+18.51</td>
 <td style='text-align: right;'>44.4%</td>
@@ -388,7 +398,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Above the Realm</strong></td>
-<td style='text-align: right;'>+18.42</td>
+<td style='text-align: right;'>+18.43</td>
 <td style='text-align: right;'>44.3%</td>
 <td style='text-align: right;'>25.8%</td>
 <td style='text-align: right;'>183</td>
@@ -407,18 +417,8 @@
 <td style='text-align: right;'><strong><span style='color: red;'>116.0</span></strong></td>
 </tr>
 <tr>
-<td>Dimensional Point Rift</td>
-<td style='text-align: right;'>+18.35</td>
-<td style='text-align: right;'>43.5%</td>
-<td style='text-align: right;'>25.2%</td>
-<td style='text-align: right;'>331</td>
-<td style='text-align: right;'>53.4</td>
-<td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'>107.9</td>
-</tr>
-<tr>
 <td>Sake Offering</td>
-<td style='text-align: right;'>+18.33</td>
+<td style='text-align: right;'>+18.34</td>
 <td style='text-align: right;'>44.4%</td>
 <td style='text-align: right;'>26.0%</td>
 <td style='text-align: right;'>142</td>
@@ -438,23 +438,23 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Expanding Border</strong></td>
-<td style='text-align: right;'>+18.24</td>
+<td style='text-align: right;'>+18.25</td>
 <td style='text-align: right;'>44.6%</td>
-<td style='text-align: right;'>26.4%</td>
+<td style='text-align: right;'>26.3%</td>
 <td style='text-align: right;'>74</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.9</span></strong></td>
 <td style='text-align: right;'>42.2</td>
 <td style='text-align: right;'>103.1</td>
 </tr>
 <tr>
-<td>Haniwa Front</td>
-<td style='text-align: right;'>+18.21</td>
-<td style='text-align: right;'>44.6%</td>
-<td style='text-align: right;'>26.4%</td>
-<td style='text-align: right;'>56</td>
-<td style='text-align: right;'>29.4</td>
-<td style='text-align: right;'>51.6</td>
-<td style='text-align: right;'>81.0</td>
+<td>Tranquility</td>
+<td style='text-align: right;'>+18.11</td>
+<td style='text-align: right;'>44.1%</td>
+<td style='text-align: right;'>26.0%</td>
+<td style='text-align: right;'>145</td>
+<td style='text-align: right;'>46.3</td>
+<td style='text-align: right;'>50.1</td>
+<td style='text-align: right;'>96.4</td>
 </tr>
 </tbody>
 </table>
@@ -462,7 +462,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average money when visiting shops</strong>: 170.3 (Median: 154.0, N=446)</li>
+<li><strong>Average money when visiting shops</strong>: 170.2 (Median: 154.0, N=447)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -472,7 +472,7 @@
 
 <div class="shop-tendency-container">
 <div class="shop-tendency-column">
-<h4>With money in range: 0～150 Gold (N=211)</h4>
+<h4>With money in range: 0～150 Gold (N=212)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
@@ -486,11 +486,11 @@
 <li><span class="text-purchase">🧰 Ballistic Shield</span>: 7</li>
 <li><span class="text-purchase">Full Moon Howl</span>: 6</li>
 <li><span class="text-purchase">Cucumber Missile</span>: 5</li>
+<li><span class="text-purchase">Battle Stance</span>: 4</li>
 <li><span class="text-purchase">Clean Energy</span>: 4</li>
 <li><span class="text-purchase">Crimson Energy Release</span>: 4</li>
 <li><span class="text-purchase">Three Gods of Sumiyoshi</span>: 4</li>
 <li><span class="text-purchase">Great Duplex Barrier</span>: 4</li>
-<li><span class="text-purchase">Battle Stance</span>: 3</li>
 <li><span class="text-purchase">🧰 Canned Food</span>: 2</li>
 <li><span class="text-purchase">Breaking Boundaries</span>: 2</li>
 <li><span class="text-purchase">Cleansing Exorcism</span>: 2</li>
@@ -506,7 +506,7 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Removed Cards
 <ul>
-<li><span class="text-remove">Hakurei Amulet</span>: 83</li>
+<li><span class="text-remove">Hakurei Amulet</span>: 84</li>
 <li><span class="text-remove">🌀 Creeping Hunger</span>: 28</li>
 <li><span class="text-remove">Danmaku Protection</span>: 9</li>
 <li><span class="text-remove">Shoot</span>: 5</li>

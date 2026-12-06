@@ -10,9 +10,8 @@
             <li><a href="#sec-tabs">Tabs</a></li>
             <li><a href="#sec-filters">Card Performance tab: how to use filters</a></li>
             <li><a href="#sec-hover">Reading the hover info (glossary)</a></li>
+            <li><a href="#sec-delta">Attack δ / Defense δ (Top 40)</a></li>
             <li><a href="#sec-cardlist">Reading the Card List tab</a></li>
-            <li><a href="#sec-cardelection">Reading the Card Election tab</a></li>
-            <li><a href="#sec-dd">Reading the Similar Run Search tab</a></li>
             <li><a href="#sec-events">Reading the Event Analysis tab</a></li>
             <li><a href="#sec-runfinder">How to use the Run Finder tab</a></li>
             <li><a href="#sec-data">Data updates &amp; notes</a></li>
@@ -25,9 +24,6 @@
         <!-- TODO: overview body -->
         <p>Statistical data created from Lunatic7 clear runs of Touhou Kouyouya (LBOL).<br>
             It may help you get a rough grasp of the overall flow.</p>
-        <p class="manual-note">💡 Click the <b>ⓘ next to any metric name</b> to see its <b>meaning, formula and caveats</b> right where you are.
-           The formula is filled with <b>the actual numbers for the card you are looking at</b>, so you can see how the value was produced.
-           For the full explanation, use "Read more in the How-to tab →" at the bottom of the popup.</p>
     </div>
 
     <h2 id="sec-tabs" class="c-violet">🗂️ Tabs</h2>
@@ -41,8 +37,6 @@
             <tr><td>❓ Event Analysis</td><td>Various events listed in chronological order (details of choices are hard to capture, so please use your judgment)<br>Since 2026-10-27, choices show real card/exhibit name labels and a Top-10 block</td></tr>
             <tr><td>📈 Act Trend Analysis</td><td>Trends per Act transition and Total (trimming/removals caused by bosses cannot be distinguished. Use of tools is also counted as removal.)</td></tr>
             <tr><td>🎴 Card List</td><td>Card list table and filters, details at offering time, etc.</td></tr>
-            <tr><td>🗳️ Card Election <b>(Test feature β)</b></td><td>Computes scores from the <b>P-rate</b> (card picks treated as elections/head-to-head matchups) and stacking metrics (<a href="#sec-cardelection">see the section below</a>)</td></tr>
-            <tr><td>🩺 Similar Run Search <b>(Test feature β)</b></td><td>Finds runs with similar deck compositions and shows their stats, route tendencies and reinforcement candidates (<a href="#sec-dd">see the section below</a>)</td></tr>
             <tr><td>🔍 Run Finder</td><td>Search for runs matching given conditions (sharing feature included)</td></tr>
         </table>
     </div>
@@ -51,18 +45,18 @@
     <div class="manual-content">
         <!-- TODO: body -->
         <p>You can see, at a rough glance, how much various cards contributed &mdash; both overall and situationally (Act 1 elites, etc.).<br>
-		Further down the page there is also the Attention Score ranking, the Act 4 Performance Top 40, and the Tendency Top 40.<br>
+		Further down the page there is also the Attention Score ranking, the Act 4 Performance Top 40, and the Attack δ / Defense δ Top 40 (→ <a href="#sec-delta">guide</a>).<br>
 		(The Attention Score ranking may be removed in the future.)</p>
         <h3>Filters</h3>
         <dl class="manual-dl">
             <dt>Rarity</dt><dd>Filter by card rarity (All/Common/Uncommon/Rare)</dd>
             <dt>Medal</dt><dd>🥇 Gold / 🥈 Silver+ / 🥉 Bronze+ / No medal<br>
 			The more impactful situations a card has, the better its medal. (Act 3 and boss fights are weighted.)</dd>
-            <dt>Adoption Gap</dt><dd>Close to 1.0 = the card picked at the first offer is still in the deck at the end (landing as expected).<br>
+            <dt>Adoption Gap</dt><dd>Close to 1 = the share picked at first offer and the share still in the final deck match (landing as expected).<br>
 			Roughly <b>Adoption Gap = Final Adoption &divide; pFirst</b>, where <b>pFirst = (offering rate) &times; (1st-pick rate at the first offering)</b>.<br>
 			1.2x or more = adopted later than planned / 0.8&ndash;1.2x = adopted as planned / under 0.8x = a card that gets trimmed away over time<br>
 			Cards landing above 1.2 come in two flavors: the <b>"late-bloomer" type</b> (low 1st Pick, adopted later) and the <b>"staple" type</b> (offered often and stacked in multiple copies). The gap alone cannot tell them apart, so also check 1st Pick and Avg. Copies.</dd>
-            <p class="manual-note">* Starter cards are excluded from Adoption Gap (shown as N/A).</p>
+            <p class="manual-note">* Adoption Gap does not function correctly for starting cards (they are never evaluated at first offer).</p>
             <dt>1st Pick</dt><dd>Rate of being chosen as the 1st option when offered (high = popular from the start)</dd>
             <dt>Final Adop</dt><dd>Rate of ending up in the final deck</dd>
             <dt>Avg. Copies</dt><dd>Filter by the average number of copies in the deck when adopted (minimum 1.0)</dd>
@@ -78,20 +72,18 @@
         <dl class="manual-dl">
             <dt>Attack Perf</dt><dd>A variance score (50 = average) computed from turn progression in each situation.<br>Results of cards that shine in situations where the character struggles against a particular enemy are weighted more heavily, and scores are roughly comparable across characters with 50 as the baseline.</dd>
             <dt>Defense Perf</dt><dd>A variance score (50 = average) computed from HP loss in each situation.<br>Results of cards that shine in situations where the character struggles against a particular enemy are weighted more heavily, and scores are roughly comparable across characters with 50 as the baseline.</dd>
-            <dt>Attack Tendency</dt><dd>A number representing upward/downward swings on the attack side. Even negative values are nothing to worry about.<br>Values of 0.5 or more may have a significant effect at the deck level.</dd>
-            <dt>Defense Tendency</dt><dd>A number representing upward/downward swings on the defense side. Even negative values are nothing to worry about.<br>Values of 0.5 or more may have a significant effect at the deck level.</dd>
+            <dt>Attack δ</dt><dd>How likely this card is to cause <b>turn reduction</b>, on a ±100 scale. See <a href="#sec-delta">Attack δ / Defense δ (Top 40)</a>.</dd>
+            <dt>Defense δ</dt><dd>How likely this card is to cause <b>damage reduction</b>, on a ±100 scale. See <a href="#sec-delta">Attack δ / Defense δ (Top 40)</a>.</dd>
             <dt>Adoption Rate</dt><dd>Final adoption rate</dd>
             <dt>Adoption rate in this situation</dt><dd>Situational tab only. The adoption rate at that point in time. Not the final adoption rate.</dd>
             <p class="manual-note">* The adoption rate at that point in time. Not the final adoption rate.</p>
             <dt>1st Pick</dt><dd>Rate of being chosen as the 1st option when offered (high = popular from the start)</dd>
-            <dt>Adoption Gap coefficient</dt><dd>Close to 1.0 = the card picked at the first offer is still in the deck at the end (landing as expected).<br>
+            <dt>Adoption Gap coefficient</dt><dd>Close to 1 = the share picked at first offer and the share still in the final deck match (landing as expected).<br>
 			Roughly <b>Adoption Gap = Final Adoption &divide; pFirst</b>, where <b>pFirst = (offering rate) &times; (1st-pick rate at the first offering)</b>.<br>
 			1.2x or more = adopted later than planned / 0.8&ndash;1.2x = adopted as planned / under 0.8x = a card that gets trimmed away over time<br>
 			Cards landing above 1.2 come in two flavors: the <b>"late-bloomer" type</b> (low 1st Pick, adopted later) and the <b>"staple" type</b> (offered often and stacked in multiple copies). The gap alone cannot tell them apart, so also check 1st Pick and Avg. Copies.</dd>
-            <p class="manual-note">* Starter cards are excluded from Adoption Gap (shown as N/A).</p>
-            <dt>P-rate / P-score</dt><dd>Values from the Card Election tab (test feature β).<br>
-			P-rate = an Elo rating of <b>pick strength</b> (mean 1000) treating card picks as head-to-head matchups between the 2 cards offered in the same cell. P-score = P-rate/1000 × (1 + 2+ copies rate).<br>
-			* Experimental feature. Cards without data show N/A.</dd>
+            <p class="manual-note">* Adoption Gap does not function correctly for starting cards (they are never evaluated at first offer).</p>
+            <dt>Attention Score</dt><dd>A number evaluating Adoption Rate, Highlights, and Performance comprehensively.</dd>
             <dt>Stability</dt><dd>Smallness of the swings in Attack/Defense Perf. Cards at 50 or higher can be expected to perform consistently.<br>
                 Cards with high Attack/Defense Perf but Stability of 40 or below tend to include key combo pieces or quirky cards.</dd>
             <dt>Avg. Copies</dt><dd>Final aggregate. When a card is adopted, how many copies are in the deck. Minimum value 1.0</dd>
@@ -104,6 +96,64 @@
         </dl>
     </div>
 
+    <h2 id="sec-delta" class="c-green">🩵 Attack δ / Defense δ (Top 40)</h2>
+    <div class="manual-content">
+        <p>The "Attack δ / Defense δ Top 40" section at the bottom of the Card Performance tab ranks cards by <b>how likely a good outcome becomes when this card is in the deck</b>, measured per battle.</p>
+
+        <h3>Attack δ / Defense δ in one sentence</h3>
+        <p>Take many random pairs of one battle <b>with</b> this card and one <b>without</b> it, and compute
+        "the share where the <b>with</b> battle did better" minus "the share where the <b>without</b> battle did better" (ties count as half), ×100.
+        In statistics this is known as <b>Cliff's δ</b>; the theoretical range is ±100.</p>
+        <ul>
+            <li><b>Attack δ</b> = a "better result" means <b>fewer turns</b> (how likely turn reduction happens)</li>
+            <li><b>Defense δ</b> = a "better result" means <b>less damage taken</b> (how likely damage reduction happens)</li>
+        </ul>
+
+        <h3>How to read the numbers</h3>
+        <table class="manual-table">
+            <tr><th>δ value</th><th>Meaning</th></tr>
+            <tr><td>+50 or more</td><td>Upswings clearly favor the card</td></tr>
+            <tr><td>+30 to +50</td><td>Upswings happen often (☆)</td></tr>
+            <tr><td>Within ±30</td><td>Close to even (small effect, or not enough data)</td></tr>
+            <tr><td>−30 or less</td><td>Tends to do worse instead (adoption bias or matchup effects)</td></tr>
+        </table>
+        <p class="manual-note">* ⭐ = |δ| 50 or more. The stars are a guideline, not a guarantee of strength.</p>
+
+        <h3>The three sort keys</h3>
+        <dl class="manual-dl">
+            <dt>Likelihood (δ)</dt><dd>Looks only at how often upswings happen. <b>Start here</b>.</dd>
+            <dt>Upswing strength E[Δ⁺]</dt><dd>Likelihood × upswing size = average upswing per battle (frequency included).<br>Use this to tell apart "rare but huge" cards from "frequent but small" ones. Note this is different from "upswing size", which ignores frequency.</dd>
+            <dt>Mean gain</dt><dd>Net change <b>including downswings</b> (per battle). Steady cards score higher here; rare-but-huge cards may have a high δ or E[Δ⁺] with a modest mean gain.</dd>
+        </dl>
+
+        <h3>Reading the distribution bar (Q0→Q4)</h3>
+        <p>Split the results of battles <b>without</b> this card into five equal parts: Q0 (best 20%) to Q4 (worst 20%).
+        The bar <b>fixes Q2 (the median) at the center line</b>, drawing Q0/Q1 on the left (green = turned out better) and Q3/Q4 on the right (red = turned out worse) at the same scale.
+        <b>The longer the left side, the more likely the card swings upward.</b> The numbers below are the share in each of the five parts (%).</p>
+
+        <h3>Terms in the expandable row</h3>
+        <dl class="manual-dl">
+            <dt>Attack δ / Defense δ</dt><dd>The <b>likelihood</b> of upswings on a ±100 scale (attack = turn reduction / defense = damage reduction). See "Attack δ / Defense δ in one sentence" above.</dd>
+            <dt>Index (δ)</dt><dd>The δ value shown in the expanded row — same as the "Attack (δ) / Defense (δ)" column. When the sort key is E[Δ⁺] or Mean gain, that column shows those values instead, while the expanded row always shows δ.</dd>
+            <dt>Shine rate</dt><dd>Share of battles <b>with</b> the card that ended better than the median of battles <b>without</b> it (ties count as 0.5 battles).<br>An effect-less card lands around 50%.</dd>
+            <dt>Top 16% / Bottom 16%</dt><dd>Share of battles landing in the top 16% / bottom 16% of the without-distribution (about 1 in 6).</dd>
+            <dt>Upswing / Downswing size</dt><dd>Average gain among upswings only / downswings only (downswing shown as negative).</dd>
+            <dt>Mean gain</dt><dd>Average improvement per battle, counting both upswings and downswings.</dd>
+            <dt>Skew (mean−median)</dt><dd>Mean − median of the improvement. <b>Positive = usually small, occasionally huge upswings</b> / negative = usually decent but occasionally collapses.</dd>
+            <dt>Spread</dt><dd>Variation of the shine rate across Act × battle types (pt). Large = a situation-dependent card.</dd>
+            <dt>Ties</dt><dd>Share of battles equal to the without-median. Turn counts and damage are integers, so this is around 25–30%.</dd>
+            <dt>Battles</dt><dd>Number of battles used for δ (cards with fewer than 50 are not ranked).</dd>
+        </dl>
+
+        <h3>Comparison conditions and caveats</h3>
+        <ul>
+            <li>Comparisons are made <b>within the same Act × battle type × deck-size band (5 cards)</b> (this removes the effect of larger decks taking longer turns).</li>
+            <li>Cards with fewer than 50 battles and starter cards are excluded.</li>
+            <li><b>This is correlation from observed data, not causation</b> (player skill, route, etc. still affect the numbers).</li>
+            <li>The old "Attack/Defense Tendency" name survives in the Spotlight filter descriptions, but the values were replaced by this δ.</li>
+        </ul>
+    </div>
+
     <h2 id="sec-cardlist" class="c-teal">🎴 Reading the Card List tab</h2>
     <div class="manual-content">
         <!-- TODO: body -->
@@ -113,71 +163,7 @@
             <dt>Display filter ⭐ Recommended</dt><dd>1st Pick &ge; 30%, Final Adop &ge; 10%, and (👑 Must-Pick or not a 🧹 trim candidate).</dd>
             <dt>Display filter 🧹 Trim candidate</dt><dd>Early-game expectation &gt; 5%, Adoption Gap &lt; 0.8, and not a tool</dd>
             <dt>Various items</dt><dd>See <a href="#sec-hover">Reading the hover info</a></dd>
-            <dt>*P-rate / *P-score filters</dt><dd>Filter by values computed in the Card Election tab (test feature β). * Experimental features.</dd>
-            <dt>Details button</dt><dd>You can see the situation when the card was first offered.<br>When it was not chosen at the first offer, you can also see what was chosen instead.<br>
-			The stats row also shows P-rate and P-score (experimental features).</dd>
-        </dl>
-    </div>
-
-    <h2 id="sec-cardelection" class="c-teal">🗳️ Reading the Card Election tab (Test feature β)</h2>
-    <div class="manual-content">
-        <p>Choices between two cards offered at the same time (&quot;A or B&quot;) are treated as an <b>election (head-to-head matchup)</b>, and a <b>P-rate</b> and <b>stacking metrics</b> are combined into a P-score for each card.<br>
-        Clicking a card in the scatter plot or card table shows detailed info (draft win rate, Top 5 opponents it lost to, card performance).</p>
-        <p class="manual-note">* This is a test feature (β). Each character is estimated <b>independently</b> using only that character's L7 TrueEnd runs, so numbers cannot be compared directly between characters. Starting cards (24 Basic cards) are excluded.</p>
-        <h3>Glossary</h3>
-        <dl class="manual-dl">
-            <dt>P-rate</dt><dd>A rating of <b>pick strength</b> obtained by treating card picks (drafts) as &quot;matchups between the 2 cards offered in the same cell&quot; and applying an Elo rating system (this is not raw combat performance).<br>
-			Of the two cards offered together, the one actually picked is the <b>winner</b> and the other the <b>loser</b>; all cells across all runs are compiled into round-robin match results.
-			An Elo-style rating (&quot;beating a stronger opponent counts more&quot;) is applied to those results to score each card (<b>mean = 1000</b>).<br>
-			Cells where another card was picked, or where the player passed, are not counted. Only cards offered simultaneously 10 or more times are rated.<br>
-			Example: if A is always picked while B is almost always discarded, A's rate rises a lot. Conversely, losing to weak opponents won't lower the rate too much.</dd>
-            
-            <dt>Duels</dt><dd>The denominator of the Draft win rate (decided pair count).</dd>
-            
-            <dt>Draft win rate</dt><dd>Win rate at cells where &quot;A or B was picked&quot; (decisions only). <b>The unit is pairs, not cells</b> — a cell with 3+ cards yields multiple pairs (picking in a 10-card shop = 9 duels). Cells where another card was chosen or the player passed are not counted.</dd>
-            
-            <dt>Pick rate</dt><dd>Shown in the detail panel. The share of offering cells where this card was picked (passes included = card vs everything else).<br>
-			Differs from the Draft win rate (decided matchups only) in its denominator. Cards often passed over have a high win rate but a lower pick rate.</dd>
-            
-            <dt>Offering flow</dt><dd>Shown in the detail panel. Pick rates when the card was offered for the <b>1st / 2nd / 3rd+ time</b> in a run (not-owned / owned separately).<br>
-			Shows whether players who skipped the 1st offer pick it on the 2nd, and whether players who picked it stack more copies later. 1st offer &times; not-owned = the First Pick Rate.</dd>
-            
-            <dt>Selectable offerings</dt><dd>Offerings where the card was actually selectable (in shops: bought or affordable with the displayed money). Pick rate = the share picked among them (passes included).</dd>
-            
-            <dt>Real adoption</dt><dd>The share of runs in which the card was <b>acquired at least once</b> (Cards_log Add base) — an <b>effective acquisition rate</b>. Includes cards obtained outside drafts (events, trades, etc.) and cards that vanish upon use (e.g. Devour History).</dd>
-            
-            <dt>Final adoption</dt><dd>The share still in the deck at the end of the run (<b>same definition as the &quot;Adoption rate&quot; in the Card List tab</b>).<br>
-			The difference from Real adoption = cards acquired but used up, vanished, or removed.</dd>
-            
-            <dt>P-score</dt><dd><b>P-rate &divide; 1000 × (1 + 2+ copies rate &divide; 100)</b>.<br>
-			Cards that are <b>picked often and stacked in multiple copies</b> score highest. Cards used as a single copy have a high P-rate but a moderate score.</dd>
-        
-            <dt>Avg. copies</dt><dd>Average number of copies in runs that acquired the card</dd>
-            
-            <dt>2+ copies rate</dt><dd>Share of runs with 2 or more copies (higher for cards with a &quot;stacking&quot; culture)</dd>
-            
-            <dt>Pick rate by Act</dt><dd><b>Not-owned pick rate</b> per Act (* = pick rate when already owned). Cell n (= picks / offerings) is the sample size. Shows how picks change as the run progresses.</dd>
-            
-            <dt>Selectable offerings</dt><dd>Out of the offering count, how many were actually selectable under the same rule as the Card List tab (in shops: bought or affordable with the displayed money).<br>
-			The offering count is shelf-based (for the P-rate), so the difference = unaffordable shop offerings.</dd>
-            
-</dl>
-    </div>
-
-    <h2 id="sec-dd" class="c-teal">🩺 Reading the Similar Run Search tab (Test feature β)</h2>
-    <div class="manual-content">
-        <p>Search for runs with deck compositions similar to yours and view their stats, route tendencies, reinforcement candidate cards and a list of similar runs. You can also jump in from the 🔍 button in the Run Finder results.</p>
-        <h3>Conditions</h3>
-        <dl class="manual-dl">
-            <dt>Deck composition</dt><dd>Add cards to build the search condition (with copy counts). &quot;Load starter deck&quot; starts from that character's starter deck.</dd>
-            <dt>Load from log URL</dt><dd>Paste the <b>URL or play ID</b> of the public log viewer (lbol-logs.github.io), e.g. <code>2026-09-15T07-40-09Z_Marisa_A_MarisaB_L7_TrueEnd</code>, and press &quot;Load&quot; to auto-fill that run's <b>final deck + exhibits + character</b> and run the diagnosis.<br>
-			Only runs registered in the statistics are supported (a message is shown when the ID is not found). The 🔍 button in the Run Finder results does the same.</dd>
-            <dt>📌 Pinning</dt><dd>Pressing 📌 on a card makes it a required condition. <b>Only runs owning at least the number of copies set in your deck</b> qualify (e.g. pin a card ×2 → only runs stacking 2+). Exhibits qualify by ownership.</dd>
-            <dt>Mana filter</dt><dd>Restrict to runs whose ending base mana satisfies the condition (e.g. blue 3+).</dd>
-            <dt>Exclusion</dt><dd>Starter cards can be excluded from the similarity comparison (pinned starters are not excluded).</dd>
-            <dt>Sharing</dt><dd>&quot;🔗 Copy share link&quot; gives a <b>shortened link</b> with the condition (also kept in search history).<br>
-			The address bar itself does not carry the condition any more — use this button when sharing. Old-style links (starting with #dd=) still work.</dd>
-            <dt>🕘 Diagnosis history</dt><dd>Every diagnosis run saves its condition to the history (up to 20 entries). Click a row to restore that condition and re-run the diagnosis. Hovering a row shows the <b>card / exhibit breakdown</b>, and ▾ expands the <b>full details</b>. 🗑 deletes an entry (press twice to confirm), &quot;Clear history&quot; removes all.</dd>
+            <dt>Details button</dt><dd>You can see the situation when the card was first offered.<br>When it was not chosen at the first offer, you can also see what was chosen instead.</dd>
         </dl>
     </div>
 
@@ -200,16 +186,8 @@
         <ul>
             <li><strong>If you want to search for the final deck by specifying cards or exhibits, specify <b>ACT4 / Lv4 (Lv5 or higher is also fine)</b></strong>.<br>If no ACT/Level is specified, all runs matching the conditions at any point are returned.</li>
             <li>When ACT, level, cards, exhibits, etc. are specified, the hover on the runID shown in the play ID indicates whether it is a particular state (e.g. state act1 Lv 7), the final deck, or in which situation the item appeared.</li>
-            <li><b>Clicking a play ID</b> expands an <b>accordion detail</b> below that row.</li>
-        </ul>
-        <ul>
-            <li><b>🗺️ Station-by-station</b>: every node from Act 1 to the Act 4 boss in one table. Battle nodes show enemy name + turns + 💗/⚡️/💰 at battle end (<b>🩸/⚡️</b> before numbers = hard fight on HP / spell card; spells are an <b>estimate</b>), event nodes show the <b>event name</b>, and chips show card additions (+) / removals (−) / upgrades (⬆) / exhibits (🧿). The Deck column is the deck size at that point. () = change from the previous state-change point; dimmed values are unchanged nodes.</li>
-            <li><b>🃏 Card &amp; exhibit changes</b>: per-node additions (+), removals (−), upgrades (⬆), exhibits (🧿), and the deck size at that point.</li>
-            <li><b>Summary chips</b>: battles / hard fights (🩸⚡️) / total HP loss / spell uses (est.).</li>
-            <li>The raw log opens via "<b>Open log ↗</b>" inside the panel (the play-ID click toggles the panel).</li>
             <p class="manual-note">* You can search for cards that were adopted mid-route but are not in the final result.</p>
-            <li>Pressing 🔗 Copy share link lets you share those search results (shortened link).</li>
-            <li>When opened via the 🔍 buttons on the Card List / Exhibits / Route tabs, long conditions are handed over inside the browser (localStorage) to keep the address bar short. * Sending that URL to someone else will not reproduce the condition — use 🔗 Copy share link for sharing.</li>
+            <li>Pressing 🔗 Copy share link lets you share those search results.</li>
             <li>The <b>Player name</b> field next to the deck size filters runs by that player (partial match, case-insensitive). Leave it empty for &quot;no specification&quot;. Player names appearing in the logs appear as autocomplete candidates. It is included in the share link.</li>
         </ul>
         <h3>🗺️ Route conditions filter</h3>
@@ -244,22 +222,6 @@
             <li><b>Text at the bar end</b> = hard-fight rate (hard encounters / encounters).<br>Hover a bar to see the detailed breakdown (encounters, hard fights, etc.).</li>
         </ul>
         <p class="manual-note">* Values related to <b>boss spell cards are estimates</b>. Logs do not directly record spell card usage, so it is inferred from the <b>power drop during the battle</b>.<br>The threshold is relaxed for boss battles compared to regular ones, so actual usage may differ slightly.</p>
-        <h3>📊 Search Result Summary</h3>
-        <p>A summary of the searched run pool is shown below the results table.</p>
-        <ul>
-            <li><b>When shown</b>: The summary appears only when <b>both Act and Level are specified</b> (as of passing that station) or <b>neither is specified</b> (final deck). Specifying only one of them cannot define a single point, so the summary is hidden.</li>
-            <li><b>Aggregation point</b>: When both Act and Level are specified, the deck, upgrades and battles are aggregated <b>as of passing that station</b>. Without them, the <b>final deck</b> and all battles are used.</li>
-            <li><b>Deck presence Top 40</b>: Cards held in the deck at that point (run count and share). Starting cards (24 Basic cards) are excluded. Card names show a type icon (same as the Card Election tab) and <b>(x.x)</b> = <b>avg copies per run</b> (all-run basis). The <b>green part</b> of the bar marks upgraded runs among them.</li>
-            <li><b>Upgrades Top 40</b>: Ranking of cards upgraded up to that point (at gaps, shops, events, etc. — upgrades of starting cards included). <b>(x.x)</b> = <b>avg upgrade count per run</b>. Hover a card name for the upgrade breakdown (gap / shop / event / battle reward) and the total count.</li>
-            <li><b>Stat chips</b>: Avg deck size / <b>avg total HP loss</b> (average of total damage taken in a run, <b>no heals subtracted</b>) / avg spell-card battles (estimated). <b>Spell counts are estimated from the power drop during battles.</b><br>* Total HP loss does not subtract heals, so it differs from the <b>history cumulative = net of heals</b> (difference ≈ heals during battles).</li>
-        </ul>
-    </div>
-
-    <h2 id="sec-acttrend" class="c-teal">📈 Reading the Act Trend tab</h2>
-    <div class="manual-content">
-        <ul>
-            <li><b>Combat Endurance</b>: 100 − damage taken in battles − recovery at gaps + post-battle recovery (per-run averages). Healing at a gap counts as a penalty — it means you were worn down enough to need it. The value in parentheses is the all-character average. <b>ⓘ button shows the formula</b>.</li>
-        </ul>
     </div>
 
     <h2 id="sec-data" class="c-slate">ℹ️ Data updates &amp; notes</h2>
@@ -308,8 +270,6 @@
         <p class="manual-note">* The Stage-1 filter consists of runs that are not L7 clears, runs with mods, runs with inconsistent data, etc.<br>
             In the final check, NG = runs with abnormal numerical fluctuations, MOD = runs containing cards/exhibits that do not exist in vanilla.<br>
                 Even if mods are installed, runs behaving nearly the same as vanilla are accepted.</p>
-
-        <p class="manual-note">* For developers: a hidden page <a href="mods_dev.html"><b>mods_dev.html</b></a> surveys MOD / JadeBox / Pack / Request usage across <b>all raw logs</b>, including MOD runs excluded from this site's statistics (not linked from the navigation — open the URL directly).</p>
 
     </div>
 </div>

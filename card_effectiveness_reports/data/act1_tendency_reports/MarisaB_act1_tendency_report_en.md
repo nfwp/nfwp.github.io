@@ -3,8 +3,8 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average HP when Resting</strong>: 25.1 (Median: 24.0, N=95)</li>
-<li><strong>Average HP when Upgrading</strong>: 46.0 (Median: 46.5, N=394)</li>
+<li><strong>Average HP when Resting</strong>: 25.1 (Median: 24.0, N=96)</li>
+<li><strong>Average HP when Upgrading</strong>: 46.1 (Median: 47.0, N=399)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -14,19 +14,19 @@
 <h4>Top 20 Priority Upgrade Cards at Gap/Shops</h4>
 <div class="two-column-container">
 <div class="column"><ul>
-<li>Rocket Broom: 76</li>
-<li>Flammable Laser: 50</li>
+<li>Rocket Broom: 77</li>
+<li>Flammable Laser: 52</li>
 <li>Danmaku Notes: 31</li>
 <li>Shoot the Moon: 28</li>
 <li>Asteroid Belt: 26</li>
-<li>Luminous Mushroom: 19</li>
+<li>Luminous Mushroom: 20</li>
 <li>Bask in Stardust: 19</li>
 <li>Speed Duel: 18</li>
 <li>Magic Converter: 18</li>
 <li>Devil's Codex: 15</li>
 </ul></div>
 <div class="column"><ul>
-<li>Alioth: 11</li>
+<li>Alioth: 12</li>
 <li>Crimson Energy Release: 10</li>
 <li>Full Moon Howl: 8</li>
 <li>Final Spark: 7</li>
@@ -40,8 +40,8 @@
 </div>
 <h3>2. Tendencies towards Elite Encounters</h3>
 <ul>
-<li><strong>Average HP when challenging Elites</strong>: 44.1 (Median: 44.0, N=273)</li>
-<li><strong>Average HP when choosing normal combats</strong>: 52.8 (Median: 57.0, N=939)</li>
+<li><strong>Average HP when challenging Elites</strong>: 44.3 (Median: 44.5, N=276)</li>
+<li><strong>Average HP when choosing normal combats</strong>: 52.8 (Median: 57.0, N=947)</li>
 </ul>
 <h4>2.1 Act 1 Elite Challenge Influence Card Analysis (Top 40)</h4>
 <p>This score measures the influence of owning a card on the decision to challenge an elite. A higher score indicates that owning the card encourages challenging elites. The influence of cards with fewer samples is adjusted.<br>Cards with a performance score in Act 1 elite battles meeting the criteria (<strong>Attack ≥ 60<strong> or <strong>Total ≥ 110<strong>) are highlighted with a <strong>background color and a 🔥 icon<strong>.</p>
@@ -58,19 +58,19 @@
 <tbody>
 <tr>
 <td>Ageless Dream</td>
-<td style='text-align: right;'>+25.98</td>
+<td style='text-align: right;'>+26.59</td>
 <td style='text-align: right;'>48.9%</td>
 <td style='text-align: right;'>21.5%</td>
-<td style='text-align: right;'>45</td>
+<td style='text-align: right;'>47</td>
 <td style='text-align: right;'>56.8</td>
 <td style='text-align: right;'>43.2</td>
 <td style='text-align: right;'>100.0</td>
 </tr>
 <tr>
 <td>Speed Duel</td>
-<td style='text-align: right;'>+24.52</td>
+<td style='text-align: right;'>+24.45</td>
 <td style='text-align: right;'>45.2%</td>
-<td style='text-align: right;'>20.6%</td>
+<td style='text-align: right;'>20.7%</td>
 <td style='text-align: right;'>93</td>
 <td style='text-align: right;'>45.8</td>
 <td style='text-align: right;'>51.8</td>
@@ -78,9 +78,9 @@
 </tr>
 <tr>
 <td>Asteroid Belt</td>
-<td style='text-align: right;'>+24.02</td>
+<td style='text-align: right;'>+23.93</td>
 <td style='text-align: right;'>42.6%</td>
-<td style='text-align: right;'>18.6%</td>
+<td style='text-align: right;'>18.7%</td>
 <td style='text-align: right;'>197</td>
 <td style='text-align: right;'>50.5</td>
 <td style='text-align: right;'>53.1</td>
@@ -88,7 +88,7 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Water Gun</strong></td>
-<td style='text-align: right;'>+23.90</td>
+<td style='text-align: right;'>+23.86</td>
 <td style='text-align: right;'>48.7%</td>
 <td style='text-align: right;'>21.7%</td>
 <td style='text-align: right;'>39</td>
@@ -97,8 +97,18 @@
 <td style='text-align: right;'><strong><span style='color: red;'>115.0</span></strong></td>
 </tr>
 <tr>
+<td>Stardust Reverie</td>
+<td style='text-align: right;'>+23.43</td>
+<td style='text-align: right;'>44.4%</td>
+<td style='text-align: right;'>21.0%</td>
+<td style='text-align: right;'>81</td>
+<td style='text-align: right;'>51.1</td>
+<td style='text-align: right;'>49.8</td>
+<td style='text-align: right;'>101.0</td>
+</tr>
+<tr>
 <td>Bask in Stardust</td>
-<td style='text-align: right;'>+23.05</td>
+<td style='text-align: right;'>+22.98</td>
 <td style='text-align: right;'>43.5%</td>
 <td style='text-align: right;'>20.5%</td>
 <td style='text-align: right;'>108</td>
@@ -107,18 +117,8 @@
 <td style='text-align: right;'>104.6</td>
 </tr>
 <tr>
-<td>Stardust Reverie</td>
-<td style='text-align: right;'>+22.51</td>
-<td style='text-align: right;'>43.6%</td>
-<td style='text-align: right;'>21.1%</td>
-<td style='text-align: right;'>78</td>
-<td style='text-align: right;'>51.1</td>
-<td style='text-align: right;'>49.8</td>
-<td style='text-align: right;'>101.0</td>
-</tr>
-<tr>
 <td>Magic Converter</td>
-<td style='text-align: right;'>+22.48</td>
+<td style='text-align: right;'>+22.42</td>
 <td style='text-align: right;'>43.3%</td>
 <td style='text-align: right;'>20.9%</td>
 <td style='text-align: right;'>90</td>
@@ -128,7 +128,7 @@
 </tr>
 <tr>
 <td>🧰 Ballistic Shield</td>
-<td style='text-align: right;'>+21.83</td>
+<td style='text-align: right;'>+21.77</td>
 <td style='text-align: right;'>43.4%</td>
 <td style='text-align: right;'>21.6%</td>
 <td style='text-align: right;'>53</td>
@@ -138,9 +138,9 @@
 </tr>
 <tr>
 <td>Full Moon Howl</td>
-<td style='text-align: right;'>+21.32</td>
+<td style='text-align: right;'>+21.26</td>
 <td style='text-align: right;'>42.4%</td>
-<td style='text-align: right;'>21.0%</td>
+<td style='text-align: right;'>21.1%</td>
 <td style='text-align: right;'>85</td>
 <td style='text-align: right;'>51.5</td>
 <td style='text-align: right;'>39.9</td>
@@ -148,57 +148,57 @@
 </tr>
 <tr>
 <td>🧰 Wolf Fur</td>
-<td style='text-align: right;'>+20.57</td>
+<td style='text-align: right;'>+20.51</td>
 <td style='text-align: right;'>41.7%</td>
-<td style='text-align: right;'>21.1%</td>
+<td style='text-align: right;'>21.2%</td>
 <td style='text-align: right;'>84</td>
 <td style='text-align: right;'>46.9</td>
 <td style='text-align: right;'>41.4</td>
 <td style='text-align: right;'>88.3</td>
 </tr>
 <tr>
-<td>"Borrow" Materials</td>
-<td style='text-align: right;'>+19.41</td>
-<td style='text-align: right;'>40.4%</td>
-<td style='text-align: right;'>21.0%</td>
-<td style='text-align: right;'>94</td>
-<td style='text-align: right;'>50.8</td>
-<td style='text-align: right;'>46.9</td>
-<td style='text-align: right;'>97.7</td>
-</tr>
-<tr>
 <td>Satellite Illusion</td>
-<td style='text-align: right;'>+19.22</td>
-<td style='text-align: right;'>43.6%</td>
+<td style='text-align: right;'>+20.06</td>
+<td style='text-align: right;'>43.2%</td>
 <td style='text-align: right;'>21.8%</td>
-<td style='text-align: right;'>39</td>
+<td style='text-align: right;'>44</td>
 <td style='text-align: right;'>35.8</td>
 <td style='text-align: right;'>54.2</td>
 <td style='text-align: right;'>90.0</td>
 </tr>
 <tr>
-<td>Shoot the Moon</td>
-<td style='text-align: right;'>+18.70</td>
-<td style='text-align: right;'>38.9%</td>
-<td style='text-align: right;'>20.2%</td>
-<td style='text-align: right;'>149</td>
-<td style='text-align: right;'>58.6</td>
-<td style='text-align: right;'>51.1</td>
-<td style='text-align: right;'>109.7</td>
+<td>"Borrow" Materials</td>
+<td style='text-align: right;'>+19.34</td>
+<td style='text-align: right;'>40.4%</td>
+<td style='text-align: right;'>21.1%</td>
+<td style='text-align: right;'>94</td>
+<td style='text-align: right;'>50.8</td>
+<td style='text-align: right;'>46.9</td>
+<td style='text-align: right;'>97.7</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Alioth</strong></td>
-<td style='text-align: right;'>+18.20</td>
-<td style='text-align: right;'>39.7%</td>
+<td style='text-align: right;'>+19.09</td>
+<td style='text-align: right;'>40.6%</td>
 <td style='text-align: right;'>21.5%</td>
-<td style='text-align: right;'>68</td>
+<td style='text-align: right;'>69</td>
 <td style='text-align: right;'><strong><span style='color: red;'>67.6</span></strong></td>
 <td style='text-align: right;'>50.8</td>
 <td style='text-align: right;'><strong><span style='color: red;'>118.4</span></strong></td>
 </tr>
 <tr>
+<td>Shoot the Moon</td>
+<td style='text-align: right;'>+18.63</td>
+<td style='text-align: right;'>38.9%</td>
+<td style='text-align: right;'>20.3%</td>
+<td style='text-align: right;'>149</td>
+<td style='text-align: right;'>58.6</td>
+<td style='text-align: right;'>51.1</td>
+<td style='text-align: right;'>109.7</td>
+</tr>
+<tr>
 <td>Red Star Explosion</td>
-<td style='text-align: right;'>+17.75</td>
+<td style='text-align: right;'>+17.70</td>
 <td style='text-align: right;'>41.5%</td>
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>41</td>
@@ -207,18 +207,8 @@
 <td style='text-align: right;'>108.4</td>
 </tr>
 <tr>
-<td>Emergency Defense</td>
-<td style='text-align: right;'>+17.70</td>
-<td style='text-align: right;'>38.2%</td>
-<td style='text-align: right;'>20.5%</td>
-<td style='text-align: right;'>136</td>
-<td style='text-align: right;'>43.6</td>
-<td style='text-align: right;'>49.2</td>
-<td style='text-align: right;'>92.7</td>
-</tr>
-<tr>
 <td>Devour Desires</td>
-<td style='text-align: right;'>+17.67</td>
+<td style='text-align: right;'>+17.64</td>
 <td style='text-align: right;'>50.0%</td>
 <td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>20</td>
@@ -226,59 +216,69 @@
 <td style='text-align: right;'>37.8</td>
 <td style='text-align: right;'>85.1</td>
 </tr>
+<tr>
+<td>Emergency Defense</td>
+<td style='text-align: right;'>+17.63</td>
+<td style='text-align: right;'>38.2%</td>
+<td style='text-align: right;'>20.6%</td>
+<td style='text-align: right;'>136</td>
+<td style='text-align: right;'>43.6</td>
+<td style='text-align: right;'>49.2</td>
+<td style='text-align: right;'>92.7</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Mushroom Feast</strong></td>
-<td style='text-align: right;'>+17.63</td>
+<td style='text-align: right;'>+17.56</td>
 <td style='text-align: right;'>38.1%</td>
-<td style='text-align: right;'>20.5%</td>
+<td style='text-align: right;'>20.6%</td>
 <td style='text-align: right;'>139</td>
 <td style='text-align: right;'>53.5</td>
 <td style='text-align: right;'>61.3</td>
 <td style='text-align: right;'><strong><span style='color: red;'>114.8</span></strong></td>
 </tr>
-<tr>
-<td>Fluorescent Forest</td>
-<td style='text-align: right;'>+16.47</td>
-<td style='text-align: right;'>44.4%</td>
-<td style='text-align: right;'>22.0%</td>
-<td style='text-align: right;'>27</td>
-<td style='text-align: right;'>47.9</td>
-<td style='text-align: right;'>45.1</td>
-<td style='text-align: right;'>93.0</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Charged Tambourine</strong></td>
-<td style='text-align: right;'>+16.47</td>
+<td style='text-align: right;'>+16.44</td>
 <td style='text-align: right;'>44.4%</td>
-<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>27</td>
 <td style='text-align: right;'>54.9</td>
 <td style='text-align: right;'>55.7</td>
 <td style='text-align: right;'><strong><span style='color: red;'>110.6</span></strong></td>
 </tr>
 <tr>
+<td>Fluorescent Forest</td>
+<td style='text-align: right;'>+16.44</td>
+<td style='text-align: right;'>44.4%</td>
+<td style='text-align: right;'>22.1%</td>
+<td style='text-align: right;'>27</td>
+<td style='text-align: right;'>47.9</td>
+<td style='text-align: right;'>45.1</td>
+<td style='text-align: right;'>93.0</td>
+</tr>
+<tr>
 <td>Orthodox Rebellion</td>
-<td style='text-align: right;'>+15.66</td>
-<td style='text-align: right;'>36.3%</td>
-<td style='text-align: right;'>20.6%</td>
-<td style='text-align: right;'>146</td>
+<td style='text-align: right;'>+15.84</td>
+<td style='text-align: right;'>36.5%</td>
+<td style='text-align: right;'>20.7%</td>
+<td style='text-align: right;'>148</td>
 <td style='text-align: right;'>39.9</td>
 <td style='text-align: right;'>53.8</td>
 <td style='text-align: right;'>93.7</td>
 </tr>
 <tr>
-<td>Danmaku Notes</td>
-<td style='text-align: right;'>+15.58</td>
-<td style='text-align: right;'>34.5%</td>
-<td style='text-align: right;'>19.0%</td>
-<td style='text-align: right;'>278</td>
-<td style='text-align: right;'>36.6</td>
-<td style='text-align: right;'>48.9</td>
-<td style='text-align: right;'>85.5</td>
+<td>Ready For Burst</td>
+<td style='text-align: right;'>+15.54</td>
+<td style='text-align: right;'>36.5%</td>
+<td style='text-align: right;'>21.0%</td>
+<td style='text-align: right;'>126</td>
+<td style='text-align: right;'>41.4</td>
+<td style='text-align: right;'>44.0</td>
+<td style='text-align: right;'>85.4</td>
 </tr>
 <tr>
 <td>Heart Blossoms</td>
-<td style='text-align: right;'>+15.49</td>
+<td style='text-align: right;'>+15.46</td>
 <td style='text-align: right;'>45.5%</td>
 <td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>22</td>
@@ -286,11 +286,31 @@
 <td style='text-align: right;'>33.7</td>
 <td style='text-align: right;'>82.6</td>
 </tr>
+<tr>
+<td>Danmaku Notes</td>
+<td style='text-align: right;'>+15.37</td>
+<td style='text-align: right;'>34.4%</td>
+<td style='text-align: right;'>19.0%</td>
+<td style='text-align: right;'>282</td>
+<td style='text-align: right;'>36.6</td>
+<td style='text-align: right;'>48.9</td>
+<td style='text-align: right;'>85.5</td>
+</tr>
+<tr>
+<td>Rocket Broom</td>
+<td style='text-align: right;'>+15.23</td>
+<td style='text-align: right;'>34.3%</td>
+<td style='text-align: right;'>19.0%</td>
+<td style='text-align: right;'>283</td>
+<td style='text-align: right;'>40.9</td>
+<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>95.8</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Hand Warmer</strong></td>
-<td style='text-align: right;'>+15.17</td>
+<td style='text-align: right;'>+15.10</td>
 <td style='text-align: right;'>35.9%</td>
-<td style='text-align: right;'>20.7%</td>
+<td style='text-align: right;'>20.8%</td>
 <td style='text-align: right;'>142</td>
 <td style='text-align: right;'><strong><span style='color: red;'>61.3</span></strong></td>
 <td style='text-align: right;'>46.5</td>
@@ -298,49 +318,29 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 Milky Way</strong></td>
-<td style='text-align: right;'>+15.06</td>
+<td style='text-align: right;'>+15.01</td>
 <td style='text-align: right;'>40.0%</td>
-<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>35</td>
 <td style='text-align: right;'>54.2</td>
 <td style='text-align: right;'>64.2</td>
 <td style='text-align: right;'><strong><span style='color: red;'>118.4</span></strong></td>
 </tr>
 <tr>
-<td>Ready For Burst</td>
-<td style='text-align: right;'>+15.02</td>
-<td style='text-align: right;'>36.0%</td>
-<td style='text-align: right;'>21.0%</td>
-<td style='text-align: right;'>125</td>
-<td style='text-align: right;'>41.4</td>
-<td style='text-align: right;'>44.0</td>
-<td style='text-align: right;'>85.4</td>
-</tr>
-<tr>
 <td>Directional Laser</td>
-<td style='text-align: right;'>+15.02</td>
+<td style='text-align: right;'>+14.97</td>
 <td style='text-align: right;'>36.8%</td>
-<td style='text-align: right;'>21.8%</td>
+<td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>57</td>
 <td style='text-align: right;'>52.8</td>
 <td style='text-align: right;'>45.5</td>
 <td style='text-align: right;'>98.3</td>
 </tr>
-<tr>
-<td>Rocket Broom</td>
-<td style='text-align: right;'>+14.97</td>
-<td style='text-align: right;'>34.1%</td>
-<td style='text-align: right;'>19.1%</td>
-<td style='text-align: right;'>279</td>
-<td style='text-align: right;'>40.9</td>
-<td style='text-align: right;'>54.9</td>
-<td style='text-align: right;'>95.8</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Bright Starry Sky</strong></td>
-<td style='text-align: right;'>+14.87</td>
+<td style='text-align: right;'>+14.83</td>
 <td style='text-align: right;'>40.6%</td>
-<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>32</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.7</span></strong></td>
 <td style='text-align: right;'>60.7</td>
@@ -348,9 +348,9 @@
 </tr>
 <tr>
 <td>Meltdown</td>
-<td style='text-align: right;'>+14.45</td>
+<td style='text-align: right;'>+14.42</td>
 <td style='text-align: right;'>45.0%</td>
-<td style='text-align: right;'>22.1%</td>
+<td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>20</td>
 <td style='text-align: right;'>37.4</td>
 <td style='text-align: right;'>44.7</td>
@@ -358,9 +358,9 @@
 </tr>
 <tr>
 <td>Impatience</td>
-<td style='text-align: right;'>+13.59</td>
+<td style='text-align: right;'>+13.55</td>
 <td style='text-align: right;'>37.8%</td>
-<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>37</td>
 <td style='text-align: right;'>57.3</td>
 <td style='text-align: right;'>40.4</td>
@@ -368,7 +368,7 @@
 </tr>
 <tr>
 <td>Violin Solo</td>
-<td style='text-align: right;'>+13.41</td>
+<td style='text-align: right;'>+13.38</td>
 <td style='text-align: right;'>42.9%</td>
 <td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>21</td>
@@ -378,7 +378,7 @@
 </tr>
 <tr>
 <td>Bass of Taiko</td>
-<td style='text-align: right;'>+12.53</td>
+<td style='text-align: right;'>+12.48</td>
 <td style='text-align: right;'>34.4%</td>
 <td style='text-align: right;'>21.9%</td>
 <td style='text-align: right;'>61</td>
@@ -388,9 +388,9 @@
 </tr>
 <tr>
 <td>Unexplained Fever</td>
-<td style='text-align: right;'>+12.46</td>
+<td style='text-align: right;'>+12.41</td>
 <td style='text-align: right;'>34.2%</td>
-<td style='text-align: right;'>21.7%</td>
+<td style='text-align: right;'>21.8%</td>
 <td style='text-align: right;'>79</td>
 <td style='text-align: right;'>41.9</td>
 <td style='text-align: right;'>49.5</td>
@@ -398,17 +398,27 @@
 </tr>
 <tr>
 <td>Parting Woes</td>
-<td style='text-align: right;'>+11.97</td>
+<td style='text-align: right;'>+11.92</td>
 <td style='text-align: right;'>34.0%</td>
-<td style='text-align: right;'>22.0%</td>
+<td style='text-align: right;'>22.1%</td>
 <td style='text-align: right;'>50</td>
 <td style='text-align: right;'>27.7</td>
 <td style='text-align: right;'>34.9</td>
 <td style='text-align: right;'>62.6</td>
 </tr>
+<tr>
+<td>Shade</td>
+<td style='text-align: right;'>+11.71</td>
+<td style='text-align: right;'>38.5%</td>
+<td style='text-align: right;'>22.2%</td>
+<td style='text-align: right;'>26</td>
+<td style='text-align: right;'>44.3</td>
+<td style='text-align: right;'>53.5</td>
+<td style='text-align: right;'>97.8</td>
+</tr>
 <tr class="specialist-row">
 <td><strong>🔥 Rainbow Star Blast</strong></td>
-<td style='text-align: right;'>+11.74</td>
+<td style='text-align: right;'>+11.71</td>
 <td style='text-align: right;'>38.5%</td>
 <td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>26</td>
@@ -417,20 +427,10 @@
 <td style='text-align: right;'><strong><span style='color: red;'>115.4</span></strong></td>
 </tr>
 <tr>
-<td>Shade</td>
-<td style='text-align: right;'>+11.74</td>
-<td style='text-align: right;'>38.5%</td>
-<td style='text-align: right;'>22.2%</td>
-<td style='text-align: right;'>26</td>
-<td style='text-align: right;'>44.3</td>
-<td style='text-align: right;'>53.5</td>
-<td style='text-align: right;'>97.8</td>
-</tr>
-<tr>
 <td>Phoenix Wings Rise</td>
-<td style='text-align: right;'>+11.56</td>
+<td style='text-align: right;'>+11.52</td>
 <td style='text-align: right;'>36.4%</td>
-<td style='text-align: right;'>22.1%</td>
+<td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>33</td>
 <td style='text-align: right;'>45.1</td>
 <td style='text-align: right;'>40.9</td>
@@ -438,7 +438,7 @@
 </tr>
 <tr>
 <td>Money Shower</td>
-<td style='text-align: right;'>+10.91</td>
+<td style='text-align: right;'>+10.87</td>
 <td style='text-align: right;'>37.0%</td>
 <td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>27</td>
@@ -448,10 +448,10 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 Canned Food</strong></td>
-<td style='text-align: right;'>+10.62</td>
+<td style='text-align: right;'>+10.64</td>
 <td style='text-align: right;'>32.7%</td>
 <td style='text-align: right;'>22.1%</td>
-<td style='text-align: right;'>52</td>
+<td style='text-align: right;'>55</td>
 <td style='text-align: right;'>43.2</td>
 <td style='text-align: right;'>72.3</td>
 <td style='text-align: right;'><strong><span style='color: red;'>115.4</span></strong></td>
@@ -462,7 +462,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>Average money when visiting shops</strong>: 200.0 (Median: 209.0, N=215)</li>
+<li><strong>Average money when visiting shops</strong>: 200.6 (Median: 209.0, N=217)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -515,13 +515,13 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>With money in range: 151～300 Gold (N=144)</h4>
+<h4>With money in range: 151～300 Gold (N=145)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
 <ul>
 <li><span class="text-purchase">Danmaku Notes</span>: 20</li>
-<li><span class="text-purchase">🧰 Canned Food</span>: 17</li>
+<li><span class="text-purchase">🧰 Canned Food</span>: 18</li>
 <li><span class="text-purchase">🧰 Ballistic Shield</span>: 17</li>
 <li><span class="text-purchase">🧰 Water Gun</span>: 14</li>
 <li><span class="text-purchase">Speed Duel</span>: 12</li>
@@ -534,12 +534,12 @@
 <li><span class="text-purchase">Unexplained Fever</span>: 5</li>
 <li><span class="text-purchase">Emergency Defense</span>: 5</li>
 <li><span class="text-purchase">"Borrow" Materials</span>: 5</li>
+<li><span class="text-purchase">Luminous Mushroom</span>: 4</li>
 <li><span class="text-purchase">🧰 Energy Drink</span>: 4</li>
 <li><span class="text-purchase">Bask in Stardust</span>: 4</li>
 <li><span class="text-purchase">Devil's Codex</span>: 4</li>
 <li><span class="text-purchase">Hand Warmer</span>: 4</li>
 <li><span class="text-purchase">Orthodox Rebellion</span>: 4</li>
-<li><span class="text-purchase">🧰 Flashlight</span>: 3</li>
 </ul>
 </div>
 <div class="shop-item-sub-column">
@@ -562,7 +562,7 @@
 <h5> Top 20 Most Removed Cards
 <ul>
 <li><span class="text-remove">Hot Star Impact</span>: 61</li>
-<li><span class="text-remove">🌀 Creeping Hunger</span>: 13</li>
+<li><span class="text-remove">🌀 Creeping Hunger</span>: 14</li>
 <li><span class="text-remove">Boundary</span>: 9</li>
 <li><span class="text-remove">Stardust Defense</span>: 5</li>
 <li><span class="text-remove">🌀 Misfortune</span>: 3</li>
@@ -572,7 +572,7 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>With money in range: 301～ Gold (N=15)</h4>
+<h4>With money in range: 301～ Gold (N=16)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Cards
@@ -602,12 +602,12 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Purchased Exhibits
 <ul>
+<li><span class="text-exhibit">Membership Card</span>: 3</li>
 <li><span class="text-exhibit">Dream Catcher</span>: 3</li>
-<li><span class="text-exhibit">Membership Card</span>: 2</li>
+<li><span class="text-exhibit">Delicious Cookie</span>: 2</li>
 <li><span class="text-exhibit">Hakurei Amulet</span>: 1</li>
 <li><span class="text-exhibit">Robot Model</span>: 1</li>
 <li><span class="text-exhibit">Silver Pocket Watch</span>: 1</li>
-<li><span class="text-exhibit">Delicious Cookie</span>: 1</li>
 <li><span class="text-exhibit">Crow Tengu's Wing</span>: 1</li>
 <li><span class="text-exhibit">Keystone</span>: 1</li>
 <li><span class="text-exhibit">Tape</span>: 1</li>
@@ -616,8 +616,8 @@
 <div class="shop-item-sub-column">
 <h5> Top 20 Most Removed Cards
 <ul>
+<li><span class="text-remove">Hot Star Impact</span>: 5</li>
 <li><span class="text-remove">🌀 Misfortune</span>: 4</li>
-<li><span class="text-remove">Hot Star Impact</span>: 4</li>
 <li><span class="text-remove">Boundary</span>: 1</li>
 <li><span class="text-remove">Stardust Defense</span>: 1</li>
 </ul>

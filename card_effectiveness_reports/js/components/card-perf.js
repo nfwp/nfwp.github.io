@@ -47,7 +47,8 @@ let CP_pickDetailsCache = null;   // 読み込み済み: object / 失敗: false 
 // --- 攻撃δ / 防御δ (P-57) データ (data/card_delta_data.json・全キャラ 1 本) ---
 // build_card_delta_data.py (Step 8.5) が生成。参戦 50 以上・初期カード除外済みのカードにのみ値がある。
 // tn/td = 攻撃 (ターン) 参戦数 / 攻撃δ、hn/hd = 防御 (被弾) 参戦数 / 防御δ。
-let CP_deltaCache = null;   // 読み込み済み: { キャラ: { cardId: { tn, td, hn, hd } } } / 失敗: false / 未ロード: null
+let CP_deltaCache = null;   // 読み込み済み: { キャラ: { cardId: { t, h, stab, ... } } } / 失敗: false / 未ロード: null
+let CP_deltaSort = 'idx';   // Top40 の並び替え基準 (P-57 v4): idx = 指数 (δ) / sup = 上振れ貢献 E[Δ⁺] / mimp = 平均改善
 
 function ensureCardDeltaData() {
     if (CP_deltaCache !== null) return Promise.resolve(CP_deltaCache);
@@ -1149,6 +1150,12 @@ function _cpQbar(q, small) {
 
 const _cpDeltaFmt = (v, digits = 1) => (v == null ? '—' : ((v > 0 ? '+' : '') + v.toFixed(digits)));
 const _cpDeltaPct = v => (v == null ? '—' : (v * 100).toFixed(1) + '%');
+// 上振れ貢献 E[Δ⁺] = P(上振れ) × 上振れ幅。1 戦あたりの期待上振れ (下振れは 0 扱い)。
+// sh は同点を 0.5 戦として数えるため、厳密には同点分を差し引く (プロトタイプ supVal 準拠)
+function _cpSupVal(s) {
+    if (!s || s.sh == null || s.pos == null) return null;
+    return (s.sh - (s.zero || 0) / 2) * s.pos;
+}
 
 // 詳細行 (アコーディオン展開) の hstats — P-57 v3 (ユーザー指定の 11 項目)
 function _cpDeltaStats(side, row) {
@@ -1188,6 +1195,12 @@ document.addEventListener('click', e => {
     tr.after(ex);
     link.classList.add('open');
 });
+// Top40 の並び替えセレクト (P-57 v4: 指数 (δ) / 上振れ貢献 E[Δ⁺] / 平均改善)
+document.addEventListener('change', e => {
+    if (!e.target || e.target.id !== 'cp-delta-sort') return;
+    CP_deltaSort = e.target.value;
+    updateRankingExtras();
+});
 
 function createTendencyRankingHtml(aggData, cardNameCol, lang) {
     const L = UI_TEXT.card_list;
@@ -1204,11 +1217,23 @@ function createTendencyRankingHtml(aggData, cardNameCol, lang) {
     // δ データの取得: build_card_delta_data.py 側で参戦 50 以上・初期カード除外済み
     const withDelta = baseTendencyData.map(d => ({ d, dl: _getCardDelta(d.Card_ID) })).filter(x => x.dl);
     const fmtDelta = v => (v == null) ? 'N/A' : ((v > 0 ? '+' : '') + v.toFixed(1));
+    const fmtVal2 = v => (v == null) ? '—' : ((v > 0 ? '+' : '') + v.toFixed(2));
     const tdStyle = 'padding:2px 8px; border:1px solid #e2e8f0;';
-    // 1 表 = 1 side。列: # | カード名 | 活躍率 | 指数 (δ) | 分布 Q0→Q4 | 最終採用率
+    // 並び替え (P-57 v4): idx = 指数 (δ) / sup = 上振れ貢献 E[Δ⁺] / mimp = 平均改善。
+    // 指数列の値とヘッダは選択中の基準に切替 (プロトタイプの idxVal 方式)
+    const sortLabel = (CP_deltaSort === 'sup') ? L.tendency_sort_sup : (CP_deltaSort === 'mimp') ? L.tendency_sort_mimp : L.tendency_sort_idx;
+    // δ 選択時の列ヘッダは side 別 (攻撃 (δ) / 防御 (δ)) — sup/mimp は攻撃防御共通の指標名
+    const idxHeaderFor = side => (CP_deltaSort === 'idx') ? (side === 't' ? L.tendency_col_idx_t : L.tendency_col_idx_h) : sortLabel;
+    const sortHint = (CP_deltaSort === 'sup') ? (L.tendency_sup_hint || '') : (CP_deltaSort === 'mimp') ? (L.tendency_mimp_hint || '') : '';
+    const sortVal = s => {
+        if (CP_deltaSort === 'sup') { const v = _cpSupVal(s); return (v == null) ? -1e9 : v; }
+        if (CP_deltaSort === 'mimp') return (s.mimp == null) ? -1e9 : s.mimp;
+        return (s.idx == null) ? -1e9 : s.idx;
+    };
+    // 1 表 = 1 side。列: # | カード名 | 活躍率 | 指数 (並び替え基準) | 分布 Q0→Q4 | 最終採用率
     const mkTable = (side) => {
         const list = withDelta.filter(x => x.dl[side] != null)
-            .sort((a, b) => b.dl[side].idx - a.dl[side].idx).slice(0, 20);
+            .sort((a, b) => sortVal(b.dl[side]) - sortVal(a.dl[side])).slice(0, 40);
         const rows = list.map((x, i) => {
             const d = x.d, s = x.dl[side];
             const cardName = d[cardNameCol];
@@ -1218,13 +1243,17 @@ function createTendencyRankingHtml(aggData, cardNameCol, lang) {
                 .replace('{n}', s.n)
                 .replace('{sd}', s.sd == null ? '—' : s.sd.toFixed(2));
             const qtxt = s.q.map(q => Math.round(q * 100)).join(' / ');
-            const idxColor = s.idx > 0 ? '#1a7f37' : (s.idx < 0 ? '#c0392b' : '#333');
-            const miIcon = window.MI ? MI.icon(side === 't' ? 'atkd' : 'defd') : '';
+            const cur = (CP_deltaSort === 'sup') ? _cpSupVal(s) : (CP_deltaSort === 'mimp') ? s.mimp : s.idx;
+            const idxColor = cur > 0 ? '#1a7f37' : (cur < 0 ? '#c0392b' : '#333');
+            const curTxt = (CP_deltaSort === 'idx') ? fmtDelta(cur) : fmtVal2(cur);
+            // 並び替え基準が δ のときだけ MI ⓘ (定義ポップアップ) を出す
+            const miIcon = (window.MI && CP_deltaSort === 'idx') ? MI.icon(side === 't' ? 'atkd' : 'defd') : '';
+            const colTitle = sortHint ? ` title="${sortHint.replace(/"/g, '&quot;')}"` : '';
             return `<tr>` +
                 `<td style="${tdStyle} text-align:right; color:#64748b;">${i + 1}</td>` +
                 `<td class="cp-delta-name-cell" style="${tdStyle} text-align:left;"><strong class="cp-delta-link" data-card-id="${d.Card_ID}" title="${(L.tendency_click_hint || '').replace(/"/g, '&quot;')}">${cardName}</strong></td>` +
                 `<td style="${tdStyle} text-align:right;" title="${shineHint}"><b>${_cpDeltaPct(s.sh)}</b></td>` +
-                `<td style="${tdStyle} text-align:right; font-weight:bold; color:${idxColor};">${fmtDelta(s.idx)}${miIcon}</td>` +
+                `<td style="${tdStyle} text-align:right; font-weight:bold; color:${idxColor};"${colTitle}>${curTxt}${miIcon}</td>` +
                 `<td style="${tdStyle} text-align:center;">${_cpQbar(s.q)}<div class="cp-qtext">${qtxt}</div></td>` +
                 `<td style="${tdStyle} text-align:right;">${cells.finalStr}</td>` +
                 `</tr>`;
@@ -1234,18 +1263,23 @@ function createTendencyRankingHtml(aggData, cardNameCol, lang) {
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">#</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9; text-align:left;">${(lang === 'ja') ? 'カード名' : 'Card'}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_shine}</th>` +
-            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_idx}</th>` +
+            `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${idxHeaderFor(side)}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${L.tendency_col_dist}</th>` +
             `<th style="padding:3px 8px; border:1px solid #e2e8f0; background:#f1f5f9;">${H.final}${window.MI ? MI.icon('final') : ''}</th>` +
             `</tr>${rows}</table>`;
     };
     const attackTable = mkTable('t');
     const defenseTable = mkTable('h');
+    const sortOptions = [['idx', L.tendency_sort_idx], ['sup', L.tendency_sort_sup], ['mimp', L.tendency_sort_mimp]]
+        .map(o => `<option value="${o[0]}"${CP_deltaSort === o[0] ? ' selected' : ''}>${o[1]}</option>`).join('');
 
     return `
         ${headHtml}
-            <div style="font-size:11.5px; color:#64748b; margin:0 0 6px;">
-                ${L.tendency_dist_note} ｜ <b>${L.tendency_click_hint}</b>
+            <div style="display:flex; gap:14px; align-items:center; flex-wrap:wrap; font-size:12.5px; margin:0 0 6px;">
+                <label>並び替え (${(lang === 'ja') ? '降順' : 'descending'})
+                    <select id="cp-delta-sort" style="font-size:12.5px; padding:2px 4px;">${sortOptions}</select>
+                </label>
+                <span style="font-size:11.5px; color:#64748b;">${L.tendency_dist_note} ｜ ${L.tendency_click_hint}</span>
             </div>
             <div style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;">
                 <div style="flex: 1; min-width: 300px;">
