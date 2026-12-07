@@ -1998,6 +1998,22 @@ function rfAggregateSearchSummary(runs, actFilter, levelFilter) {
         avgSpelled: battleRuns ? spelledSum / battleRuns : null,
         deckTop: toTop(deckCount, 40).map(e => ({ ...e, pct: deckRuns ? (e.runs / deckRuns) * 100 : 0, up: (upInDeck.get(e.id) || 0), avg: deckRuns ? (copySum.get(e.id) || 0) / deckRuns : 0 })),
         upTop: toTop(upCount, 40).map(e => ({ ...e, pct: deckRuns ? (e.runs / deckRuns) * 100 : 0, avg: deckRuns ? (e.adds || 0) / deckRuns : 0 })),
+        // 種別別デッキ在籍 Top 20 (2026-12-07・ユーザー要望): 攻撃/防御/スキル/能力/パートナー (Friend)。
+        // deckCount を Type で再分類しただけなので、初期カード除外・Zhukeling 除外などの既存ルールを継承する。
+        deckTopByType: (() => {
+            const cardsLookup = (typeof ALL_DATA !== 'undefined' && ALL_DATA && ALL_DATA.lookup_tables) ? ALL_DATA.lookup_tables.cards : {};
+            const byType = {};
+            for (const [id, runs] of deckCount.entries()) {
+                const t = (cardsLookup[id] || {}).Type;
+                if (t) (byType[t] || (byType[t] = new Map())).set(id, runs);
+            }
+            const out = {};
+            for (const t of ['Attack', 'Defense', 'Skill', 'Ability', 'Friend']) {
+                if (!byType[t] || !byType[t].size) continue;
+                out[t] = toTop(byType[t], 20).map(e => ({ ...e, pct: deckRuns ? (e.runs / deckRuns) * 100 : 0, up: (upInDeck.get(e.id) || 0), avg: deckRuns ? (copySum.get(e.id) || 0) / deckRuns : 0 }));
+            }
+            return out;
+        })(),
     };
 }
 function rfSummaryListHtml(items, base, barClass) {
@@ -2043,6 +2059,12 @@ function rfRenderSearchSummaryHtml(agg) {
         spell: RF_SUM_T.sum_spell || 'スペル使用 平均 (推定)',
         deckTop: RF_SUM_T.sum_deck_top || 'デッキ在籍 Top 40 (初期カードを除く)',
         upTop: RF_SUM_T.sum_up_top || '強化 Top 40 (スキマ・店・イベントなど)',
+        byTypeTitle: RF_SUM_T.sum_by_type_title || 'デッキ在籍 Top 20 (種別別・初期カードを除く)',
+        typeAtk: RF_SUM_T.sum_type_atk || '攻撃 Top 20',
+        typeDef: RF_SUM_T.sum_type_def || '防御 Top 20',
+        typeSkill: RF_SUM_T.sum_type_skill || 'スキル Top 20',
+        typeAbility: RF_SUM_T.sum_type_ability || '能力 Top 20',
+        typeFriend: RF_SUM_T.sum_type_friend || 'パートナー Top 20',
         note: RF_SUM_T.sum_note || '',
     };
     const stageTxt = agg.stageMode ? T.stage(agg.actFilter, agg.levelFilter) : T.final;
@@ -2053,6 +2075,21 @@ function rfRenderSearchSummaryHtml(agg) {
         `${T.dmg}: ${fmt(agg.avgDmg)}`,
         `${T.spell}: ${fmt(agg.avgSpelled)}`,
     ].map(c => `<span class="rf-sum-chip">${c}</span>`).join('');
+    // 種別別デッキ在籍 Top 20 (details 折りたたみ・2026-12-07): 攻撃/防御/スキル/能力/パートナー (Friend)
+    const typeOrder = [['Attack', T.typeAtk], ['Defense', T.typeDef], ['Skill', T.typeSkill], ['Ability', T.typeAbility], ['Friend', T.typeFriend]];
+    const typeCols = typeOrder.map(([t, lbl]) => {
+        const list = (agg.deckTopByType || {})[t];
+        if (!list || !list.length) return '';
+        return `<div class="rf-summary-col rf-summary-col-narrow">
+            <div class="rf-sum-col-title">${lbl} <span class="rf-sum-base">(${agg.nDeckRuns.toLocaleString()})</span></div>
+            ${rfSummaryListHtml(list, agg.nDeckRuns, 'rf-sumbar-deck')}
+        </div>`;
+    }).join('');
+    const byTypeHtml = typeCols ? `
+            <details class="rf-sum-types">
+                <summary>${T.byTypeTitle} <span class="rf-sum-base">(${agg.nDeckRuns.toLocaleString()})</span></summary>
+                <div class="rf-summary-cols rf-summary-cols-types">${typeCols}</div>
+            </details>` : '';
     return `
         <div class="rf-summary">
             <div class="rf-summary-head">${T.title}<span class="rf-sum-stage">${escAttr(stageTxt)}</span></div>
@@ -2067,6 +2104,7 @@ function rfRenderSearchSummaryHtml(agg) {
                     ${rfSummaryListHtml(agg.upTop, agg.nDeckRuns, 'rf-sumbar-pick')}
                 </div>
             </div>
+            ${byTypeHtml}
             <p class="rf-sum-note">${T.note}</p>
         </div>`;
 }
