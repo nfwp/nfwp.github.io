@@ -4,7 +4,7 @@
 <div class="tendency-text">
 <ul>
 <li><strong>休憩（回復）を選択した時の平均HP</strong>: 36.6 (中央値: 34.0, N=116)</li>
-<li><strong>カード強化を選択した時の平均HP</strong>: 54.0 (中央値: 56.0, N=835)</li>
+<li><strong>カード強化を選択した時の平均HP</strong>: 54.1 (中央値: 56.0, N=853)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -14,12 +14,12 @@
 <h4>Gap/Shopでの優先強化カード Top 20</h4>
 <div class="two-column-container">
 <div class="column"><ul>
-<li>二重結界: 104回</li>
+<li>二重結界: 106回</li>
 <li>長袖善舞: 95回</li>
-<li>聖地巡礼: 54回</li>
-<li>昇天脚: 41回</li>
+<li>聖地巡礼: 55回</li>
+<li>昇天脚: 42回</li>
+<li>陰陽宝玉: 38回</li>
 <li>護身の霊符: 38回</li>
-<li>陰陽宝玉: 37回</li>
 <li>弾幕対決: 33回</li>
 <li>住吉三神: 30回</li>
 <li>均衡の玉: 30回</li>
@@ -28,20 +28,20 @@
 <div class="column"><ul>
 <li>結界猛撃: 24回</li>
 <li>緊縛陣: 19回</li>
+<li>明珠暗投: 18回</li>
 <li>清めの儀式: 16回</li>
-<li>明珠暗投: 16回</li>
 <li>満月の咆哮: 13回</li>
+<li>弾幕退治: 12回</li>
 <li>常置陣: 12回</li>
 <li>務光の雷弾: 12回</li>
-<li>弾幕退治: 11回</li>
 <li>龍殺陣: 11回</li>
 <li>紅内勁: 11回</li>
 </ul></div>
 </div>
 <h3>2. エリートマスへの挑戦傾向</h3>
 <ul>
-<li><strong>エリート挑戦時の平均HP</strong>: 50.4 (中央値: 51.0, N=506)</li>
-<li><strong>通常戦闘選択時の平均HP</strong>: 61.5 (中央値: 68.0, N=1549)</li>
+<li><strong>エリート挑戦時の平均HP</strong>: 50.5 (中央値: 51.0, N=512)</li>
+<li><strong>通常戦闘選択時の平均HP</strong>: 61.5 (中央値: 68.0, N=1575)</li>
 </ul>
 <h4>2.1 Act 1 エリート挑戦・影響度カード分析 (Top 40)</h4>
 <p>カードの所持・非所持がエリートマスへの挑戦率に与える影響をスコア化しました。スコアが高いほど、そのカードがエリート挑戦を後押ししていることを示します。サンプル数が少ないカードの影響度は補正されています。<br>また、Act1エリート戦でのパフォーマンスにおいて、<strong>攻撃偏差値が60以上<strong>、または<strong>合計値が110以上<strong>のカードは、<strong>背景色と🔥アイコン<strong>で強調表示されます。</p>
@@ -59,59 +59,69 @@
 <tbody>
 <tr class="specialist-row">
 <td><strong>🔥 神社の日常</strong></td>
-<td style='text-align: right;'>+28.20</td>
+<td style='text-align: right;'>+28.27</td>
 <td style='text-align: right;'>54.8%</td>
-<td style='text-align: right;'>24.0%</td>
+<td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>42</td>
-<td style='text-align: right;'>43.1</td>
+<td style='text-align: right;'>42.8</td>
 <td style='text-align: right;'>70.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>113.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>113.2</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 缶詰</strong></td>
-<td style='text-align: right;'>+27.21</td>
+<td style='text-align: right;'>+27.28</td>
 <td style='text-align: right;'>57.6%</td>
-<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>33</td>
 <td style='text-align: right;'>47.9</td>
 <td style='text-align: right;'>73.2</td>
 <td style='text-align: right;'><strong><span style='color: red;'>121.1</span></strong></td>
 </tr>
+<tr class="specialist-row">
+<td><strong>🔥 博麗神拳</strong></td>
+<td style='text-align: right;'>+25.32</td>
+<td style='text-align: right;'>54.3%</td>
+<td style='text-align: right;'>24.0%</td>
+<td style='text-align: right;'>35</td>
+<td style='text-align: right;'>55.4</td>
+<td style='text-align: right;'>59.0</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.4</span></strong></td>
+</tr>
+<tr>
+<td>🧰 ライオットシールド</td>
+<td style='text-align: right;'>+24.92</td>
+<td style='text-align: right;'>60.9%</td>
+<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>23</td>
+<td style='text-align: right;'>35.3</td>
+<td style='text-align: right;'>55.4</td>
+<td style='text-align: right;'>90.7</td>
+</tr>
 <tr>
 <td>厄祓い</td>
-<td style='text-align: right;'>+25.34</td>
-<td style='text-align: right;'>48.4%</td>
-<td style='text-align: right;'>23.1%</td>
-<td style='text-align: right;'>126</td>
+<td style='text-align: right;'>+24.32</td>
+<td style='text-align: right;'>47.3%</td>
+<td style='text-align: right;'>23.0%</td>
+<td style='text-align: right;'>131</td>
 <td style='text-align: right;'>47.7</td>
 <td style='text-align: right;'>45.8</td>
 <td style='text-align: right;'>93.5</td>
 </tr>
 <tr class="specialist-row">
-<td><strong>🔥 博麗神拳</strong></td>
-<td style='text-align: right;'>+25.25</td>
-<td style='text-align: right;'>54.3%</td>
-<td style='text-align: right;'>24.1%</td>
-<td style='text-align: right;'>35</td>
-<td style='text-align: right;'>56.0</td>
-<td style='text-align: right;'>58.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.2</span></strong></td>
-</tr>
-<tr>
-<td>🧰 ライオットシールド</td>
-<td style='text-align: right;'>+24.86</td>
-<td style='text-align: right;'>60.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>23</td>
-<td style='text-align: right;'>35.3</td>
-<td style='text-align: right;'>55.1</td>
-<td style='text-align: right;'>90.4</td>
+<td><strong>🔥 陰陽血印</strong></td>
+<td style='text-align: right;'>+23.36</td>
+<td style='text-align: right;'>47.3%</td>
+<td style='text-align: right;'>23.9%</td>
+<td style='text-align: right;'>55</td>
+<td style='text-align: right;'>51.8</td>
+<td style='text-align: right;'>66.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.2</span></strong></td>
 </tr>
 <tr>
 <td>御神酒</td>
-<td style='text-align: right;'>+22.99</td>
+<td style='text-align: right;'>+23.07</td>
 <td style='text-align: right;'>46.8%</td>
-<td style='text-align: right;'>23.8%</td>
+<td style='text-align: right;'>23.7%</td>
 <td style='text-align: right;'>77</td>
 <td style='text-align: right;'>44.0</td>
 <td style='text-align: right;'>47.1</td>
@@ -119,129 +129,109 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 桜の舞</strong></td>
-<td style='text-align: right;'>+22.97</td>
+<td style='text-align: right;'>+23.05</td>
 <td style='text-align: right;'>46.9%</td>
-<td style='text-align: right;'>23.9%</td>
+<td style='text-align: right;'>23.8%</td>
 <td style='text-align: right;'>64</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.2</span></strong></td>
-<td style='text-align: right;'>35.3</td>
-<td style='text-align: right;'>95.6</td>
+<td style='text-align: right;'>36.7</td>
+<td style='text-align: right;'>96.9</td>
 </tr>
 <tr>
 <td>真のカリスマ</td>
-<td style='text-align: right;'>+22.42</td>
+<td style='text-align: right;'>+22.50</td>
 <td style='text-align: right;'>46.4%</td>
-<td style='text-align: right;'>24.0%</td>
+<td style='text-align: right;'>23.9%</td>
 <td style='text-align: right;'>56</td>
 <td style='text-align: right;'>43.7</td>
-<td style='text-align: right;'>43.4</td>
-<td style='text-align: right;'>87.1</td>
-</tr>
-<tr class="specialist-row">
-<td><strong>🔥 陰陽血印</strong></td>
-<td style='text-align: right;'>+22.09</td>
-<td style='text-align: right;'>46.2%</td>
-<td style='text-align: right;'>24.1%</td>
-<td style='text-align: right;'>52</td>
-<td style='text-align: right;'>51.8</td>
-<td style='text-align: right;'>66.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.2</span></strong></td>
+<td style='text-align: right;'>43.7</td>
+<td style='text-align: right;'>87.5</td>
 </tr>
 <tr>
 <td>護身の霊符</td>
-<td style='text-align: right;'>+22.09</td>
+<td style='text-align: right;'>+22.14</td>
 <td style='text-align: right;'>43.9%</td>
 <td style='text-align: right;'>21.8%</td>
 <td style='text-align: right;'>262</td>
 <td style='text-align: right;'>36.1</td>
-<td style='text-align: right;'>51.3</td>
-<td style='text-align: right;'>87.3</td>
+<td style='text-align: right;'>51.5</td>
+<td style='text-align: right;'>87.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 超高速飛行体</strong></td>
-<td style='text-align: right;'>+21.88</td>
+<td style='text-align: right;'>+21.94</td>
 <td style='text-align: right;'>56.5%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>23</td>
-<td style='text-align: right;'>56.6</td>
-<td style='text-align: right;'>56.9</td>
+<td style='text-align: right;'>56.0</td>
+<td style='text-align: right;'>57.6</td>
 <td style='text-align: right;'><strong><span style='color: red;'>113.5</span></strong></td>
 </tr>
 <tr class="specialist-row">
+<td><strong>🔥 明珠暗投</strong></td>
+<td style='text-align: right;'>+21.84</td>
+<td style='text-align: right;'>45.4%</td>
+<td style='text-align: right;'>23.5%</td>
+<td style='text-align: right;'>97</td>
+<td style='text-align: right;'><strong><span style='color: red;'>63.3</span></strong></td>
+<td style='text-align: right;'>52.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>115.4</span></strong></td>
+</tr>
+<tr class="specialist-row">
 <td><strong>🔥 宝塔の威光</strong></td>
-<td style='text-align: right;'>+21.40</td>
+<td style='text-align: right;'>+21.49</td>
 <td style='text-align: right;'>45.5%</td>
-<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>55</td>
-<td style='text-align: right;'><strong><span style='color: red;'>67.4</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>68.7</span></strong></td>
 <td style='text-align: right;'>52.6</td>
-<td style='text-align: right;'><strong><span style='color: red;'>120.0</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>121.3</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 常置陣</strong></td>
-<td style='text-align: right;'>+21.21</td>
+<td style='text-align: right;'>+21.28</td>
 <td style='text-align: right;'>44.0%</td>
 <td style='text-align: right;'>22.7%</td>
 <td style='text-align: right;'>182</td>
-<td style='text-align: right;'><strong><span style='color: red;'>68.7</span></strong></td>
-<td style='text-align: right;'>47.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>116.4</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>67.4</span></strong></td>
+<td style='text-align: right;'>47.9</td>
+<td style='text-align: right;'><strong><span style='color: red;'>115.4</span></strong></td>
 </tr>
 <tr>
 <td>自由自在</td>
-<td style='text-align: right;'>+21.16</td>
+<td style='text-align: right;'>+21.24</td>
 <td style='text-align: right;'>44.8%</td>
 <td style='text-align: right;'>23.6%</td>
 <td style='text-align: right;'>96</td>
 <td style='text-align: right;'>51.3</td>
-<td style='text-align: right;'>43.1</td>
-<td style='text-align: right;'>94.4</td>
-</tr>
-<tr class="specialist-row">
-<td><strong>🔥 博麗縁日</strong></td>
-<td style='text-align: right;'>+20.79</td>
-<td style='text-align: right;'>44.8%</td>
-<td style='text-align: right;'>24.0%</td>
-<td style='text-align: right;'>58</td>
-<td style='text-align: right;'><strong><span style='color: red;'>62.7</span></strong></td>
-<td style='text-align: right;'>55.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>118.4</span></strong></td>
+<td style='text-align: right;'>43.4</td>
+<td style='text-align: right;'>94.7</td>
 </tr>
 <tr>
 <td>緊縛陣</td>
-<td style='text-align: right;'>+20.74</td>
+<td style='text-align: right;'>+20.80</td>
 <td style='text-align: right;'>43.0%</td>
-<td style='text-align: right;'>22.3%</td>
+<td style='text-align: right;'>22.2%</td>
 <td style='text-align: right;'>230</td>
 <td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'>46.6</td>
-<td style='text-align: right;'>98.2</td>
-</tr>
-<tr class="specialist-row">
-<td><strong>🔥 明珠暗投</strong></td>
-<td style='text-align: right;'>+20.73</td>
-<td style='text-align: right;'>44.4%</td>
-<td style='text-align: right;'>23.7%</td>
-<td style='text-align: right;'>90</td>
-<td style='text-align: right;'><strong><span style='color: red;'>63.3</span></strong></td>
-<td style='text-align: right;'>51.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>114.8</span></strong></td>
+<td style='text-align: right;'>46.9</td>
+<td style='text-align: right;'>98.4</td>
 </tr>
 <tr>
-<td>陰陽宝玉</td>
-<td style='text-align: right;'>+19.79</td>
-<td style='text-align: right;'>42.4%</td>
-<td style='text-align: right;'>22.6%</td>
-<td style='text-align: right;'>205</td>
-<td style='text-align: right;'>45.5</td>
-<td style='text-align: right;'>53.9</td>
-<td style='text-align: right;'>99.4</td>
+<td>静穏</td>
+<td style='text-align: right;'>+20.65</td>
+<td style='text-align: right;'>44.9%</td>
+<td style='text-align: right;'>24.0%</td>
+<td style='text-align: right;'>49</td>
+<td style='text-align: right;'>50.3</td>
+<td style='text-align: right;'>56.3</td>
+<td style='text-align: right;'>106.5</td>
 </tr>
 <tr>
 <td>🧰 水鉄砲</td>
-<td style='text-align: right;'>+19.60</td>
+<td style='text-align: right;'>+19.66</td>
 <td style='text-align: right;'>52.0%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>25</td>
 <td style='text-align: right;'>38.4</td>
 <td style='text-align: right;'>64.7</td>
@@ -249,19 +239,29 @@
 </tr>
 <tr>
 <td>博麗幻影</td>
-<td style='text-align: right;'>+19.60</td>
+<td style='text-align: right;'>+19.66</td>
 <td style='text-align: right;'>52.0%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>25</td>
 <td style='text-align: right;'>53.1</td>
 <td style='text-align: right;'>46.3</td>
 <td style='text-align: right;'>99.5</td>
 </tr>
 <tr>
+<td>陰陽宝玉</td>
+<td style='text-align: right;'>+19.53</td>
+<td style='text-align: right;'>42.1%</td>
+<td style='text-align: right;'>22.6%</td>
+<td style='text-align: right;'>209</td>
+<td style='text-align: right;'>45.5</td>
+<td style='text-align: right;'>53.9</td>
+<td style='text-align: right;'>99.4</td>
+</tr>
+<tr>
 <td>幻想一重</td>
-<td style='text-align: right;'>+19.25</td>
+<td style='text-align: right;'>+19.32</td>
 <td style='text-align: right;'>50.0%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>28</td>
 <td style='text-align: right;'>53.9</td>
 <td style='text-align: right;'>44.0</td>
@@ -269,19 +269,29 @@
 </tr>
 <tr>
 <td>二色蓮花蝶</td>
-<td style='text-align: right;'>+19.25</td>
+<td style='text-align: right;'>+19.32</td>
 <td style='text-align: right;'>50.0%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>28</td>
 <td style='text-align: right;'>54.8</td>
-<td style='text-align: right;'>39.3</td>
-<td style='text-align: right;'>94.1</td>
+<td style='text-align: right;'>40.2</td>
+<td style='text-align: right;'>95.0</td>
+</tr>
+<tr class="specialist-row">
+<td><strong>🔥 博麗縁日</strong></td>
+<td style='text-align: right;'>+18.72</td>
+<td style='text-align: right;'>42.6%</td>
+<td style='text-align: right;'>23.9%</td>
+<td style='text-align: right;'>68</td>
+<td style='text-align: right;'><strong><span style='color: red;'>62.1</span></strong></td>
+<td style='text-align: right;'>56.0</td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.1</span></strong></td>
 </tr>
 <tr>
 <td>満月の咆哮</td>
-<td style='text-align: right;'>+18.38</td>
+<td style='text-align: right;'>+18.46</td>
 <td style='text-align: right;'>42.3%</td>
-<td style='text-align: right;'>23.9%</td>
+<td style='text-align: right;'>23.8%</td>
 <td style='text-align: right;'>78</td>
 <td style='text-align: right;'>53.7</td>
 <td style='text-align: right;'>54.2</td>
@@ -289,9 +299,9 @@
 </tr>
 <tr>
 <td>結界猛撃</td>
-<td style='text-align: right;'>+18.34</td>
+<td style='text-align: right;'>+18.42</td>
 <td style='text-align: right;'>41.7%</td>
-<td style='text-align: right;'>23.4%</td>
+<td style='text-align: right;'>23.3%</td>
 <td style='text-align: right;'>139</td>
 <td style='text-align: right;'>55.1</td>
 <td style='text-align: right;'>48.7</td>
@@ -299,9 +309,9 @@
 </tr>
 <tr>
 <td>神降ろしの修行</td>
-<td style='text-align: right;'>+18.27</td>
+<td style='text-align: right;'>+18.34</td>
 <td style='text-align: right;'>48.3%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>29</td>
 <td style='text-align: right;'>50.5</td>
 <td style='text-align: right;'>53.4</td>
@@ -309,59 +319,39 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 メルラン・ソロライブ</strong></td>
-<td style='text-align: right;'>+17.98</td>
+<td style='text-align: right;'>+18.07</td>
 <td style='text-align: right;'>42.1%</td>
-<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>57</td>
 <td style='text-align: right;'><strong><span style='color: red;'>66.4</span></strong></td>
-<td style='text-align: right;'>34.6</td>
-<td style='text-align: right;'>100.9</td>
+<td style='text-align: right;'>36.1</td>
+<td style='text-align: right;'>102.4</td>
 </tr>
 <tr>
 <td>夢の御札</td>
-<td style='text-align: right;'>+17.81</td>
+<td style='text-align: right;'>+17.89</td>
 <td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>41</td>
 <td style='text-align: right;'>54.2</td>
-<td style='text-align: right;'>32.6</td>
-<td style='text-align: right;'>86.8</td>
+<td style='text-align: right;'>33.6</td>
+<td style='text-align: right;'>87.9</td>
 </tr>
 <tr>
 <td>幻想辺境</td>
-<td style='text-align: right;'>+17.81</td>
+<td style='text-align: right;'>+17.89</td>
 <td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>41</td>
 <td style='text-align: right;'>29.5</td>
 <td style='text-align: right;'>47.4</td>
 <td style='text-align: right;'>77.0</td>
 </tr>
 <tr>
-<td>🌀 嫉妬</td>
-<td style='text-align: right;'>+17.81</td>
-<td style='text-align: right;'>43.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>41</td>
-<td style='text-align: right;'>39.3</td>
-<td style='text-align: right;'>41.4</td>
-<td style='text-align: right;'>80.7</td>
-</tr>
-<tr class="specialist-row">
-<td><strong>🔥 静穏</strong></td>
-<td style='text-align: right;'>+17.79</td>
-<td style='text-align: right;'>42.6%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>47</td>
-<td style='text-align: right;'>49.5</td>
-<td style='text-align: right;'>63.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>113.4</span></strong></td>
-</tr>
-<tr>
 <td>紅内勁</td>
-<td style='text-align: right;'>+17.79</td>
+<td style='text-align: right;'>+17.87</td>
 <td style='text-align: right;'>43.2%</td>
-<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>24.1%</td>
 <td style='text-align: right;'>44</td>
 <td style='text-align: right;'>37.3</td>
 <td style='text-align: right;'>48.2</td>
@@ -369,93 +359,103 @@
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 金剛身</strong></td>
-<td style='text-align: right;'>+17.77</td>
+<td style='text-align: right;'>+17.85</td>
 <td style='text-align: right;'>41.7%</td>
-<td style='text-align: right;'>23.9%</td>
+<td style='text-align: right;'>23.8%</td>
 <td style='text-align: right;'>84</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.7</span></strong></td>
-<td style='text-align: right;'>42.1</td>
-<td style='text-align: right;'>102.8</td>
-</tr>
-<tr>
-<td>クリーンエネルギー</td>
-<td style='text-align: right;'>+17.33</td>
-<td style='text-align: right;'>46.7%</td>
-<td style='text-align: right;'>24.3%</td>
-<td style='text-align: right;'>30</td>
-<td style='text-align: right;'>49.2</td>
-<td style='text-align: right;'>56.3</td>
-<td style='text-align: right;'>105.5</td>
-</tr>
-<tr>
-<td>浄化活動</td>
-<td style='text-align: right;'>+17.24</td>
-<td style='text-align: right;'>41.1%</td>
-<td style='text-align: right;'>23.9%</td>
-<td style='text-align: right;'>90</td>
-<td style='text-align: right;'>40.2</td>
-<td style='text-align: right;'>44.9</td>
-<td style='text-align: right;'>85.1</td>
-</tr>
-<tr>
-<td>埴輪の造形</td>
-<td style='text-align: right;'>+17.10</td>
-<td style='text-align: right;'>41.7%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>48</td>
-<td style='text-align: right;'>41.0</td>
-<td style='text-align: right;'>61.6</td>
-<td style='text-align: right;'>102.6</td>
-</tr>
-<tr>
-<td>作戦姿勢</td>
-<td style='text-align: right;'>+17.10</td>
-<td style='text-align: right;'>41.7%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>48</td>
-<td style='text-align: right;'>47.1</td>
-<td style='text-align: right;'>47.9</td>
-<td style='text-align: right;'>95.1</td>
-</tr>
-<tr>
-<td>飛光虫ネスト</td>
-<td style='text-align: right;'>+17.06</td>
-<td style='text-align: right;'>42.9%</td>
-<td style='text-align: right;'>24.2%</td>
-<td style='text-align: right;'>42</td>
-<td style='text-align: right;'>55.4</td>
-<td style='text-align: right;'>33.6</td>
-<td style='text-align: right;'>89.0</td>
+<td style='text-align: right;'>42.8</td>
+<td style='text-align: right;'>103.4</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 亜空点穴</strong></td>
-<td style='text-align: right;'>+16.77</td>
-<td style='text-align: right;'>40.3%</td>
-<td style='text-align: right;'>23.5%</td>
-<td style='text-align: right;'>134</td>
+<td style='text-align: right;'>+17.49</td>
+<td style='text-align: right;'>40.9%</td>
+<td style='text-align: right;'>23.4%</td>
+<td style='text-align: right;'>137</td>
 <td style='text-align: right;'><strong><span style='color: red;'>63.9</span></strong></td>
-<td style='text-align: right;'>59.4</td>
-<td style='text-align: right;'><strong><span style='color: red;'>123.3</span></strong></td>
+<td style='text-align: right;'>60.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>124.2</span></strong></td>
+</tr>
+<tr>
+<td>浄化活動</td>
+<td style='text-align: right;'>+17.33</td>
+<td style='text-align: right;'>41.1%</td>
+<td style='text-align: right;'>23.8%</td>
+<td style='text-align: right;'>90</td>
+<td style='text-align: right;'>40.2</td>
+<td style='text-align: right;'>45.2</td>
+<td style='text-align: right;'>85.4</td>
+</tr>
+<tr>
+<td>作戦姿勢</td>
+<td style='text-align: right;'>+17.18</td>
+<td style='text-align: right;'>41.7%</td>
+<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>48</td>
+<td style='text-align: right;'>46.9</td>
+<td style='text-align: right;'>47.7</td>
+<td style='text-align: right;'>94.6</td>
+</tr>
+<tr>
+<td>埴輪の造形</td>
+<td style='text-align: right;'>+17.18</td>
+<td style='text-align: right;'>41.7%</td>
+<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>48</td>
+<td style='text-align: right;'>43.1</td>
+<td style='text-align: right;'>54.5</td>
+<td style='text-align: right;'>97.6</td>
+</tr>
+<tr>
+<td>🌀 嫉妬</td>
+<td style='text-align: right;'>+17.15</td>
+<td style='text-align: right;'>42.2%</td>
+<td style='text-align: right;'>24.1%</td>
+<td style='text-align: right;'>45</td>
+<td style='text-align: right;'>39.3</td>
+<td style='text-align: right;'>42.1</td>
+<td style='text-align: right;'>81.4</td>
 </tr>
 <tr>
 <td>境界上空</td>
-<td style='text-align: right;'>+16.74</td>
+<td style='text-align: right;'>+16.82</td>
 <td style='text-align: right;'>40.3%</td>
-<td style='text-align: right;'>23.6%</td>
+<td style='text-align: right;'>23.5%</td>
 <td style='text-align: right;'>129</td>
-<td style='text-align: right;'>50.3</td>
-<td style='text-align: right;'>58.6</td>
-<td style='text-align: right;'>108.9</td>
+<td style='text-align: right;'>49.7</td>
+<td style='text-align: right;'>59.8</td>
+<td style='text-align: right;'>109.6</td>
+</tr>
+<tr>
+<td>🧰 今泉影狼の毛</td>
+<td style='text-align: right;'>+16.54</td>
+<td style='text-align: right;'>39.8%</td>
+<td style='text-align: right;'>23.2%</td>
+<td style='text-align: right;'>166</td>
+<td style='text-align: right;'>47.1</td>
+<td style='text-align: right;'>56.6</td>
+<td style='text-align: right;'>103.7</td>
+</tr>
+<tr>
+<td>クリーンエネルギー</td>
+<td style='text-align: right;'>+16.49</td>
+<td style='text-align: right;'>45.2%</td>
+<td style='text-align: right;'>24.2%</td>
+<td style='text-align: right;'>31</td>
+<td style='text-align: right;'>49.0</td>
+<td style='text-align: right;'>56.9</td>
+<td style='text-align: right;'>105.9</td>
 </tr>
 <tr>
 <td>境界遊行</td>
-<td style='text-align: right;'>+16.35</td>
+<td style='text-align: right;'>+16.42</td>
 <td style='text-align: right;'>44.1%</td>
-<td style='text-align: right;'>24.3%</td>
+<td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>34</td>
 <td style='text-align: right;'>54.5</td>
-<td style='text-align: right;'>46.9</td>
-<td style='text-align: right;'>101.4</td>
+<td style='text-align: right;'>46.6</td>
+<td style='text-align: right;'>101.1</td>
 </tr>
 </tbody>
 </table>
@@ -463,7 +463,7 @@
 <div class="tendency-container">
 <div class="tendency-text">
 <ul>
-<li><strong>ショップ訪問時の平均所持金</strong>: 179.7 (中央値: 167.0, N=232)</li>
+<li><strong>ショップ訪問時の平均所持金</strong>: 180.8 (中央値: 168.0, N=234)</li>
 </ul>
 </div>
 <div class="tendency-graph">
@@ -518,7 +518,7 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>所持金 151～300円 の場合 (N=114)</h4>
+<h4>所持金 151～300円 の場合 (N=115)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> よく購入されるカード Top 20
@@ -526,17 +526,17 @@
 <li><span class="text-purchase">🧰 ライオットシールド</span>: 11回</li>
 <li><span class="text-purchase">🧰 缶詰</span>: 10回</li>
 <li><span class="text-purchase">長袖善舞</span>: 9回</li>
-<li><span class="text-purchase">クリーンエネルギー</span>: 7回</li>
+<li><span class="text-purchase">クリーンエネルギー</span>: 8回</li>
 <li><span class="text-purchase">歴史喰い</span>: 7回</li>
 <li><span class="text-purchase">きゅうりミサイル</span>: 7回</li>
 <li><span class="text-purchase">護身の霊符</span>: 6回</li>
 <li><span class="text-purchase">🧰 水鉄砲</span>: 5回</li>
 <li><span class="text-purchase">清めの儀式</span>: 5回</li>
+<li><span class="text-purchase">住吉三神</span>: 4回</li>
 <li><span class="text-purchase">弾幕対決</span>: 4回</li>
 <li><span class="text-purchase">昇天脚</span>: 4回</li>
 <li><span class="text-purchase">聖地巡礼</span>: 4回</li>
 <li><span class="text-purchase">心抄斬</span>: 4回</li>
-<li><span class="text-purchase">住吉三神</span>: 3回</li>
 <li><span class="text-purchase">金剛身</span>: 3回</li>
 <li><span class="text-purchase">紅内勁</span>: 3回</li>
 <li><span class="text-purchase">厄祓い</span>: 3回</li>
@@ -568,7 +568,7 @@
 <div class="shop-item-sub-column">
 <h5> よく削除されるカード Top 20
 <ul>
-<li><span class="text-remove">御札ショット</span>: 51回</li>
+<li><span class="text-remove">御札ショット</span>: 52回</li>
 <li><span class="text-remove">ショット</span>: 11回</li>
 <li><span class="text-remove">🌀 忍び寄る飢餓</span>: 10回</li>
 <li><span class="text-remove">弾幕退治</span>: 6回</li>
@@ -578,7 +578,7 @@
 </div>
 </div>
 <div class="shop-tendency-column">
-<h4>所持金 301～円 の場合 (N=17)</h4>
+<h4>所持金 301～円 の場合 (N=18)</h4>
 <div class="shop-item-grid">
 <div class="shop-item-sub-column">
 <h5> よく購入されるカード Top 20
@@ -608,13 +608,14 @@
 <div class="shop-item-sub-column">
 <h5> よく購入される展示品 Top 20
 <ul>
+<li><span class="text-exhibit">会員証</span>: 2回</li>
+<li><span class="text-exhibit">リボン</span>: 2回</li>
 <li><span class="text-exhibit">博麗アミュレット</span>: 2回</li>
+<li><span class="text-exhibit">空き瓶</span>: 1回</li>
 <li><span class="text-exhibit">天狗の携帯</span>: 1回</li>
 <li><span class="text-exhibit">ひらり布</span>: 1回</li>
 <li><span class="text-exhibit">守矢の御幣</span>: 1回</li>
 <li><span class="text-exhibit">おみくじ</span>: 1回</li>
-<li><span class="text-exhibit">リボン</span>: 1回</li>
-<li><span class="text-exhibit">会員証</span>: 1回</li>
 <li><span class="text-exhibit">おいしいクッキー</span>: 1回</li>
 <li><span class="text-exhibit">スマートスピーカー</span>: 1回</li>
 </ul>
