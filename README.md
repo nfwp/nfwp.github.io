@@ -7,9 +7,10 @@ built from community play logs (Lunatic 7 true-end clears).
 (Lunatic7 真エンドクリア) から生成した静的統計ダッシュボードです。
 
 ## 🔗 View / 閲覧
-- **Dashboard (日本語)**: https://nfwp.github.io/card_effectiveness_reports/report.html
+- **Dashboard (日本語)**: https://nfwp.github.io/card_effectiveness_reports/report.html?lang=ja
 - **Dashboard (English)**: https://nfwp.github.io/card_effectiveness_reports/report.html?lang=en
 - Top page / トップページ: https://nfwp.github.io/
+- For devs / 開発者向け: https://nfwp.github.io/card_effectiveness_reports/mods_dev.html
 
 ## What's inside / 中身
 - `card_effectiveness_reports/` — the full dashboard (report.html + data / js / css / locales / img / manual).
