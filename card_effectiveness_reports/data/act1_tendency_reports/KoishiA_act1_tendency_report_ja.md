@@ -63,9 +63,9 @@
 <td style='text-align: right;'>53.1%</td>
 <td style='text-align: right;'>24.4%</td>
 <td style='text-align: right;'>64</td>
-<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>55.5</td>
 <td style='text-align: right;'>60.1</td>
-<td style='text-align: right;'><strong><span style='color: red;'>115.0</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>115.6</span></strong></td>
 </tr>
 <tr>
 <td>一時の平穏</td>
@@ -74,8 +74,8 @@
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>30</td>
 <td style='text-align: right;'>39.9</td>
-<td style='text-align: right;'>52.1</td>
-<td style='text-align: right;'>92.0</td>
+<td style='text-align: right;'>53.5</td>
+<td style='text-align: right;'>93.4</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 熱情の追憶</strong></td>
@@ -93,9 +93,9 @@
 <td style='text-align: right;'>54.5%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>33</td>
-<td style='text-align: right;'>45.7</td>
+<td style='text-align: right;'>45.4</td>
 <td style='text-align: right;'>29.6</td>
-<td style='text-align: right;'>75.3</td>
+<td style='text-align: right;'>75.0</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 ルナサ・ソロライブ</strong></td>
@@ -104,8 +104,8 @@
 <td style='text-align: right;'>24.6%</td>
 <td style='text-align: right;'>58</td>
 <td style='text-align: right;'><strong><span style='color: red;'>66.2</span></strong></td>
-<td style='text-align: right;'>55.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>122.0</span></strong></td>
+<td style='text-align: right;'>56.1</td>
+<td style='text-align: right;'><strong><span style='color: red;'>122.4</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 ローズケージ</strong></td>
@@ -114,8 +114,8 @@
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>47</td>
 <td style='text-align: right;'><strong><span style='color: red;'>73.1</span></strong></td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>126.9</span></strong></td>
+<td style='text-align: right;'>53.2</td>
+<td style='text-align: right;'><strong><span style='color: red;'>126.3</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 本能の愛</strong></td>
@@ -123,9 +123,9 @@
 <td style='text-align: right;'>47.3%</td>
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>110</td>
-<td style='text-align: right;'>50.8</td>
+<td style='text-align: right;'>50.5</td>
 <td style='text-align: right;'>59.7</td>
-<td style='text-align: right;'><strong><span style='color: red;'>110.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>110.2</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 心変わりの刃</strong></td>
@@ -143,9 +143,9 @@
 <td style='text-align: right;'>48.9%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>45</td>
-<td style='text-align: right;'>50.5</td>
 <td style='text-align: right;'>50.3</td>
-<td style='text-align: right;'>100.8</td>
+<td style='text-align: right;'>50.0</td>
+<td style='text-align: right;'>100.3</td>
 </tr>
 <tr>
 <td>春の野遊び</td>
@@ -153,9 +153,9 @@
 <td style='text-align: right;'>47.0%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>100</td>
-<td style='text-align: right;'>41.5</td>
-<td style='text-align: right;'>43.9</td>
-<td style='text-align: right;'>85.4</td>
+<td style='text-align: right;'>41.9</td>
+<td style='text-align: right;'>44.2</td>
+<td style='text-align: right;'>86.1</td>
 </tr>
 <tr>
 <td>花鳥風月</td>
@@ -163,9 +163,9 @@
 <td style='text-align: right;'>48.8%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>43</td>
-<td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>62.6</td>
-<td style='text-align: right;'>105.8</td>
+<td style='text-align: right;'>45.1</td>
+<td style='text-align: right;'>63.8</td>
+<td style='text-align: right;'>108.9</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 戦車のタロット</strong></td>
@@ -174,8 +174,8 @@
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>44</td>
 <td style='text-align: right;'>58.1</td>
-<td style='text-align: right;'>57.1</td>
-<td style='text-align: right;'><strong><span style='color: red;'>115.2</span></strong></td>
+<td style='text-align: right;'>57.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>115.5</span></strong></td>
 </tr>
 <tr>
 <td>クリーンエネルギー</td>
@@ -194,8 +194,8 @@
 <td style='text-align: right;'>23.8%</td>
 <td style='text-align: right;'>144</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.1</span></strong></td>
-<td style='text-align: right;'>52.6</td>
-<td style='text-align: right;'><strong><span style='color: red;'>112.7</span></strong></td>
+<td style='text-align: right;'>52.4</td>
+<td style='text-align: right;'><strong><span style='color: red;'>112.5</span></strong></td>
 </tr>
 <tr>
 <td>ハートステップ</td>
@@ -203,9 +203,9 @@
 <td style='text-align: right;'>44.9%</td>
 <td style='text-align: right;'>24.6%</td>
 <td style='text-align: right;'>69</td>
-<td style='text-align: right;'>55.5</td>
-<td style='text-align: right;'>33.8</td>
-<td style='text-align: right;'>89.2</td>
+<td style='text-align: right;'>54.3</td>
+<td style='text-align: right;'>36.2</td>
+<td style='text-align: right;'>90.5</td>
 </tr>
 <tr>
 <td>サバイバル本能</td>
@@ -223,9 +223,9 @@
 <td style='text-align: right;'>42.9%</td>
 <td style='text-align: right;'>23.5%</td>
 <td style='text-align: right;'>184</td>
-<td style='text-align: right;'>40.7</td>
-<td style='text-align: right;'>39.0</td>
-<td style='text-align: right;'>79.7</td>
+<td style='text-align: right;'>40.3</td>
+<td style='text-align: right;'>38.5</td>
+<td style='text-align: right;'>78.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 投げキッス</strong></td>
@@ -233,9 +233,9 @@
 <td style='text-align: right;'>45.5%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>44</td>
-<td style='text-align: right;'>52.9</td>
+<td style='text-align: right;'>51.8</td>
 <td style='text-align: right;'>66.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>119.2</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>118.1</span></strong></td>
 </tr>
 <tr>
 <td>月明かりの水蓮</td>
@@ -243,8 +243,8 @@
 <td style='text-align: right;'>44.0%</td>
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>50</td>
-<td style='text-align: right;'>53.7</td>
-<td style='text-align: right;'>53.2</td>
+<td style='text-align: right;'>54.0</td>
+<td style='text-align: right;'>52.9</td>
 <td style='text-align: right;'>106.9</td>
 </tr>
 <tr>
@@ -253,9 +253,9 @@
 <td style='text-align: right;'>48.5%</td>
 <td style='text-align: right;'>24.9%</td>
 <td style='text-align: right;'>33</td>
-<td style='text-align: right;'>49.0</td>
-<td style='text-align: right;'>46.0</td>
-<td style='text-align: right;'>94.9</td>
+<td style='text-align: right;'>49.2</td>
+<td style='text-align: right;'>46.3</td>
+<td style='text-align: right;'>95.5</td>
 </tr>
 <tr>
 <td>高鳴る鼓動</td>
@@ -273,9 +273,9 @@
 <td style='text-align: right;'>42.7%</td>
 <td style='text-align: right;'>23.8%</td>
 <td style='text-align: right;'>164</td>
-<td style='text-align: right;'>46.8</td>
-<td style='text-align: right;'>49.5</td>
-<td style='text-align: right;'>96.3</td>
+<td style='text-align: right;'>46.5</td>
+<td style='text-align: right;'>50.3</td>
+<td style='text-align: right;'>96.8</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 ライオットシールド</strong></td>
@@ -283,9 +283,9 @@
 <td style='text-align: right;'>43.5%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>69</td>
-<td style='text-align: right;'>54.3</td>
+<td style='text-align: right;'>55.2</td>
 <td style='text-align: right;'>65.3</td>
-<td style='text-align: right;'><strong><span style='color: red;'>119.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>120.5</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 我に返る</strong></td>
@@ -294,8 +294,8 @@
 <td style='text-align: right;'>24.8%</td>
 <td style='text-align: right;'>51</td>
 <td style='text-align: right;'>59.3</td>
-<td style='text-align: right;'>61.0</td>
-<td style='text-align: right;'><strong><span style='color: red;'>120.3</span></strong></td>
+<td style='text-align: right;'>61.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>120.8</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 🧰 水鉄砲</strong></td>
@@ -304,8 +304,8 @@
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>70</td>
 <td style='text-align: right;'><strong><span style='color: red;'>60.8</span></strong></td>
-<td style='text-align: right;'>63.8</td>
-<td style='text-align: right;'><strong><span style='color: red;'>124.6</span></strong></td>
+<td style='text-align: right;'>64.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>125.3</span></strong></td>
 </tr>
 <tr>
 <td>控え目</td>
@@ -323,9 +323,9 @@
 <td style='text-align: right;'>42.1%</td>
 <td style='text-align: right;'>24.2%</td>
 <td style='text-align: right;'>121</td>
-<td style='text-align: right;'>46.5</td>
-<td style='text-align: right;'>41.1</td>
-<td style='text-align: right;'>87.7</td>
+<td style='text-align: right;'>46.8</td>
+<td style='text-align: right;'>40.7</td>
+<td style='text-align: right;'>87.5</td>
 </tr>
 <tr>
 <td>丑の刻参り</td>
@@ -333,9 +333,9 @@
 <td style='text-align: right;'>42.1%</td>
 <td style='text-align: right;'>24.3%</td>
 <td style='text-align: right;'>114</td>
-<td style='text-align: right;'>55.2</td>
-<td style='text-align: right;'>51.6</td>
-<td style='text-align: right;'>106.8</td>
+<td style='text-align: right;'>54.6</td>
+<td style='text-align: right;'>49.0</td>
+<td style='text-align: right;'>103.5</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 心の解放</strong></td>
@@ -344,18 +344,8 @@
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>66</td>
 <td style='text-align: right;'><strong><span style='color: red;'>67.3</span></strong></td>
-<td style='text-align: right;'>55.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>122.8</span></strong></td>
-</tr>
-<tr>
-<td>暗闇演舞</td>
-<td style='text-align: right;'>+17.27</td>
-<td style='text-align: right;'>44.7%</td>
-<td style='text-align: right;'>24.9%</td>
-<td style='text-align: right;'>38</td>
-<td style='text-align: right;'>29.6</td>
-<td style='text-align: right;'>45.4</td>
-<td style='text-align: right;'>75.0</td>
+<td style='text-align: right;'>55.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>123.1</span></strong></td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 零れ落ちる意識</strong></td>
@@ -364,8 +354,18 @@
 <td style='text-align: right;'>24.9%</td>
 <td style='text-align: right;'>38</td>
 <td style='text-align: right;'>58.5</td>
-<td style='text-align: right;'>55.2</td>
-<td style='text-align: right;'><strong><span style='color: red;'>113.7</span></strong></td>
+<td style='text-align: right;'>55.5</td>
+<td style='text-align: right;'><strong><span style='color: red;'>114.0</span></strong></td>
+</tr>
+<tr>
+<td>暗闇演舞</td>
+<td style='text-align: right;'>+17.27</td>
+<td style='text-align: right;'>44.7%</td>
+<td style='text-align: right;'>24.9%</td>
+<td style='text-align: right;'>38</td>
+<td style='text-align: right;'>29.6</td>
+<td style='text-align: right;'>47.4</td>
+<td style='text-align: right;'>77.0</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 春色の閃光</strong></td>
@@ -374,8 +374,8 @@
 <td style='text-align: right;'>24.0%</td>
 <td style='text-align: right;'>153</td>
 <td style='text-align: right;'>55.8</td>
-<td style='text-align: right;'>61.5</td>
-<td style='text-align: right;'><strong><span style='color: red;'>117.3</span></strong></td>
+<td style='text-align: right;'>62.0</td>
+<td style='text-align: right;'><strong><span style='color: red;'>117.8</span></strong></td>
 </tr>
 <tr>
 <td>桜色の海</td>
@@ -383,9 +383,9 @@
 <td style='text-align: right;'>41.3%</td>
 <td style='text-align: right;'>24.4%</td>
 <td style='text-align: right;'>104</td>
-<td style='text-align: right;'>45.1</td>
-<td style='text-align: right;'>56.4</td>
-<td style='text-align: right;'>101.5</td>
+<td style='text-align: right;'>44.2</td>
+<td style='text-align: right;'>54.9</td>
+<td style='text-align: right;'>99.1</td>
 </tr>
 <tr>
 <td>閉じた心</td>
@@ -394,8 +394,8 @@
 <td style='text-align: right;'>23.6%</td>
 <td style='text-align: right;'>204</td>
 <td style='text-align: right;'>38.5</td>
-<td style='text-align: right;'>43.3</td>
-<td style='text-align: right;'>81.8</td>
+<td style='text-align: right;'>43.6</td>
+<td style='text-align: right;'>82.1</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 愚者のタロット</strong></td>
@@ -413,9 +413,9 @@
 <td style='text-align: right;'>41.2%</td>
 <td style='text-align: right;'>24.7%</td>
 <td style='text-align: right;'>68</td>
-<td style='text-align: right;'>51.8</td>
+<td style='text-align: right;'>52.1</td>
 <td style='text-align: right;'>50.5</td>
-<td style='text-align: right;'>102.4</td>
+<td style='text-align: right;'>102.6</td>
 </tr>
 <tr class="specialist-row">
 <td><strong>🔥 眠れぬ夜</strong></td>
@@ -423,9 +423,19 @@
 <td style='text-align: right;'>42.2%</td>
 <td style='text-align: right;'>24.9%</td>
 <td style='text-align: right;'>45</td>
-<td style='text-align: right;'><strong><span style='color: red;'>62.0</span></strong></td>
-<td style='text-align: right;'>40.7</td>
-<td style='text-align: right;'>102.8</td>
+<td style='text-align: right;'><strong><span style='color: red;'>62.6</span></strong></td>
+<td style='text-align: right;'>40.3</td>
+<td style='text-align: right;'>102.9</td>
+</tr>
+<tr>
+<td>ロマンスの夜のラストコール</td>
+<td style='text-align: right;'>+15.88</td>
+<td style='text-align: right;'>45.2%</td>
+<td style='text-align: right;'>25.0%</td>
+<td style='text-align: right;'>31</td>
+<td style='text-align: right;'>53.3</td>
+<td style='text-align: right;'>45.4</td>
+<td style='text-align: right;'>98.7</td>
 </tr>
 <tr>
 <td>太陽の畑</td>
@@ -437,25 +447,15 @@
 <td style='text-align: right;'>59.3</td>
 <td style='text-align: right;'>95.4</td>
 </tr>
-<tr>
-<td>ロマンスの夜のラストコール</td>
-<td style='text-align: right;'>+15.88</td>
-<td style='text-align: right;'>45.2%</td>
-<td style='text-align: right;'>25.0%</td>
-<td style='text-align: right;'>31</td>
-<td style='text-align: right;'>54.6</td>
-<td style='text-align: right;'>43.6</td>
-<td style='text-align: right;'>98.2</td>
-</tr>
 <tr class="specialist-row">
 <td><strong>🔥 无寿の夢</strong></td>
 <td style='text-align: right;'>+15.67</td>
 <td style='text-align: right;'>39.3%</td>
 <td style='text-align: right;'>23.6%</td>
 <td style='text-align: right;'>219</td>
-<td style='text-align: right;'><strong><span style='color: red;'>62.6</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>62.0</span></strong></td>
 <td style='text-align: right;'>58.9</td>
-<td style='text-align: right;'><strong><span style='color: red;'>121.5</span></strong></td>
+<td style='text-align: right;'><strong><span style='color: red;'>120.9</span></strong></td>
 </tr>
 </tbody>
 </table>
@@ -491,13 +491,13 @@
 <li><span class="text-purchase">隠者のタロット</span>: 2回</li>
 <li><span class="text-purchase">春の野遊び</span>: 2回</li>
 <li><span class="text-purchase">きゅうりミサイル</span>: 2回</li>
-<li><span class="text-purchase">移り気</span>: 1回</li>
 <li><span class="text-purchase">🧰 バックパック</span>: 1回</li>
 <li><span class="text-purchase">蛍光の夜</span>: 1回</li>
 <li><span class="text-purchase">フィルドミアズマ</span>: 1回</li>
 <li><span class="text-purchase">最奥の森域</span>: 1回</li>
 <li><span class="text-purchase">🧰 電子ドラム</span>: 1回</li>
 <li><span class="text-purchase">心変わりの刃</span>: 1回</li>
+<li><span class="text-purchase">天啓</span>: 1回</li>
 </ul>
 </div>
 <div class="shop-item-sub-column">
@@ -533,15 +533,15 @@
 <li><span class="text-purchase">閉じた心</span>: 12回</li>
 <li><span class="text-purchase">孤独な心</span>: 11回</li>
 <li><span class="text-purchase">きゅうりミサイル</span>: 10回</li>
-<li><span class="text-purchase">好奇心</span>: 7回</li>
 <li><span class="text-purchase">心変わりの刃</span>: 7回</li>
+<li><span class="text-purchase">好奇心</span>: 7回</li>
 <li><span class="text-purchase">両思いの恋煩い</span>: 7回</li>
 <li><span class="text-purchase">スイートポテトルーム</span>: 6回</li>
-<li><span class="text-purchase">無我</span>: 5回</li>
 <li><span class="text-purchase">🧰 バックパック</span>: 5回</li>
 <li><span class="text-purchase">春植えざれば秋実らず</span>: 5回</li>
 <li><span class="text-purchase">無の心</span>: 5回</li>
 <li><span class="text-purchase">本能の愛</span>: 5回</li>
+<li><span class="text-purchase">無我</span>: 5回</li>
 </ul>
 </div>
 <div class="shop-item-sub-column">
@@ -555,12 +555,12 @@
 <li><span class="text-exhibit">空き瓶</span>: 3回</li>
 <li><span class="text-exhibit">博麗アミュレット</span>: 3回</li>
 <li><span class="text-exhibit">黒のノート</span>: 2回</li>
-<li><span class="text-exhibit">ひらり布</span>: 1回</li>
 <li><span class="text-exhibit">魔導書</span>: 1回</li>
 <li><span class="text-exhibit">天狗の羽団扇</span>: 1回</li>
 <li><span class="text-exhibit">天狗の携帯</span>: 1回</li>
 <li><span class="text-exhibit">竹取コプター</span>: 1回</li>
 <li><span class="text-exhibit">日傘</span>: 1回</li>
+<li><span class="text-exhibit">ひらり布</span>: 1回</li>
 <li><span class="text-exhibit">ひみつのマント</span>: 1回</li>
 <li><span class="text-exhibit">雛人形</span>: 1回</li>
 <li><span class="text-exhibit">ドリームキャッチャー</span>: 1回</li>
